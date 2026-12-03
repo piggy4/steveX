@@ -2,7 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { Vec3 } = require('vec3')
 const { validateArguments } = require('../src/commands/command_contract')
-const { findThrowAim } = require('../src/commands/drop_trajectory')
+const { findThrowAim, simulateThrow } = require('../src/commands/drop_trajectory')
 const { Brain } = require('../src/agent/brain')
 
 test('drop accepts an optional final recipient after item or slot and count', () => {
@@ -35,4 +35,11 @@ test('Brain enables assisted drop by default and permits an explicit baseline op
     assert.equal(brain.pickCommand('drop bread'), 'drop bread')
     assert.equal(brain.pickCommand('drop bread 1 to Target'), enabled ? 'drop bread 1 to Target' : null)
   }
+})
+
+test('a steep throw at the reproduced diagonal stand does not overestimate range on landing', () => {
+  const from = new Vec3(-1.5,-60,-7.536925328308871)
+  const to = new Vec3(-0.5,-60,-8.5)
+  const yaw = Math.atan2(from.x-to.x,to.z-from.z)
+  assert.equal(simulateThrow(from,to,yaw,40*Math.PI/180,[0,-0.07,0],()=>true),null)
 })

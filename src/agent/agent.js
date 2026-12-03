@@ -9,6 +9,7 @@ const { craftTimeoutMs } = require('../commands/craft_timing')
 const { clearUse, hasUse } = require('../commands/held_use')
 const { clearSneakHold } = require('./sneak_state')
 const { AgentTimeline, pickupObservation } = require('./timeline')
+const { trackSentRotation } = require('./sent_rotation')
 const itemUseCompatibleActions = new Set(['right', 'sneak', 'wait', 'move', 'jump', 'look', 'goto', 'follow'])
 const { effectCommands, validateArguments, normalizeFailure, exceptionFailure } = require('../commands/command_contract')
 
@@ -59,6 +60,7 @@ class SteveXAgent {
       auth: mc.auth,
       version: mc.version
     })
+    trackSentRotation(this.bot)
 
     require('./block_tags').attachBlockTags(this.bot)
     require('./chat_context').attachChatContext(this.bot)

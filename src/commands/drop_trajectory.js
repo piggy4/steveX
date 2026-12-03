@@ -7,6 +7,8 @@ const radius = 0.125
 const drag = Math.fround(0.98)
 const groundDrag = Math.fround(Math.fround(0.6) * drag)
 const standingWidth = 0.6
+const pickupWidth = standingWidth / 2 + radius + 1
+const pickupMargin = 0.04
 
 // Player.drop and ItemEntity.tick, Java 1.19.4. Only the dry, flat-floor
 // branch is modeled; unsupported cells invalidate a candidate.
@@ -30,16 +32,18 @@ function simulateThrow(origin, target, yaw, pitch, sample, cellSupported) {
     }
     vx *= grounded ? groundDrag : drag
     vz *= grounded ? groundDrag : drag
-    vy *= grounded ? -0.5 * 0.98 : 0.98
+    // The supported ordinary floors cancel vertical velocity on impact.
+    // ItemEntity's bounce multiplier does not restore the pre-impact speed.
+    vy = grounded ? 0 : vy * 0.98
     // Player.aiStep searches the player box inflated by (1, 0.5, 1).
-    const pickupWidth = standingWidth / 2 + radius + 1
     if (tick < 40) continue
     // If the sender can collect first or at the same time, server tick order
     // or an early pickup can invalidate the delivery.
-    if (y < origin.y + 2.3 && Math.abs(x - origin.x) < pickupWidth &&
-        Math.abs(z - origin.z) < pickupWidth) return null
-    if (y < target.y + 2.3 && Math.abs(x - target.x) < pickupWidth &&
-        Math.abs(z - target.z) < pickupWidth) return tick
+    const senderClearance = Math.max(Math.abs(x - origin.x), Math.abs(z - origin.z)) - pickupWidth
+    if (y < origin.y + 2.3 && senderClearance < pickupMargin) return null
+    const recipientClearance = Math.min(target.y + 2.3 - y,
+      pickupWidth - Math.abs(x - target.x), pickupWidth - Math.abs(z - target.z))
+    if (recipientClearance >= pickupMargin) return {tick, margin:Math.min(senderClearance,recipientClearance)}
   }
   return null
 }
@@ -71,9 +75,10 @@ function findThrowAim(bot, sender, target) {
     const pitch = degrees * Math.PI / 180
     const hits = samples.map(sample => simulateThrow(origin, destination, yaw, pitch, sample, cellSupported))
     if (hits.some(tick => tick === null)) continue
-    const latest = Math.max(...hits)
-    if (!best || latest < best.latest || (latest === best.latest && Math.abs(pitch) < Math.abs(best.pitch))) {
-      best = { yaw, pitch, latest }
+    const latest = Math.max(...hits.map(hit => hit.tick))
+    const margin = Math.min(...hits.map(hit => hit.margin))
+    if (!best || margin > best.margin || (margin === best.margin && latest < best.latest)) {
+      best = { yaw, pitch, latest, margin }
     }
   }
   return best

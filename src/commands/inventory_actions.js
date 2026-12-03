@@ -54,8 +54,8 @@ function dropAction(name) {
       const sender = bot.entity
       const origin = sender.position.clone(), destination = target.position.clone()
       const aim = findThrowAim(bot,sender,target)
-      if (!aim) return failure('DROP_TRAJECTORY_UNAVAILABLE', 'No supported throw from the current position')
-      await bot.look(Math.PI - aim.yaw, -aim.pitch)
+      if (!aim) return failure('DROP_TRAJECTORY_UNAVAILABLE', 'No viable assisted throw from the current standing position; nothing was dropped. Move to a different position before retrying. A plain drop does not confirm delivery')
+      await require('../agent/sent_rotation').lookAndWaitForSentRotation(bot, Math.PI - aim.yaw, -aim.pitch, signal)
       signal?.throwIfAborted()
       if (bot.entity !== sender || !sender.onGround || player.entity !== target || sender.position.distanceTo(origin) > 0.05 ||
           target.position.distanceTo(destination) > 0.05) return failure('DROP_TRAJECTORY_CHANGED', 'Sender or recipient moved before the throw')
