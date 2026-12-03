@@ -385,7 +385,7 @@ $('#laneSettings').onclick = async () => {
   const body = h('div', {})
   const memLine = h('div', { class: 'memline' })
   const err = h('div', { class: 'err small' })
-  const est = l => l.mode === 'parallel' ? 2 * (l.xmxGB + 1) + 2 : l.xmxGB + 1 + 1.5
+  const est = l => l.mode === 'parallel' ? 2 * l.xmxGB + 2 : l.xmxGB + 1.5
   const defaultPorts = k => {
     const base = info.lanes[0]?.slots?.[0]?.ports
     return base ? { server: base.server + k, rcon: base.rcon + k, mindserver: base.mindserver + k, stevexWeb: base.stevexWeb + 10 * k } : {}
@@ -408,8 +408,10 @@ $('#laneSettings').onclick = async () => {
         h('td', {}, lanes.length > 1 && i === lanes.length - 1 ? h('button', { class: 'link', onclick: () => { lanes.pop(); draw() } }, '删除') : ''))
     })
     const need = lanes.filter(l => l.enabled).reduce((a, l) => a + est(l), 0)
-    memLine.replaceChildren(h('span', { class: need > info.memory.freeGB ? 'err' : 'ok' }, `启用的工位估计需要 ${need.toFixed(1)} GB 内存`),
-      `；本机共 ${info.memory.totalGB.toFixed(1)} GB，当前空闲 ${info.memory.freeGB.toFixed(1)} GB（正在运行的工位占用的内存会算作可用）。`)
+    const over = need > info.memory.freeGB
+    memLine.replaceChildren(h('span', { class: over ? 'err' : 'ok' }, `启用的工位估计需要 ${need.toFixed(1)} GB 内存`),
+      `；本机共 ${info.memory.totalGB.toFixed(1)} GB，当前空闲 ${info.memory.freeGB.toFixed(1)} GB（正在运行的工位占用的内存会算作可用）。`,
+      over ? h('span', { class: 'err' }, '超过当前空闲内存，仍可保存，但运行时可能内存不足。') : '')
     body.replaceChildren(
       h('div', { class: 'small muted' }, '一个工位一次跑一个任务的两臂。并行：两臂各用一台服务器、同时开跑；串行：一台服务器，两臂先后跑（顺序由种子随机决定）。同一台机器上建议所有工位用同一种模式。正在运行的工位改了设置，会在当前任务跑完后生效。'),
       h('table', { class: 'lanecfg' }, h('thead', {}, h('tr', {}, ...['', '模式', '服务器内存', '启用', '端口（自动分配，可改）', '内存估计', ''].map(x => h('th', {}, x)))), h('tbody', {}, ...rows)),

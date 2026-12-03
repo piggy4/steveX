@@ -124,11 +124,11 @@ function busyPorts(config, slots) {
   return busy
 }
 
-/** Rough resident memory of one lane, in GB: server heap + JVM overhead, plus the agent processes. */
+/** Rough resident memory of one lane, in GB: each server ≈ its -Xmx (measured), plus the agent processes. */
 function laneMemoryGB(lane) {
   const xmx = Number(lane.xmxGB) || 3
   const mindcraft = 1.5, stevex = 0.5 // up to 5 mindcraft agent processes; one steveX process
-  return lane.mode === 'parallel' ? 2 * (xmx + 1) + mindcraft + stevex : xmx + 1 + mindcraft
+  return lane.mode === 'parallel' ? 2 * xmx + mindcraft + stevex : xmx + mindcraft
 }
 
 function memoryInfo() { return { totalGB: os.totalmem() / GB, freeGB: os.freemem() / GB } }

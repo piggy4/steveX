@@ -136,14 +136,14 @@ function createConsole(config) {
       const need = lanes.filter(l => l.enabled).reduce((a, l) => a + laneMemoryGB(l), 0)
       const runningNow = [...runner.lanes.values()].filter(l => l.current).reduce((a, l) => a + laneMemoryGB(l.settings), 0)
       const available = memoryInfo().freeGB + runningNow
-      if (need > available && !body.force) throw new Error(`所有启用工位估计需要 ${need.toFixed(1)} GB 内存，当前可用约 ${available.toFixed(1)} GB。请减少工位、改为串行或调低服务器内存`)
+      const warning = need > available ? `所有启用工位估计需要 ${need.toFixed(1)} GB 内存，当前可用约 ${available.toFixed(1)} GB，可能内存不足` : null
       const local = loadConfig().console || {}
       const consoleSection = { ...local, lanes, machine: String(body.machine ?? local.machine ?? '').slice(0, 40) || null, slotPorts: body.slotPorts ?? local.slotPorts ?? {} }
       saveLocalSection('console', consoleSection)
       runner.config.console = consoleSection
       Object.assign(config, { console: consoleSection })
       runner.setLanes(lanes)
-      return { ok: true, needGB: need, availableGB: available }
+      return { ok: true, needGB: need, availableGB: available, warning }
     },
   }
   const queries = {
