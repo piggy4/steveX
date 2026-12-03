@@ -42,7 +42,7 @@ Object.assign(contracts, {
   equip: { usage:'equip item <itemName> [destination] | equip slot <slot> [destination] | equip <itemName> [destination]', min:1, fields:[field('source',()=>true,'item name, item or slot'),field('selection',()=>true,'item name, slot or destination'),enumField('destination',['hand','head','torso','legs','feet','off-hand'])] },
   hotbar: { usage:'hotbar <index>', min:1, fields:[field('index',integer(1,9),'keyboard hotbar index 1..9')] },
   unequip: { usage:'unequip [hand|head|torso|legs|feet|off-hand]', min:0, fields:[enumField('destination',['hand','head','torso','legs','feet','off-hand'])] },
-  drop: {usage:'drop <itemName> [count] | drop slot <slot> [count]',min:1,fields:[field('itemName',registryName,'exact registry item name or slot'),field('selection',()=>true,'item count or inventory: or hotbar: reference'),field('count',integer(1),'positive item count')]},
+  drop: {usage:require('./drop_input').assistedUsage,min:1,fields:[field('itemName',registryName,'exact registry item name or slot'),field('selection',()=>true,'item count or inventory: or hotbar: reference'),field('count',integer(1),'positive item count')]},
 })
 
 function normalizeFailure(name, value) {
@@ -67,6 +67,9 @@ function invalid(name, message, argument) {
 }
 function validateArguments(name, args) {
   if(name==='drop'){
+    const parsed = require('./drop_input').splitDrop(args)
+    if (!parsed) return invalid(name,'Expected item or slot, optional count, and optional to <player>')
+    args = parsed.items
     if(!Array.isArray(args)||args.some(v=>typeof v!=='string'||!v||/\s/.test(v)))return invalid(name,'Expected exact name [count] or slot inventory: or hotbar: reference [count]')
     if(args[0]?.toLowerCase()==='slot')return args.length>=2&&args.length<=3&&require('./slot_scope').storageIndex(args[1])>=0&&(args[2]===undefined||integer(1)(args[2]))?null:invalid(name,'drop slot requires inventory: or hotbar: reference and optional positive count')
     return args.length>=1&&args.length<=2&&registryName(args[0])&&(args[1]===undefined||integer(1)(args[1]))?null:invalid(name,'Expected exact item name and optional positive count')
@@ -122,7 +125,7 @@ function withContract(name, handler) {
   const guarded = async function (bot, args = [], agent, options = {}) {
     const failure = validateArguments(name,args)
     if (failure) return failure
-    const normalized = name === 'dig' && args.length === 1 ? ['stop'] : args.map((value,i)=>contracts[name].fields[i].values ? value.toLowerCase() : value)
+    const normalized = name === 'drop' ? args : name === 'dig' && args.length === 1 ? ['stop'] : args.map((value,i)=>contracts[name].fields[i].values ? value.toLowerCase() : value)
     try { return feedback(name,await handler.call(this,bot,normalized,agent,options)) }
     catch (error) { return feedback(name,exceptionFailure(name,error,options.signal)) }
   }

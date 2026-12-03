@@ -112,7 +112,7 @@ Invoke-RestMethod "$base/api/agents/$agent/command" -Method Post -ContentType 'a
 | `equip item <itemName> [destination]` / `equip slot <slot> [destination]` / `equip <itemName> [destination]` | 名称精确匹配；默认 hand，可 head/torso/legs/feet/off-hand；先关窗口；来源为 `inventory:1..27` 或 `hotbar:1..9`。同名附魔、耐久、NBT 或组件不同返回 EQUIP_SELECTION_REQUIRED 及 candidates，不装备；相同属性忽略堆叠数量，取首槽；不选最优装备 | 当前equip slot实测：附魔钻石头盔装备／卸下与服务端组件一致 | 同名多组件候选、满包及异常装备实机待补；候选是观测快照，执行时读取当前槽位，无自动回退 |
 | `hotbar <slot>` | 整数 `1..9`，用于选中快捷栏 | 新编号实测第 9 格 | 高延迟切换后使用 |
 | `unequip [hand\|head\|torso\|legs\|feet\|off-hand]` | 默认 hand；满包拒绝，不自动丢物 | 摘要通过：盔甲／副手回包、空槽、满包无损拒绝 | 不可卸装备、并发库存变化 |
-| `drop <itemName> [count]` / `drop slot <slot> [count]` | 按名默认首堆，显式数量只跨同组件堆；先关窗口，按槽使用 `inventory:1..27` 或 `hotbar:1..9`，只操作所选堆、不跨槽补足，默认该堆全部 | 实测：指定组件堆部分丢弃、默认全部、超量拒绝及其他堆不变 | 满包光标、网络异常；不保证掉落后安全或一定生成可拾取实体 |
+| `drop <itemName> [count] [to <player>]` / `drop slot <slot> [count] [to <player>]` | 先关窗口。默认首堆，普通按名显式数量只跨同组件堆；按槽只操作所选堆。可选 `to` 只允许单堆，自动计算角度但不移动；找不到支持的轨迹不丢。人工可用，LLM 仅在 `brain.allowAssistedDrop: true` 时可用。 | 自动覆盖参数、平地预测、拒绝障碍及模型隔离；原版 1.19.4 实测按名、按槽投递各 11 分，隔墙拒绝且保留面包 | `to` 仅支持 1.19.4 干燥同高平地；掉落只确认库存减少，接收者移动或满包时不保证接收 |
 | `craft <itemName> [times] [auto\|hand\|table] [recipeIndex]` | 默认 auto；times 为合成执行次数 1..64。一种当前可用方案直接做，多种返回 availableRecipes 供选择；不自动规划 | 最新DeepSeek复杂组126次调用：6个可行任务物品均达标，缺料正确BLOCKED；严格全流程6/7，红石任务做齐但36次预算内未DONE；动力铁轨384独立计数一致，无合成API失败。见本轮复测 | 重复查询／格式遵守／预算收尾需通用Agent改进；更多配方、取消及未知效果待测，不新增合成专用规划 |
 
 ## 7. 窗口与界面（6 个 action）

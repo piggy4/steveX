@@ -1,0 +1,82 @@
+const { Vec3 } = require('vec3')
+
+const supportedVersion = '1.19.4'
+const floors = new Set(['stone', 'smooth_stone', 'andesite', 'polished_andesite', 'cobblestone', 'dirt', 'grass_block'])
+const air = new Set(['air', 'cave_air', 'void_air'])
+const radius = 0.125
+const drag = Math.fround(0.98)
+const groundDrag = Math.fround(Math.fround(0.6) * drag)
+const standingWidth = 0.6
+
+// Player.drop and ItemEntity.tick, Java 1.19.4. Only the dry, flat-floor
+// branch is modeled; unsupported cells invalidate a candidate.
+function simulateThrow(origin, target, yaw, pitch, sample, cellSupported) {
+  const [jx, jy, jz] = sample
+  let x = origin.x, y = origin.y + 1.62 - 0.3, z = origin.z
+  let vx = -Math.sin(yaw) * Math.cos(pitch) * 0.3 + jx
+  let vy = -Math.sin(pitch) * 0.3 + 0.1 + jy
+  let vz = Math.cos(yaw) * Math.cos(pitch) * 0.3 + jz
+  for (let tick = 1; tick <= 80; tick++) {
+    vy -= 0.04
+    x += vx; z += vz
+    const grounded = y + vy < origin.y
+    y = Math.max(origin.y, y + vy)
+    for (let bx = Math.floor(x - radius); bx <= Math.floor(x + radius); bx++) {
+      for (let bz = Math.floor(z - radius); bz <= Math.floor(z + radius); bz++) {
+        for (let by = origin.y; by <= Math.floor(y + 2 * radius); by++) {
+          if (!cellSupported(bx, by, bz)) return null
+        }
+      }
+    }
+    vx *= grounded ? groundDrag : drag
+    vz *= grounded ? groundDrag : drag
+    vy *= grounded ? -0.5 * 0.98 : 0.98
+    // Player.aiStep searches the player box inflated by (1, 0.5, 1).
+    const pickupWidth = standingWidth / 2 + radius + 1
+    if (tick < 40) continue
+    // If the sender can collect first or at the same time, server tick order
+    // or an early pickup can invalidate the delivery.
+    if (y < origin.y + 2.3 && Math.abs(x - origin.x) < pickupWidth &&
+        Math.abs(z - origin.z) < pickupWidth) return null
+    if (y < target.y + 2.3 && Math.abs(x - target.x) < pickupWidth &&
+        Math.abs(z - target.z) < pickupWidth) return tick
+  }
+  return null
+}
+
+const samples = [[0, 0, 0]]
+for (let direction = 0; direction < 8; direction++) {
+  const angle = direction * Math.PI / 4
+  for (const vertical of [-0.1, 0, 0.1]) samples.push([Math.cos(angle) * 0.02, vertical, Math.sin(angle) * 0.02])
+}
+
+function findThrowAim(bot, sender, target) {
+  const origin = sender.position, destination = target.position
+  if (bot.version !== supportedVersion || !sender.onGround || bot.getControlState?.('sneak') ||
+      (sender.eyeHeight !== undefined && Math.abs(sender.eyeHeight - 1.62) > 0.01) || !Number.isInteger(origin.y) ||
+      Math.abs(destination.y - origin.y) > 0.05 || origin.distanceTo(destination) > 6) return null
+  const cache = new Map()
+  const cellSupported = (x, y, z) => {
+    const key = [x, y, z].join(',')
+    if (!cache.has(key)) {
+      const name = bot.blockAt(new Vec3(x, y, z))?.name
+      const floor = bot.blockAt(new Vec3(x, origin.y - 1, z))?.name
+      cache.set(key, air.has(name) && (floors.has(floor) || floor?.endsWith('_planks') === true))
+    }
+    return cache.get(key)
+  }
+  const yaw = Math.atan2(origin.x - destination.x, destination.z - origin.z)
+  let best = null
+  for (let degrees = -55; degrees <= 45; degrees += 5) {
+    const pitch = degrees * Math.PI / 180
+    const hits = samples.map(sample => simulateThrow(origin, destination, yaw, pitch, sample, cellSupported))
+    if (hits.some(tick => tick === null)) continue
+    const latest = Math.max(...hits)
+    if (!best || latest < best.latest || (latest === best.latest && Math.abs(pitch) < Math.abs(best.pitch))) {
+      best = { yaw, pitch, latest }
+    }
+  }
+  return best
+}
+
+module.exports = { supportedVersion, simulateThrow, findThrowAim }
