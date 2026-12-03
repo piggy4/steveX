@@ -27,7 +27,7 @@ test('sprint still releases forward if releasing sprint raises a network error',
   assert.deepEqual(calls.slice(-2),[['sprint',false],['forward',false]])
 })
 test('goto resolves mixed ~ coordinates from current feet before flooring negative goals',async()=>{
-  const bot={entity:{position:new Vec3(-0.2,64.8,4.3)},pathfinder:{goto:async goal=>{assert.deepEqual([goal.x,goal.y,goal.z],[-2,64,10]);bot.entity.position=new Vec3(-1.5,64,10.5)}}}
+  const bot={entity:{position:new Vec3(-0.2,64.8,4.3)},pathfinder:{setMovements(){},setGoal(){},goto:async goal=>{assert.deepEqual([goal.x,goal.y,goal.z],[-2,64,10]);bot.entity.position=new Vec3(-1.5,64,10.5)}}}
   const r=await commands.goto(bot,['~-1','~','10.9'],{bot,movements:{}})
   assert.equal(r.ok,true);assert.deepEqual(r.target,{x:-2,y:64,z:10})
 })
@@ -36,7 +36,7 @@ test('goto relative coordinates resolve at dequeue, not when command is submitte
   let unblock,goal
   const before=agent.executor.run('fixture',()=>new Promise(resolve=>{unblock=resolve}))
   await Promise.resolve()
-  agent.bot={entity:{position:new Vec3(1,64,1)},pathfinder:{goto:async value=>{goal=value;agent.bot.entity.position=new Vec3(value.x+0.5,value.y,value.z+0.5)}}}
+  agent.bot={entity:{position:new Vec3(1,64,1)},pathfinder:{setMovements(){},setGoal(){},goto:async value=>{goal=value;agent.bot.entity.position=new Vec3(value.x+0.5,value.y,value.z+0.5)}}}
   agent.connected=true;agent.movements={}
   const action=agent.executeCommand('goto ~1 ~ ~-2')
   agent.bot.entity.position=new Vec3(10.8,70.2,-2.2);unblock();await before
