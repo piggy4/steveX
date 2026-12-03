@@ -37,9 +37,23 @@ test('capacity and explicit hand errors retain facts and still suggest recipe lo
 })
 test('execution selects an actually available alternative, never ranks failed alternatives for planning', () => {
   const bot=fixture({iron_nugget:9})
-  assert.equal(diagnose(bot,'iron_ingot').failure.errorCode,'RECIPE_QUERY_REQUIRED')
+  assert.equal(diagnose(bot,'iron_ingot').failure.errorCode,'WORKBENCH_UNREACHABLE')
   assert.equal(diagnose(bot,'iron_ingot',1,'auto',{}).recipe.requiresTable,true)
   const block=fixture({iron_block:2});assert.ok(diagnose(block,'iron_ingot',2).recipe)
+})
+test('reports an unreachable table only when the requested batch has enough ingredients', () => {
+  const bot = fixture({wheat:3})
+  for (const mode of ['auto','table']) {
+    const r = diagnose(bot,'bread',1,mode).failure
+    assert.equal(r.errorCode,'WORKBENCH_UNREACHABLE')
+    assert.deepEqual(r.workbench,{checked:true,available:false})
+    assert.equal(r.effect,'none')
+    assert.equal(r.nextQuery,undefined)
+    assert.equal(diagnose(bot,'bread',2,mode).failure.errorCode,'RECIPE_QUERY_REQUIRED')
+    assert.equal(diagnose(bot,'bread',1,mode,{},()=>false).failure.errorCode,'INVENTORY_FULL')
+  }
+  assert.equal(diagnose(bot,'bread',1,'hand').failure.errorCode,'WORKBENCH_REQUIRED')
+  assert.equal(diagnose(fixture({oak_log:1}),'oak_planks',1,'table').failure.errorCode,'RECIPE_QUERY_REQUIRED')
 })
 test('no catalog recipe and unsupported recipe remain separate from planning advice', () => {
   const bot=fixture();bot.recipesAll=()=>[]

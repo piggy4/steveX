@@ -8,6 +8,7 @@ const { ActionExecutor, cancelled } = require('./action_executor')
 const { craftTimeoutMs } = require('../commands/craft_timing')
 const { clearUse, hasUse } = require('../commands/held_use')
 const { clearSneakHold } = require('./sneak_state')
+const { AgentTimeline, pickupObservation } = require('./timeline')
 const itemUseCompatibleActions = new Set(['right', 'sneak', 'wait', 'move', 'jump', 'look', 'goto', 'follow'])
 const { effectCommands, validateArguments, normalizeFailure, exceptionFailure } = require('../commands/command_contract')
 
@@ -33,6 +34,7 @@ class SteveXAgent {
     this.renderService = options.renderService || null
     this.observationRevision = 0
     this.sessionId = require('node:crypto').randomUUID()
+    this.timeline = new AgentTimeline()
     const { InteractionMemory } = require('./interaction_memory')
     this.interactionMemory = new InteractionMemory({ agentName: name,
       agentId: config.renderer?.agentId || name, sessionId: this.sessionId,
@@ -74,6 +76,16 @@ class SteveXAgent {
   }
 
   registerEvents() {
+    const bot = this.bot
+    const onPickup = packet => {
+      if (this.bot !== bot || !this.connected) return
+      const pickup = pickupObservation(bot, packet)
+      if (!pickup) return
+      const entry = this.timeline.append('pickup', pickup)
+      try { this.eventBus?.emit('agent:pickup', {name:this.name,sessionId:this.sessionId,...entry}) } catch {}
+    }
+    bot._client.on('collect', onPickup)
+    bot.once('end', () => bot._client.removeListener('collect', onPickup))
     this.bot.once('spawn', () => {
       require('../commands/inventory_sync').installInventorySync(this.bot)
       this.interactionMemory.attach(this.bot)
@@ -160,7 +172,10 @@ class SteveXAgent {
       throw cause
     } finally {
       const commandMs = performance.now() - startedAt
-      emit('done',{result,error:error?.message,cancelled:!!options.signal?.aborted || error?.name==='AbortError' || !!result?.cancelled,
+      const timelineEntry=trace.source==='brain'
+        ? this.timeline.recordCommand(trace.arguments.raw,result ?? {ok:false,error:error?.message},trace.callId)
+        : null
+      emit('done',{result,error:error?.message,...(timelineEntry?{timelineSeq:timelineEntry.seq}:{}),cancelled:!!options.signal?.aborted || error?.name==='AbortError' || !!result?.cancelled,
         timings:{queueMs:measured?.queueMs ?? 0,executionMs:measured?.executionMs ?? (running?performance.now()-operationStarted:0),commandMs}})
       try { options.onTiming?.({ queueMs: measured?.queueMs ?? 0, executionMs: measured?.executionMs ?? commandMs, commandMs }) } catch {}
     }

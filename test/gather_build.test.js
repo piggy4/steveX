@@ -45,8 +45,41 @@ for(const selected of [undefined,'1'])test(`collect confirms own pickup for ${se
   bot.entities={1:{id:1,name:'item',position:new Vec3(5,0,0)},2:{id:2,name:'item',position:new Vec3(2,0,0)}}
   const movements={canDig:true,allow1by1towers:true,scafoldingBlocks:[1]}
   const id=selected===undefined?2:1,x=id===2?2:5
-  bot.pathfinder={setGoal:()=>{},setMovements:()=>{},goto:async goal=>{assert.equal(goal.x,x);assert.equal(movements.canDig,false);assert.equal(movements.allow1by1towers,false);assert.deepEqual(movements.scafoldingBlocks,[]);bot.entity.position=new Vec3(x,0,0);bot.inventory.slots[9]={name:'emerald',count:3};bot.emit('playerCollect',bot.entity,bot.entities[id])}}
+  bot.pathfinder={setGoal:()=>{},setMovements:()=>{},goto:async goal=>{assert.equal(goal.isEnd(new Vec3(x,0,0)),true);assert.equal(movements.canDig,false);assert.equal(movements.allow1by1towers,false);assert.deepEqual(movements.scafoldingBlocks,[]);bot.entity.position=new Vec3(x,0,0);bot.inventory.slots[9]={name:'emerald',count:3};bot.emit('playerCollect',bot.entity,bot.entities[id])}}
   const r=await collect.handler(bot,selected===undefined?[]:[selected],{movements});assert.equal(r.ok,true);assert.equal(r.target.entityId,id);assert.equal(r.changes[0].delta,3);assert.equal(bot.listenerCount('playerCollect'),0);assert.equal(movements.canDig,true);assert.deepEqual(movements.scafoldingBlocks,[1])
+})
+test('collect accepts a nearby path node above farmland and keeps the item target on path failure', async () => {
+  const bot=basic()
+  bot.entity.id=10
+  const drop={id:22,name:'item',position:new Vec3(-18.687,-60.0625,-0.79),getDroppedItem:()=>({name:'wheat',count:1})}
+  bot.entities={22:drop}
+  bot.pathfinder={setGoal(){},setMovements(){},async goto(goal){
+    assert.equal(goal.isEnd(new Vec3(-19,-60,-1)),true)
+    assert.equal(goal.isEnd(new Vec3(-18,-60,-1)),true)
+    assert.equal(goal.isEnd(new Vec3(-22,-60,-1)),false)
+    throw Object.assign(new Error('No path'),{name:'NoPath'})
+  }}
+  const response=await collect.handler(bot,['22'],{movements:{}})
+  assert.equal(response.errorCode,'PATH_NOT_FOUND')
+  assert.equal(response.target.entityId,22)
+  assert.equal(response.target.item,'wheat')
+  assert.equal(bot.listenerCount('playerCollect'),0)
+})
+test('collect distinguishes the requested pickup from incidental pickups when the path fails', async () => {
+  for (const collectedId of [22,23]) {
+    const bot=basic()
+    bot.entity.id=10
+    bot.entities={22:{id:22,name:'item',position:new Vec3(2,0,0),getDroppedItem:()=>({name:'wheat',count:1})}}
+    bot.pathfinder={setGoal(){},setMovements(){},async goto(){
+      bot.inventory.slots[9]={name:'wheat',count:1}
+      bot.emit('playerCollect',bot.entity,{id:collectedId})
+      throw Object.assign(new Error('No path'),{name:'NoPath'})
+    }}
+    const response=await collect.handler(bot,['22'],{movements:{}})
+    assert.equal(response.ok,collectedId===22)
+    assert.equal(response.target.entityId,22)
+    assert.equal(bot.listenerCount('playerCollect'),0)
+  }
 })
 function craftingBot() {
   const bot=basic();bot.registry=require('minecraft-data')('1.21.11');bot.entity={position:new Vec3(0,0,0)}

@@ -63,7 +63,7 @@ test('invalid replies remain bounded and creative/multiple commands are rejected
   const brain = activeBrain()
   brain.llm.chat = async () => 'not a command'
   for (let i = 0; i < 25; i++) await brain.tick()
-  assert.equal(brain.history.length, 10)
+  assert.equal(brain.timeline.entries.length, 10)
   assert.equal(brain.pickCommand('pos\nhp'), null)
   assert.equal(brain.pickCommand('setinventory 36 diamond 64'), null)
   brain.stop()
@@ -101,7 +101,7 @@ test('Brain context contains goal and history without executing automatic state 
   const context = await brain.gatherState()
   assert.deepEqual(commands, [])
   assert.match(context, /GOAL: inspect a chest/)
-  assert.match(context, /say ready -> Message sent/)
+  assert.match(context, /"command":"say ready","result":\{"message":"Message sent"\}/)
   assert.doesNotMatch(context, /STATE:|unexpected snapshot/)
   assert.match(brain.buildSystem(), /No fresh state snapshot is supplied automatically/)
   const controller = new AbortController()
@@ -145,7 +145,7 @@ test('Brain preserves complete command results and keeps the existing ten-entry 
   const full = JSON.stringify({ recipes: Array.from({ length: 20 }, (_, index) => ({ index, item: 'wool' + index })) })
   brain.remember('recipes red_bed', full)
   assert.ok((await brain.gatherState()).includes(full))
-  assert.equal(brain.history[0][1], full)
+  assert.deepEqual(brain.timeline.entries[0].result, JSON.parse(full))
   const longInventory = 'inventory detail '.repeat(1000)
   brain.remember('inventory', longInventory)
   assert.ok((await brain.gatherState()).includes(longInventory))
@@ -154,10 +154,12 @@ test('Brain preserves complete command results and keeps the existing ten-entry 
   assert.ok(state.includes('last white recipe'))
   assert.ok(state.includes(full))
   for (let i = 0; i < 10; i++) brain.remember('pos', 'record ' + i)
-  assert.equal(brain.history.length, 10)
-  assert.deepEqual(brain.history[0], ['pos', 'record 0'])
+  assert.equal(brain.timeline.entries.length, 10)
+  assert.equal(brain.timeline.entries[0].seq, 4)
+  assert.equal(brain.timeline.entries[0].command, 'pos')
+  assert.equal(brain.timeline.entries[0].result.message, 'record 0')
   assert.ok(!(await brain.gatherState()).includes(full))
-  assert.equal(new Brain(createAgent(), {}, { emit() {} }).history.length, 0)
+  assert.equal(new Brain(createAgent(), {}, { emit() {} }).timeline.entries.length, 0)
 })
 
 test('Brain preserves structured recipe query hints in failed command history', async () => {
@@ -166,7 +168,7 @@ test('Brain preserves structured recipe query hints in failed command history', 
     : { ok: true, output: 'state' } })
   brain.llm.chat = async () => 'craft white_bed'
   await brain.tick()
-  assert.equal(JSON.parse(brain.history.at(-1)[1]).nextQuery,'recipes white_bed')
+  assert.equal(brain.timeline.entries.at(-1).result.nextQuery,'recipes white_bed')
   brain.stop()
 })
 
@@ -177,7 +179,7 @@ test('Brain preserves partial crafting output and confirmed deltas after a timeo
     : { ok: true, output: 'state' } })
   brain.llm.chat = async () => 'craft powered_rail 64 table'
   await brain.tick()
-  const history = brain.history.at(-1)[1]
+  const history = JSON.stringify(brain.timeline.entries.at(-1).result)
   assert.match(history, /timed out/)
   assert.match(history, /inspect before retrying/)
   assert.match(history, /"completedExecutions":42/)

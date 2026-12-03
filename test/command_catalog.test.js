@@ -75,8 +75,7 @@ test('semantic categories match the same groups in command metadata and Brain pr
       assert.equal(categoryFor(name), id)
       const command = list.find(command => command.name === name)
       assert.equal(command.category, id)
-      const visible = name === 'drop' ? require('../src/commands/drop_input') : command
-      assert.ok(promptSection.includes(`${visible.usage} -- ${visible.description}`), name)
+      assert.ok(promptSection.includes(`${command.usage} -- ${command.description}`), name)
     }
   }
   const interaction = groups.find(group => group.id === 'interaction')

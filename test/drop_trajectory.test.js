@@ -27,9 +27,10 @@ test('throw search chooses an angle on supported terrain and rejects obstacles a
   assert.equal(findThrowAim({...bot,blockAt:()=>null}, origin, target), null)
 })
 
-test('Brain exposes and accepts assisted drop only with explicit opt-in', () => {
-  for (const enabled of [false, true]) {
-    const brain = new Brain({}, {}, {}, {allowAssistedDrop:enabled, allowedCommands:['drop']})
+test('Brain enables assisted drop by default and permits an explicit baseline opt-out', () => {
+  for (const options of [{}, {allowAssistedDrop:true}, {allowAssistedDrop:false}]) {
+    const enabled = options.allowAssistedDrop !== false
+    const brain = new Brain({}, {}, {}, {...options, allowedCommands:['drop']})
     assert.equal(brain.table.includes('[to <player>]'), enabled)
     assert.equal(brain.pickCommand('drop bread'), 'drop bread')
     assert.equal(brain.pickCommand('drop bread 1 to Target'), enabled ? 'drop bread 1 to Target' : null)

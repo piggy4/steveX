@@ -36,7 +36,7 @@ function hasRoom(bot, recipe, times) {
 
 const skill = {
   name: 'craft',
-  description: 'Craft from backpack and reachable table; times=executions 1..64, not items; optional recipeIndex selects an exact catalog entry without fallback; one executable recipe runs, multiple return availableRecipes; reports observed net inventory changes',
+  description: 'Close any open window before crafting. When a reachable crafting table is needed, craft opens and closes it automatically; do not open it manually. times=executions 1..64, not items; optional recipeIndex selects an exact catalog entry without fallback; one executable recipe runs, multiple return availableRecipes; reports observed net inventory changes',
   usage: 'craft <itemName> [times] [auto|hand|table] [recipeIndex]',
   args: { itemName: { required: true }, times: { required: false, default: 1, desc: 'Recipe executions, not output quantity (1..64)' }, station: { required: false, default: 'auto' }, recipeIndex: { required: false, desc: '1-based index from recipes for this exact item; omit only if unambiguous' } },
   handler: operation('craft', async (bot, args, agent, { signal } = {}) => {
