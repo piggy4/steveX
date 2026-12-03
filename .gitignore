@@ -27,3 +27,7 @@ vendor/**/run-renderer/
 
 # IDE specific files
 steveX.code-workspace
+
+# Python
+__pycache__/
+*.py[cod]

@@ -1,0 +1,383 @@
+{
+  "score": 119.0,
+  "total": 168,
+  "percentage": 70.83333333333334,
+  "full_turns": 0,
+  "turn_count": 24,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 24.0,
+      "total": 24
+    },
+    "shape": {
+      "score": 93.0,
+      "total": 120
+    },
+    "material": {
+      "score": 2.0,
+      "total": 24
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a wheelchair-accessible house for two elderly people and one caregiver: single level, 3 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a wheelchair-accessible house for two elderly people and one caregiver: single level, 3 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a wheelchair-accessible house for two elderly people and one caregiver: single level, 3 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide.",
+          "score": 2.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 3,
+          "prompt": "Build a single-level house for two elderly wheelchair users and one caregiver: 3 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 4,
+          "prompt": "Create a single-level house for two elderly wheelchair users and one caregiver: 3 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 5,
+          "prompt": "Construct a single-level house for two elderly wheelchair users and one caregiver: 3 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a wheelchair-accessible house for one elderly person and one caregiver: single level, 2 rooms, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a wheelchair-accessible house for one elderly person and one caregiver: single level, 2 rooms, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a wheelchair-accessible house for one elderly person and one caregiver: single level, 2 rooms, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 3,
+          "prompt": "Build a single-level house for one elderly wheelchair user and one caregiver: 2 rooms, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 4,
+          "prompt": "Create a single-level house for one elderly wheelchair user and one caregiver: 2 rooms, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 5,
+          "prompt": "Construct a single-level house for one elderly wheelchair user and one caregiver: 2 rooms, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a wheelchair-accessible house for two elderly people: single level, 2 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create a wheelchair-accessible house for two elderly people: single level, 2 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct a wheelchair-accessible house for two elderly people: single level, 2 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 3,
+          "prompt": "Build a single-level house for two elderly wheelchair users: 2 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 4,
+          "prompt": "Create a single-level house for two elderly wheelchair users: 2 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 5,
+          "prompt": "Construct a single-level house for two elderly wheelchair users: 2 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build a wheelchair-accessible house for one elderly person: single level, 1 room, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Create a wheelchair-accessible house for one elderly person: single level, 1 room, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Construct a wheelchair-accessible house for one elderly person: single level, 1 room, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 3,
+          "prompt": "Build a single-level house for one elderly wheelchair user: 1 room, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 4,
+          "prompt": "Create a single-level house for one elderly wheelchair user: 1 room, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 5,
+          "prompt": "Construct a single-level house for one elderly wheelchair user: 1 room, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

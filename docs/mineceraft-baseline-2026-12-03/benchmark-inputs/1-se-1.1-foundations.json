@@ -1,0 +1,482 @@
+[
+  {
+    "prompts": [
+      ["Lay the foundation for a 7x7 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 7x7 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [7, 7], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 7x7 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 7x7 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [7, 7], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 7x8 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 7x8 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [7, 8], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 7x8 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 7x8 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [7, 8], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 7x9 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 7x9 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [7, 9], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 7x9 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 7x9 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [7, 9], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 7x10 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 7x10 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [7, 10], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 7x10 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 7x10 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [7, 10], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 8x7 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 8x7 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [8, 7], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 8x7 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 8x7 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [8, 7], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 8x8 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 8x8 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [8, 8], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 8x8 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 8x8 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [8, 8], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 8x9 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 8x9 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [8, 9], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 8x9 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 8x9 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [8, 9], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 8x10 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 8x10 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [8, 10], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 8x10 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 8x10 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [8, 10], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 9x7 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 9x7 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [9, 7], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 9x7 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 9x7 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [9, 7], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 9x8 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 9x8 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [9, 8], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 9x8 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 9x8 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [9, 8], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 9x9 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 9x9 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [9, 9], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 9x9 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 9x9 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [9, 9], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 9x10 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 9x10 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [9, 10], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 9x10 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 9x10 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [9, 10], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 10x7 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 10x7 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [10, 7], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 10x7 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 10x7 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [10, 7], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 10x8 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 10x8 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [10, 8], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 10x8 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 10x8 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [10, 8], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 10x9 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 10x9 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [10, 9], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 10x9 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 10x9 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [10, 9], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 10x10 block rectangular building. Use stone blocks and make it one block deep."],
+      ["Install the foundation for a 10x10 block rectangular building. Use stone blocks and make it one block deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [10, 10], "y": 1}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay the foundation for a 10x10 block rectangular building. Use stone blocks and make it two blocks deep."],
+      ["Install the foundation for a 10x10 block rectangular building. Use stone blocks and make it two blocks deep."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "size.is_equal", "args": {"xz": [10, 10], "y": 2}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "efficiency.l1_dist", "args": {}}
+        ]
+    ]
+  }
+
+]

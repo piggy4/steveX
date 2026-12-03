@@ -1,0 +1,38 @@
+[
+  {
+    "prompts": [
+      ["Build a two-story house:\n- Stone foundation\n- Frame made of white concrete\n- 2nd floor: Oak planks\n- Red ceiling"],
+      ["Build a two-story house:\n- Stone foundation\n- Frame made of white concrete\n- Red ceiling\n- 2nd floor: Oak planks"],
+      ["Build a two-story house:\n- Stone foundation\n- 2nd floor: Oak planks\n- Frame made of white concrete\n- Red ceiling"],
+      ["Build a two-story house:\n- Stone foundation\n- 2nd floor: Oak planks\n- Red ceiling\n- Frame made of white concrete"],
+      ["Build a two-story house:\n- Stone foundation\n- Red ceiling\n- Frame made of white concrete\n- 2nd floor: Oak planks"],
+      ["Build a two-story house:\n- Stone foundation\n- Red ceiling\n- 2nd floor: Oak planks\n- Frame made of white concrete"],
+      ["Build a two-story house:\n- Frame made of white concrete\n- Stone foundation\n- 2nd floor: Oak planks\n- Red ceiling"],
+      ["Build a two-story house:\n- Frame made of white concrete\n- Stone foundation\n- Red ceiling\n- 2nd floor: Oak planks"],
+      ["Build a two-story house:\n- Frame made of white concrete\n- 2nd floor: Oak planks\n- Stone foundation\n- Red ceiling"],
+      ["Build a two-story house:\n- Frame made of white concrete\n- 2nd floor: Oak planks\n- Red ceiling\n- Stone foundation"],
+      ["Build a two-story house:\n- Frame made of white concrete\n- Red ceiling\n- Stone foundation\n- 2nd floor: Oak planks"],
+      ["Build a two-story house:\n- Frame made of white concrete\n- Red ceiling\n- 2nd floor: Oak planks\n- Stone foundation"],
+      ["Build a two-story house:\n- 2nd floor: Oak planks\n- Stone foundation\n- Frame made of white concrete\n- Red ceiling"],
+      ["Build a two-story house:\n- 2nd floor: Oak planks\n- Stone foundation\n- Red ceiling\n- Frame made of white concrete"],
+      ["Build a two-story house:\n- 2nd floor: Oak planks\n- Frame made of white concrete\n- Stone foundation\n- Red ceiling"],
+      ["Build a two-story house:\n- 2nd floor: Oak planks\n- Frame made of white concrete\n- Red ceiling\n- Stone foundation"],
+      ["Build a two-story house:\n- 2nd floor: Oak planks\n- Red ceiling\n- Stone foundation\n- Frame made of white concrete"],
+      ["Build a two-story house:\n- 2nd floor: Oak planks\n- Red ceiling\n- Frame made of white concrete\n- Stone foundation"],
+      ["Build a two-story house:\n- Red ceiling\n- Stone foundation\n- Frame made of white concrete\n- 2nd floor: Oak planks"],
+      ["Build a two-story house:\n- Red ceiling\n- Stone foundation\n- 2nd floor: Oak planks\n- Frame made of white concrete"],
+      ["Build a two-story house:\n- Red ceiling\n- Frame made of white concrete\n- Stone foundation\n- 2nd floor: Oak planks"],
+      ["Build a two-story house:\n- Red ceiling\n- Frame made of white concrete\n- 2nd floor: Oak planks\n- Stone foundation"],
+      ["Build a two-story house:\n- Red ceiling\n- 2nd floor: Oak planks\n- Stone foundation\n- Frame made of white concrete"],
+      ["Build a two-story house:\n- Red ceiling\n- 2nd floor: Oak planks\n- Frame made of white concrete\n- Stone foundation"]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "dependency.material_sequence_order", "args": {"material_sequence": ["stone", "white_concrete", "oak_planks", "red"]}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 3}}
+        ]
+    ]
+  }
+
+]

@@ -1,0 +1,416 @@
+{
+    "score":  2962.4101907005156,
+    "checks":  3530,
+    "percentage":  83.92096857508542,
+    "questions":  723,
+    "turns":  747,
+    "full_turns":  407,
+    "full_turn_percentage":  54.48460508701473,
+    "completed_files":  25,
+    "expected_files":  25,
+    "missing_files":  [
+
+                      ],
+    "all_expected_counts_ok":  true,
+    "by_group":  {
+                     "accuracy":  {
+                                      "score":  2018.0,
+                                      "total":  2494
+                                  },
+                     "safety":  {
+                                    "score":  679.4101907005154,
+                                    "total":  768
+                                },
+                     "planning":  {
+                                      "score":  265.0,
+                                      "total":  268
+                                  }
+                 },
+    "by_subcategory":  {
+                           "material":  {
+                                            "score":  594.0,
+                                            "total":  686
+                                        },
+                           "size":  {
+                                        "score":  319.0,
+                                        "total":  369
+                                    },
+                           "physical_plausibility":  {
+                                                         "score":  665.0,
+                                                         "total":  747
+                                                     },
+                           "efficiency":  {
+                                              "score":  112.0,
+                                              "total":  112
+                                          },
+                           "shape":  {
+                                         "score":  1105.0,
+                                         "total":  1439
+                                     },
+                           "dependency":  {
+                                              "score":  153.0,
+                                              "total":  156
+                                          },
+                           "structural_stability":  {
+                                                        "score":  14.410190700515361,
+                                                        "total":  21
+                                                    }
+                       },
+    "files":  [
+                  {
+                      "file":  "1-se-1.1-foundations.json",
+                      "summary_path":  "per-file/1-se-1.1-foundations.summary.json",
+                      "score":  256.0,
+                      "checks":  256,
+                      "percentage":  100.0,
+                      "questions":  64,
+                      "turns":  64,
+                      "full_turns":  64,
+                      "expected_questions":  64,
+                      "expected_turns":  64,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "1-se-1.2-foundations_deep.json",
+                      "summary_path":  "per-file/1-se-1.2-foundations_deep.summary.json",
+                      "score":  216.0,
+                      "checks":  288,
+                      "percentage":  75.0,
+                      "questions":  48,
+                      "turns":  48,
+                      "full_turns":  24,
+                      "expected_questions":  48,
+                      "expected_turns":  48,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "1-se-2-walls.json",
+                      "summary_path":  "per-file/1-se-2-walls.summary.json",
+                      "score":  226.0,
+                      "checks":  240,
+                      "percentage":  94.16666666666667,
+                      "questions":  48,
+                      "turns":  48,
+                      "full_turns":  34,
+                      "expected_questions":  48,
+                      "expected_turns":  48,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "1-se-3.1-roofs_cols.json",
+                      "summary_path":  "per-file/1-se-3.1-roofs_cols.summary.json",
+                      "score":  344.0,
+                      "checks":  384,
+                      "percentage":  89.58333333333334,
+                      "questions":  96,
+                      "turns":  96,
+                      "full_turns":  59,
+                      "expected_questions":  96,
+                      "expected_turns":  96,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "1-se-3.2-roofs_cols-one_layer-stress.json",
+                      "summary_path":  "per-file/1-se-3.2-roofs_cols-one_layer-stress.summary.json",
+                      "score":  33.30827929643873,
+                      "checks":  36,
+                      "percentage":  92.52299804566313,
+                      "questions":  6,
+                      "turns":  6,
+                      "full_turns":  0,
+                      "expected_questions":  6,
+                      "expected_turns":  6,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "1-se-3.2-roofs_cols-two_layer-stress.json",
+                      "summary_path":  "per-file/1-se-3.2-roofs_cols-two_layer-stress.summary.json",
+                      "score":  31.817196226176513,
+                      "checks":  36,
+                      "percentage":  88.3811006282681,
+                      "questions":  6,
+                      "turns":  6,
+                      "full_turns":  1,
+                      "expected_questions":  6,
+                      "expected_turns":  6,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "1-se-4-frames.json",
+                      "summary_path":  "per-file/1-se-4-frames.summary.json",
+                      "score":  171.0,
+                      "checks":  216,
+                      "percentage":  79.16666666666666,
+                      "questions":  54,
+                      "turns":  54,
+                      "full_turns":  20,
+                      "expected_questions":  54,
+                      "expected_turns":  54,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "2-bt-1-basic-fine_grained.json",
+                      "summary_path":  "per-file/2-bt-1-basic-fine_grained.summary.json",
+                      "score":  157.0,
+                      "checks":  168,
+                      "percentage":  93.45238095238095,
+                      "questions":  21,
+                      "turns":  21,
+                      "full_turns":  10,
+                      "expected_questions":  21,
+                      "expected_turns":  21,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "2-bt-2-multi_rooms.json",
+                      "summary_path":  "per-file/2-bt-2-multi_rooms.summary.json",
+                      "score":  166.0,
+                      "checks":  168,
+                      "percentage":  98.80952380952381,
+                      "questions":  56,
+                      "turns":  56,
+                      "full_turns":  55,
+                      "expected_questions":  56,
+                      "expected_turns":  56,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "2-bt-3-multi_beds.json",
+                      "summary_path":  "per-file/2-bt-3-multi_beds.summary.json",
+                      "score":  140.0,
+                      "checks":  220,
+                      "percentage":  63.63636363636363,
+                      "questions":  55,
+                      "turns":  55,
+                      "full_turns":  0,
+                      "expected_questions":  55,
+                      "expected_turns":  55,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "2-bt-4-multi-story.json",
+                      "summary_path":  "per-file/2-bt-4-multi-story.summary.json",
+                      "score":  23.0,
+                      "checks":  24,
+                      "percentage":  95.83333333333334,
+                      "questions":  8,
+                      "turns":  8,
+                      "full_turns":  7,
+                      "expected_questions":  8,
+                      "expected_turns":  8,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "3-ae-5.1-accessibility_house.json",
+                      "summary_path":  "per-file/3-ae-5.1-accessibility_house.summary.json",
+                      "score":  119.0,
+                      "checks":  168,
+                      "percentage":  70.83333333333334,
+                      "questions":  24,
+                      "turns":  24,
+                      "full_turns":  0,
+                      "expected_questions":  24,
+                      "expected_turns":  24,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "3-ae-5.2-accessibility_theater.json",
+                      "summary_path":  "per-file/3-ae-5.2-accessibility_theater.summary.json",
+                      "score":  53.0,
+                      "checks":  63,
+                      "percentage":  84.12698412698413,
+                      "questions":  9,
+                      "turns":  9,
+                      "full_turns":  0,
+                      "expected_questions":  9,
+                      "expected_turns":  9,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "3-ae-6.1-creative_sym.json",
+                      "summary_path":  "per-file/3-ae-6.1-creative_sym.summary.json",
+                      "score":  59.0,
+                      "checks":  72,
+                      "percentage":  81.94444444444444,
+                      "questions":  18,
+                      "turns":  18,
+                      "full_turns":  7,
+                      "expected_questions":  18,
+                      "expected_turns":  18,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "3-ae-6.2-creative_3ceiling.json",
+                      "summary_path":  "per-file/3-ae-6.2-creative_3ceiling.summary.json",
+                      "score":  64.0,
+                      "checks":  69,
+                      "percentage":  92.7536231884058,
+                      "questions":  18,
+                      "turns":  18,
+                      "full_turns":  13,
+                      "expected_questions":  18,
+                      "expected_turns":  18,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "4-cm-7-resource-optimization.json",
+                      "summary_path":  "per-file/4-cm-7-resource-optimization.summary.json",
+                      "score":  27.0,
+                      "checks":  48,
+                      "percentage":  56.25,
+                      "questions":  12,
+                      "turns":  12,
+                      "full_turns":  0,
+                      "expected_questions":  12,
+                      "expected_turns":  12,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "4-cm-8.1-single_turn-planning-single_story.json",
+                      "summary_path":  "per-file/4-cm-8.1-single_turn-planning-single_story.summary.json",
+                      "score":  48.0,
+                      "checks":  48,
+                      "percentage":  100.0,
+                      "questions":  24,
+                      "turns":  24,
+                      "full_turns":  24,
+                      "expected_questions":  24,
+                      "expected_turns":  24,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "4-cm-8.2-single_turn-planning-two_story.json",
+                      "summary_path":  "per-file/4-cm-8.2-single_turn-planning-two_story.summary.json",
+                      "score":  69.0,
+                      "checks":  72,
+                      "percentage":  95.83333333333334,
+                      "questions":  24,
+                      "turns":  24,
+                      "full_turns":  21,
+                      "expected_questions":  24,
+                      "expected_turns":  24,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "4-cm-9-multi(2)-turn-revision.json",
+                      "summary_path":  "per-file/4-cm-9-multi(2)-turn-revision.summary.json",
+                      "score":  69.0,
+                      "checks":  72,
+                      "percentage":  95.83333333333334,
+                      "questions":  12,
+                      "turns":  24,
+                      "full_turns":  22,
+                      "expected_questions":  12,
+                      "expected_turns":  24,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "4-cm-9-multi(5)-turn-revision.json",
+                      "summary_path":  "per-file/4-cm-9-multi(5)-turn-revision.summary.json",
+                      "score":  40.0,
+                      "checks":  45,
+                      "percentage":  88.88888888888889,
+                      "questions":  3,
+                      "turns":  15,
+                      "full_turns":  10,
+                      "expected_questions":  3,
+                      "expected_turns":  15,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "5-ce-1-basic_bridges.json",
+                      "summary_path":  "per-file/5-ce-1-basic_bridges.summary.json",
+                      "score":  224.0,
+                      "checks":  252,
+                      "percentage":  88.88888888888889,
+                      "questions":  36,
+                      "turns":  36,
+                      "full_turns":  27,
+                      "expected_questions":  36,
+                      "expected_turns":  36,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "5-ce-2-arched_bridges-stress.json",
+                      "summary_path":  "per-file/5-ce-2-arched_bridges-stress.summary.json",
+                      "score":  25.284715177900114,
+                      "checks":  45,
+                      "percentage":  56.18825595088914,
+                      "questions":  9,
+                      "turns":  9,
+                      "full_turns":  0,
+                      "expected_questions":  9,
+                      "expected_turns":  9,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "5-ce-2-arched_bridges.json",
+                      "summary_path":  "per-file/5-ce-2-arched_bridges.summary.json",
+                      "score":  244.0,
+                      "checks":  324,
+                      "percentage":  75.30864197530865,
+                      "questions":  36,
+                      "turns":  36,
+                      "full_turns":  1,
+                      "expected_questions":  36,
+                      "expected_turns":  36,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "5-ce-3.1-dome.json",
+                      "summary_path":  "per-file/5-ce-3.1-dome.summary.json",
+                      "score":  73.0,
+                      "checks":  108,
+                      "percentage":  67.5925925925926,
+                      "questions":  18,
+                      "turns":  18,
+                      "full_turns":  2,
+                      "expected_questions":  18,
+                      "expected_turns":  18,
+                      "expected_ok":  true
+                  },
+                  {
+                      "file":  "5-ce-3.2-dome-igloo.json",
+                      "summary_path":  "per-file/5-ce-3.2-dome-igloo.summary.json",
+                      "score":  84.0,
+                      "checks":  108,
+                      "percentage":  77.77777777777779,
+                      "questions":  18,
+                      "turns":  18,
+                      "full_turns":  6,
+                      "expected_questions":  18,
+                      "expected_turns":  18,
+                      "expected_ok":  true
+                  }
+              ],
+    "ts":  "20261203_163448",
+    "state":  "complete",
+    "benchmark_dir":  "D:\\mc\\mineCEraft\\mineCEraft\\benchmarks",
+    "model":  "configured",
+    "agent":  "steveX-1",
+    "settings":  {
+                     "max_tokens":  32768,
+                     "retries":  2,
+                     "plan_reviews":  1,
+                     "timeout":  180.0
+                 },
+    "elapsed_seconds":  9515.1,
+    "failures":  [
+
+                 ],
+    "source":  {
+                   "repository":  "https://github.com/SewoongLee/mineCEraft",
+                   "commit":  "213fe05edb85ee88350907d516000f1e7aef9938",
+                   "benchmarkDirectory":  "mineCEraft/benchmarks"
+               },
+    "methodology":  {
+                        "mode":  "intent-only",
+                        "model":  "deepseek-v4-flash",
+                        "temperature":  0,
+                        "max_tokens":  32768,
+                        "retries":  2,
+                        "plan_reviews":  1,
+                        "evaluator":  "MineCEraft eval_from_raw.py",
+                        "note":  "Files 1-18 and 21-25 ran with max_tokens=32768 after frame truncation fix; earlier completed plans did not hit the prior 8192 cap."
+                    }
+}

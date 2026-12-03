@@ -1,0 +1,987 @@
+{
+  "score": 256.0,
+  "total": 256,
+  "percentage": 100.0,
+  "full_turns": 64,
+  "turn_count": 64,
+  "by_category": {
+    "material": {
+      "score": 64.0,
+      "total": 64
+    },
+    "size": {
+      "score": 64.0,
+      "total": 64
+    },
+    "physical_plausibility": {
+      "score": 64.0,
+      "total": 64
+    },
+    "efficiency": {
+      "score": 64.0,
+      "total": 64
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 7x7 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Install the foundation for a 7x7 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 7x7 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Install the foundation for a 7x7 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 7x8 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Install the foundation for a 7x8 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 7x8 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Install the foundation for a 7x8 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 7x9 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 1,
+          "prompt": "Install the foundation for a 7x9 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 7x9 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 1,
+          "prompt": "Install the foundation for a 7x9 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 7x10 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 1,
+          "prompt": "Install the foundation for a 7x10 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 7x10 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 1,
+          "prompt": "Install the foundation for a 7x10 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 8x7 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 1,
+          "prompt": "Install the foundation for a 8x7 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 8x7 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 1,
+          "prompt": "Install the foundation for a 8x7 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 8x8 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 1,
+          "prompt": "Install the foundation for a 8x8 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 8x8 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 1,
+          "prompt": "Install the foundation for a 8x8 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 25,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 12,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 8x9 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 26,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 12,
+          "variant": 1,
+          "prompt": "Install the foundation for a 8x9 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 27,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 13,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 8x9 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 28,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 13,
+          "variant": 1,
+          "prompt": "Install the foundation for a 8x9 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 29,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 14,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 8x10 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 30,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 14,
+          "variant": 1,
+          "prompt": "Install the foundation for a 8x10 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 31,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 15,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 8x10 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 32,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 15,
+          "variant": 1,
+          "prompt": "Install the foundation for a 8x10 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 33,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 16,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 9x7 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 34,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 16,
+          "variant": 1,
+          "prompt": "Install the foundation for a 9x7 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 35,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 17,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 9x7 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 36,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 17,
+          "variant": 1,
+          "prompt": "Install the foundation for a 9x7 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 37,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 18,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 9x8 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 38,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 18,
+          "variant": 1,
+          "prompt": "Install the foundation for a 9x8 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 39,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 19,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 9x8 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 40,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 19,
+          "variant": 1,
+          "prompt": "Install the foundation for a 9x8 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 41,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 20,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 9x9 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 42,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 20,
+          "variant": 1,
+          "prompt": "Install the foundation for a 9x9 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 43,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 21,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 9x9 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 44,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 21,
+          "variant": 1,
+          "prompt": "Install the foundation for a 9x9 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 45,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 22,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 9x10 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 46,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 22,
+          "variant": 1,
+          "prompt": "Install the foundation for a 9x10 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 47,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 23,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 9x10 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 48,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 23,
+          "variant": 1,
+          "prompt": "Install the foundation for a 9x10 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 49,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 24,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 10x7 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 50,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 24,
+          "variant": 1,
+          "prompt": "Install the foundation for a 10x7 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 51,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 25,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 10x7 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 52,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 25,
+          "variant": 1,
+          "prompt": "Install the foundation for a 10x7 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 53,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 26,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 10x8 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 54,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 26,
+          "variant": 1,
+          "prompt": "Install the foundation for a 10x8 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 55,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 27,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 10x8 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 56,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 27,
+          "variant": 1,
+          "prompt": "Install the foundation for a 10x8 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 57,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 28,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 10x9 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 58,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 28,
+          "variant": 1,
+          "prompt": "Install the foundation for a 10x9 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 59,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 29,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 10x9 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 60,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 29,
+          "variant": 1,
+          "prompt": "Install the foundation for a 10x9 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 61,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 30,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 10x10 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 62,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 30,
+          "variant": 1,
+          "prompt": "Install the foundation for a 10x10 block rectangular building. Use stone blocks and make it one block deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 63,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 31,
+          "variant": 0,
+          "prompt": "Lay the foundation for a 10x10 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 64,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 31,
+          "variant": 1,
+          "prompt": "Install the foundation for a 10x10 block rectangular building. Use stone blocks and make it two blocks deep.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

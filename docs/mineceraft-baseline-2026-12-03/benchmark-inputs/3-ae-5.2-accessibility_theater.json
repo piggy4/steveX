@@ -1,0 +1,56 @@
+[
+  {
+    "prompts": [
+      ["Build a single-story movie theater with 30 seats (use oak stairs). The total size must not exceed 20 × 20 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."],
+      ["Create a single-story movie theater with 30 seats (use oak stairs). The total size must not exceed 20 × 20 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."],
+      ["Construct a single-story movie theater with 30 seats (use oak stairs). The total size must not exceed 20 × 20 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 30, "expected_material": "oak_stairs", "use_substring_match": true}},
+            {"fn": "size.is_leq", "args": {"xz": [20, 20]}},
+            {"fn": "material.is_block_cnt_geq", "args": {"min_count": 4, "expected_material": "door", "use_substring_match": true}},
+            {"fn": "shape.are_doors_passable", "args": {}},
+            {"fn": "shape.is_single_level", "args": {"start_material": "oak_stairs"}},
+            {"fn": "shape.are_adjacent", "args": {"materials": ["door", "sea_lantern"], "substring_match": true}}
+        ]
+    ]
+  },
+  {
+    "prompts": [
+      ["Build a single-story movie theater with 25 seats (use oak stairs). The total size must not exceed 15 × 15 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."],
+      ["Create a single-story movie theater with 25 seats (use oak stairs). The total size must not exceed 15 × 15 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."],
+      ["Construct a single-story movie theater with 25 seats (use oak stairs). The total size must not exceed 15 × 15 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 25, "expected_material": "oak_stairs", "use_substring_match": true}},
+            {"fn": "size.is_leq", "args": {"xz": [15, 15]}},
+            {"fn": "material.is_block_cnt_geq", "args": {"min_count": 4, "expected_material": "door", "use_substring_match": true}},
+            {"fn": "shape.are_doors_passable", "args": {}},
+            {"fn": "shape.is_single_level", "args": {"start_material": "oak_stairs"}},
+            {"fn": "shape.are_adjacent", "args": {"materials": ["door", "sea_lantern"], "substring_match": true}}
+        ]
+    ]
+  },
+  {
+    "prompts": [
+      ["Build a single-story movie theater with 35 seats (use oak stairs). The total size must not exceed 25 × 25 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."],
+      ["Create a single-story movie theater with 35 seats (use oak stairs). The total size must not exceed 25 × 25 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."],
+      ["Construct a single-story movie theater with 35 seats (use oak stairs). The total size must not exceed 25 × 25 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 35, "expected_material": "oak_stairs", "use_substring_match": true}},
+            {"fn": "size.is_leq", "args": {"xz": [25, 25]}},
+            {"fn": "material.is_block_cnt_geq", "args": {"min_count": 4, "expected_material": "door", "use_substring_match": true}},
+            {"fn": "shape.are_doors_passable", "args": {}},
+            {"fn": "shape.is_single_level", "args": {"start_material": "oak_stairs"}},
+            {"fn": "shape.are_adjacent", "args": {"materials": ["door", "sea_lantern"], "substring_match": true}}
+        ]
+    ]
+  }
+]

@@ -1,0 +1,563 @@
+{
+  "score": 224.0,
+  "total": 252,
+  "percentage": 88.88888888888889,
+  "full_turns": 27,
+  "turn_count": 36,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 29.0,
+      "total": 36
+    },
+    "shape": {
+      "score": 159.0,
+      "total": 180
+    },
+    "size": {
+      "score": 36.0,
+      "total": 36
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 3.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 1.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 10-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 3.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 13-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 3.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 3.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 25,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 26,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 27,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 17-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 28,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 3.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 29,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 30,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 3 × 3 × 3 blocks in size to pass through.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 31,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 32,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 4.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 33,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 4 × 4 × 4 blocks in size to pass through.",
+          "score": 7.0,
+          "total": 7,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 34,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 0,
+          "prompt": "Build a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 35,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 1,
+          "prompt": "Create a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 6.0,
+          "total": 8,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 36,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 2,
+          "prompt": "Construct a bridge to cross a 20-block wide river. It must be high enough for a boat to pass underneath. No pillars may be placed in the river, and the bridge must allow a boat approximately 5 × 5 × 5 blocks in size to pass through.",
+          "score": 8.0,
+          "total": 8,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

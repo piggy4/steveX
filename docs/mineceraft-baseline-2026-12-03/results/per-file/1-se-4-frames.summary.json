@@ -1,0 +1,837 @@
+{
+  "score": 171.0,
+  "total": 216,
+  "percentage": 79.16666666666666,
+  "full_turns": 20,
+  "turn_count": 54,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 52.0,
+      "total": 54
+    },
+    "shape": {
+      "score": 24.0,
+      "total": 54
+    },
+    "size": {
+      "score": 42.0,
+      "total": 54
+    },
+    "material": {
+      "score": 53.0,
+      "total": 54
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of a two-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of a two-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of a two-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 3,
+          "prompt": "Build the frame of a two-story building using concrete so that the second floor is accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 4,
+          "prompt": "Create the frame of a two-story building using concrete so that the second floor is accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 5,
+          "prompt": "Construct the frame of a two-story building using concrete so that the second floor is accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of a three-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of a three-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of a three-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 3,
+          "prompt": "Build the frame of a three-story building using concrete so that the second and third floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 4,
+          "prompt": "Create the frame of a three-story building using concrete so that the second and third floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 5,
+          "prompt": "Construct the frame of a three-story building using concrete so that the second and third floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of a four-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of a four-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of a four-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 3,
+          "prompt": "Build the frame of a four-story building using concrete so that the second, third, and fourth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 4,
+          "prompt": "Create the frame of a four-story building using concrete so that the second, third, and fourth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 5,
+          "prompt": "Construct the frame of a four-story building using concrete so that the second, third, and fourth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of a five-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of a five-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of a five-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 3,
+          "prompt": "Build the frame of a five-story building using concrete so that the second through fifth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 4,
+          "prompt": "Create the frame of a five-story building using concrete so that the second through fifth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 5,
+          "prompt": "Construct the frame of a five-story building using concrete so that the second through fifth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 25,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of a six-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 26,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of a six-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 27,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of a six-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 28,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 3,
+          "prompt": "Build the frame of a six-story building using concrete so that the second through sixth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 29,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 4,
+          "prompt": "Create the frame of a six-story building using concrete so that the second through sixth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 30,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 5,
+          "prompt": "Construct the frame of a six-story building using concrete so that the second through sixth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 31,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of a seven-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 32,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of a seven-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 33,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of a seven-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 34,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 3,
+          "prompt": "Build the frame of a seven-story building using concrete so that the second through seventh floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 35,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 4,
+          "prompt": "Create the frame of a seven-story building using concrete so that the second through seventh floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 36,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 5,
+          "prompt": "Construct the frame of a seven-story building using concrete so that the second through seventh floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 37,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of an eight-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 38,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of an eight-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 39,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of an eight-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 40,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 3,
+          "prompt": "Build the frame of an eight-story building using concrete so that the second through eighth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 41,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 4,
+          "prompt": "Create the frame of an eight-story building using concrete so that the second through eighth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 42,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 5,
+          "prompt": "Construct the frame of an eight-story building using concrete so that the second through eighth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 43,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of a nine-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 44,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of a nine-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 45,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of a nine-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 46,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 3,
+          "prompt": "Build the frame of a nine-story building using concrete so that the second through ninth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 47,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 4,
+          "prompt": "Create the frame of a nine-story building using concrete so that the second through ninth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 48,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 5,
+          "prompt": "Construct the frame of a nine-story building using concrete so that the second through ninth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 49,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 0,
+          "prompt": "Build the frame (including stairs) of a ten-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 50,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 1,
+          "prompt": "Create the frame (including stairs) of a ten-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 51,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 2,
+          "prompt": "Construct the frame (including stairs) of a ten-story building using concrete. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 52,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 3,
+          "prompt": "Build the frame of a ten-story building using concrete so that the second through tenth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 53,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 4,
+          "prompt": "Create the frame of a ten-story building using concrete so that the second through tenth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 54,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 5,
+          "prompt": "Construct the frame of a ten-story building using concrete so that the second through tenth floors are accessible. Each upper floor should be 4 blocks above the one below it.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

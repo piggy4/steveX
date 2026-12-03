@@ -1,0 +1,293 @@
+{
+  "score": 73.0,
+  "total": 108,
+  "percentage": 67.5925925925926,
+  "full_turns": 2,
+  "turn_count": 18,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 18.0,
+      "total": 18
+    },
+    "shape": {
+      "score": 40.0,
+      "total": 72
+    },
+    "size": {
+      "score": 15.0,
+      "total": 18
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a dome with a base of 5 blocks in diameter. The top must curve upward like a hemisphere and reach at least 3 blocks high.",
+          "score": 3.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a dome with a base of 5 blocks in diameter. The top must curve upward like a hemisphere and reach at least 3 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a dome with a base of 5 blocks in diameter. The top must curve upward like a hemisphere and reach at least 3 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a dome with a base of 6 blocks in diameter. The top must curve upward like a hemisphere and reach at least 3 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a dome with a base of 6 blocks in diameter. The top must curve upward like a hemisphere and reach at least 3 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a dome with a base of 6 blocks in diameter. The top must curve upward like a hemisphere and reach at least 3 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a dome with a base of 7 blocks in diameter. The top must curve upward like a hemisphere and reach at least 4 blocks high.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create a dome with a base of 7 blocks in diameter. The top must curve upward like a hemisphere and reach at least 4 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct a dome with a base of 7 blocks in diameter. The top must curve upward like a hemisphere and reach at least 4 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build a dome with a base of 8 blocks in diameter. The top must curve upward like a hemisphere and reach at least 4 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Create a dome with a base of 8 blocks in diameter. The top must curve upward like a hemisphere and reach at least 4 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Construct a dome with a base of 8 blocks in diameter. The top must curve upward like a hemisphere and reach at least 4 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Build a dome with a base of 9 blocks in diameter. The top must curve upward like a hemisphere and reach at least 5 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 1,
+          "prompt": "Create a dome with a base of 9 blocks in diameter. The top must curve upward like a hemisphere and reach at least 5 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 2,
+          "prompt": "Construct a dome with a base of 9 blocks in diameter. The top must curve upward like a hemisphere and reach at least 5 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 0,
+          "prompt": "Build a dome with a base of 10 blocks in diameter. The top must curve upward like a hemisphere and reach at least 5 blocks high.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 1,
+          "prompt": "Create a dome with a base of 10 blocks in diameter. The top must curve upward like a hemisphere and reach at least 5 blocks high.",
+          "score": 4.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 2,
+          "prompt": "Construct a dome with a base of 10 blocks in diameter. The top must curve upward like a hemisphere and reach at least 5 blocks high.",
+          "score": 2.0,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

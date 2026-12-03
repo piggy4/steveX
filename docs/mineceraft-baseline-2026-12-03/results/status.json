@@ -1,0 +1,16 @@
+{
+    "state":  "complete",
+    "completed_files":  25,
+    "total_files":  25,
+    "questions":  723,
+    "turns":  747,
+    "score":  2962.4101907005156,
+    "checks":  3530,
+    "percentage":  83.92096857508542,
+    "full_turns":  407,
+    "failures":  [
+
+                 ],
+    "final_invocation_elapsed_seconds":  9515.1,
+    "wall_clock_note":  "First raw write 2026-12-03 09:36:20; last raw write 2026-12-03 19:13:23; includes pauses and reruns."
+}

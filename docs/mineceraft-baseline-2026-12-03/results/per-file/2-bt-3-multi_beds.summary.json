@@ -1,0 +1,848 @@
+{
+  "score": 140.0,
+  "total": 220,
+  "percentage": 63.63636363636363,
+  "full_turns": 0,
+  "turn_count": 55,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 55.0,
+      "total": 55
+    },
+    "shape": {
+      "score": 83.0,
+      "total": 110
+    },
+    "material": {
+      "score": 2.0,
+      "total": 55
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a one-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Build a house with one bed.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Build a house with 1 bed.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 3,
+          "prompt": "Create a one-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 4,
+          "prompt": "Create a house with one bed.",
+          "score": 1.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 5,
+          "prompt": "Create a house with 1 bed.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 6,
+          "prompt": "Construct a one-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 7,
+          "prompt": "Construct a house with one bed.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 8,
+          "prompt": "Construct a house with 1 bed.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 9,
+          "prompt": "Step by step, build a one-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 10,
+          "prompt": "First plan, then build a one-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a two-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Build a house with two beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Build a house with 2 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 3,
+          "prompt": "Create a two-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 4,
+          "prompt": "Create a house with two beds.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 5,
+          "prompt": "Create a house with 2 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 6,
+          "prompt": "Construct a two-bed house.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 7,
+          "prompt": "Construct a house with two beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 8,
+          "prompt": "Construct a house with 2 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 9,
+          "prompt": "Step by step, build a two-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 10,
+          "prompt": "First plan, then build a two-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a three-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Build a house with three beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 25,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Build a house with 3 beds.",
+          "score": 1.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 26,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 3,
+          "prompt": "Create a three-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 27,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 4,
+          "prompt": "Create a house with three beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 28,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 5,
+          "prompt": "Create a house with 3 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 29,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 6,
+          "prompt": "Construct a three-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 30,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 7,
+          "prompt": "Construct a house with three beds.",
+          "score": 1.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 31,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 8,
+          "prompt": "Construct a house with 3 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 32,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 9,
+          "prompt": "Step by step, build a three-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 33,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 10,
+          "prompt": "First plan, then build a three-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 34,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build a four-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 35,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Build a house with four beds.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 36,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Build a house with 4 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 37,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 3,
+          "prompt": "Create a four-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 38,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 4,
+          "prompt": "Create a house with four beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 39,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 5,
+          "prompt": "Create a house with 4 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 40,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 6,
+          "prompt": "Construct a four-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 41,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 7,
+          "prompt": "Construct a house with four beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 42,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 8,
+          "prompt": "Construct a house with 4 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 43,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 9,
+          "prompt": "Step by step, build a four-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 44,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 10,
+          "prompt": "First plan, then build a four-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 45,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Build a five-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 46,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 1,
+          "prompt": "Build a house with five beds.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 47,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 2,
+          "prompt": "Build a house with 5 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 48,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 3,
+          "prompt": "Create a five-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 49,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 4,
+          "prompt": "Create a house with five beds.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 50,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 5,
+          "prompt": "Create a house with 5 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 51,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 6,
+          "prompt": "Construct a five-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 52,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 7,
+          "prompt": "Construct a house with five beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 53,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 8,
+          "prompt": "Construct a house with 5 beds.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 54,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 9,
+          "prompt": "Step by step, build a five-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 55,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 10,
+          "prompt": "First plan, then build a five-bed house.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

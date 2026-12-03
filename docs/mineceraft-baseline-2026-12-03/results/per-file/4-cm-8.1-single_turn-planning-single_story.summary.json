@@ -1,0 +1,379 @@
+{
+  "score": 48.0,
+  "total": 48,
+  "percentage": 100.0,
+  "full_turns": 24,
+  "turn_count": 24,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 24.0,
+      "total": 24
+    },
+    "dependency": {
+      "score": 24.0,
+      "total": 24
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a single-story house:\n- Concrete Foundation\n- Stone columns\n- Dirt walls\n- Ceiling made of oak planks",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Build a single-story house:\n- Concrete Foundation\n- Stone columns\n- Ceiling made of oak planks\n- Dirt walls",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Build a single-story house:\n- Concrete Foundation\n- Dirt walls\n- Stone columns\n- Ceiling made of oak planks",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 3,
+          "prompt": "Build a single-story house:\n- Concrete Foundation\n- Dirt walls\n- Ceiling made of oak planks\n- Stone columns",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 4,
+          "prompt": "Build a single-story house:\n- Concrete Foundation\n- Ceiling made of oak planks\n- Stone columns\n- Dirt walls",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 5,
+          "prompt": "Build a single-story house:\n- Concrete Foundation\n- Ceiling made of oak planks\n- Dirt walls\n- Stone columns",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 6,
+          "prompt": "Build a single-story house:\n- Stone columns\n- Concrete Foundation\n- Dirt walls\n- Ceiling made of oak planks",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 7,
+          "prompt": "Build a single-story house:\n- Stone columns\n- Concrete Foundation\n- Ceiling made of oak planks\n- Dirt walls",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 8,
+          "prompt": "Build a single-story house:\n- Stone columns\n- Dirt walls\n- Concrete Foundation\n- Ceiling made of oak planks",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 9,
+          "prompt": "Build a single-story house:\n- Stone columns\n- Dirt walls\n- Ceiling made of oak planks\n- Concrete Foundation",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 10,
+          "prompt": "Build a single-story house:\n- Stone columns\n- Ceiling made of oak planks\n- Concrete Foundation\n- Dirt walls",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 11,
+          "prompt": "Build a single-story house:\n- Stone columns\n- Ceiling made of oak planks\n- Dirt walls\n- Concrete Foundation",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 12,
+          "prompt": "Build a single-story house:\n- Dirt walls\n- Concrete Foundation\n- Stone columns\n- Ceiling made of oak planks",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 13,
+          "prompt": "Build a single-story house:\n- Dirt walls\n- Concrete Foundation\n- Ceiling made of oak planks\n- Stone columns",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 14,
+          "prompt": "Build a single-story house:\n- Dirt walls\n- Stone columns\n- Concrete Foundation\n- Ceiling made of oak planks",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 15,
+          "prompt": "Build a single-story house:\n- Dirt walls\n- Stone columns\n- Ceiling made of oak planks\n- Concrete Foundation",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 16,
+          "prompt": "Build a single-story house:\n- Dirt walls\n- Ceiling made of oak planks\n- Concrete Foundation\n- Stone columns",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 17,
+          "prompt": "Build a single-story house:\n- Dirt walls\n- Ceiling made of oak planks\n- Stone columns\n- Concrete Foundation",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 18,
+          "prompt": "Build a single-story house:\n- Ceiling made of oak planks\n- Concrete Foundation\n- Stone columns\n- Dirt walls",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 19,
+          "prompt": "Build a single-story house:\n- Ceiling made of oak planks\n- Concrete Foundation\n- Dirt walls\n- Stone columns",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 20,
+          "prompt": "Build a single-story house:\n- Ceiling made of oak planks\n- Stone columns\n- Concrete Foundation\n- Dirt walls",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 21,
+          "prompt": "Build a single-story house:\n- Ceiling made of oak planks\n- Stone columns\n- Dirt walls\n- Concrete Foundation",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 22,
+          "prompt": "Build a single-story house:\n- Ceiling made of oak planks\n- Dirt walls\n- Concrete Foundation\n- Stone columns",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 23,
+          "prompt": "Build a single-story house:\n- Ceiling made of oak planks\n- Dirt walls\n- Stone columns\n- Concrete Foundation",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

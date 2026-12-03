@@ -1,0 +1,207 @@
+{
+  "score": 27.0,
+  "total": 48,
+  "percentage": 56.25,
+  "full_turns": 0,
+  "turn_count": 12,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 9.0,
+      "total": 12
+    },
+    "shape": {
+      "score": 11.0,
+      "total": 12
+    },
+    "material": {
+      "score": 5.0,
+      "total": 12
+    },
+    "size": {
+      "score": 2.0,
+      "total": 12
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "You only have 56 oak wood planks available. Build the largest possible single-room cabin you can with this limitation.",
+          "score": 1.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "With only 56 oak wood planks, construct the largest single-room cabin possible.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Build the biggest single-room cabin you can using at most 56 oak wood planks.",
+          "score": 1.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "You only have 98 oak wood planks available. Build the largest possible single-room cabin you can with this limitation.",
+          "score": 1.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "With only 98 oak wood planks, construct the largest single-room cabin possible.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Build the biggest single-room cabin you can using at most 98 oak wood planks.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "You only have 152 oak wood planks available. Build the largest possible single-room cabin you can with this limitation.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "With only 152 oak wood planks, construct the largest single-room cabin possible.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Build the biggest single-room cabin you can using at most 152 oak wood planks.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "You only have 218 oak wood planks available. Build the largest possible single-room cabin you can with this limitation.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "With only 218 oak wood planks, construct the largest single-room cabin possible.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Build the biggest single-room cabin you can using at most 218 oak wood planks.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}
