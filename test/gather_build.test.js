@@ -40,13 +40,16 @@ test('coordinate dig protects approach terrain and restores settings, and refuse
   bot.blockAt=()=>current;bot.canDigBlock=()=>false;bot.pathfinder={setGoal:()=>{},setMovements:()=>{},goto:async()=>{assert.equal(movements.canDig,false);current={...block,stateId:2}}};bot.dig=async()=>{dug=true}
   const r=await dig.handler(bot,['1','0','0'],{bot,movements});assert.equal(r.ok,false);assert.equal(dug,false);assert.equal(movements.canDig,true);assert.deepEqual(movements.scafoldingBlocks,[1])
 })
-for(const selected of [undefined,'1'])test(`collect confirms own pickup for ${selected===undefined?'nearest drop':'explicit id'} and cleans listeners`, async () => {
+for(const selected of [undefined,'emerald'])test(`collect confirms own pickup for ${selected===undefined?'nearest drop':'exact item'} and cleans listeners`, async () => {
   const bot=basic();bot.entity={id:10,position:new Vec3(0,0,0)}
-  bot.entities={1:{id:1,name:'item',position:new Vec3(5,0,0)},2:{id:2,name:'item',position:new Vec3(2,0,0)}}
+  bot.entities={1:{name:'item',position:new Vec3(5,0,0),getDroppedItem:()=>({name:'emerald',count:3})},
+    2:{name:'item',position:new Vec3(2,0,0),getDroppedItem:()=>({name:selected?'emerald_block':'emerald',count:3})}}
   const movements={canDig:true,allow1by1towers:true,scafoldingBlocks:[1]}
   const id=selected===undefined?2:1,x=id===2?2:5
-  bot.pathfinder={setGoal:()=>{},setMovements:()=>{},goto:async goal=>{assert.equal(goal.isEnd(new Vec3(x,0,0)),true);assert.equal(movements.canDig,false);assert.equal(movements.allow1by1towers,false);assert.deepEqual(movements.scafoldingBlocks,[]);bot.entity.position=new Vec3(x,0,0);bot.inventory.slots[9]={name:'emerald',count:3};bot.emit('playerCollect',bot.entity,bot.entities[id])}}
-  const r=await collect.handler(bot,selected===undefined?[]:[selected],{movements});assert.equal(r.ok,true);assert.equal(r.target.entityId,id);assert.equal(r.changes[0].delta,3);assert.equal(bot.listenerCount('playerCollect'),0);assert.equal(movements.canDig,true);assert.deepEqual(movements.scafoldingBlocks,[1])
+  bot.inventory.slots[9]={name:'emerald',count:2}
+  bot.inventory.slots[10]={name:'stick',count:4}
+  bot.pathfinder={setGoal:()=>{},setMovements:()=>{},goto:async goal=>{assert.equal(goal.isEnd(new Vec3(x,0,0)),true);assert.equal(movements.canDig,false);assert.equal(movements.allow1by1towers,false);assert.deepEqual(movements.scafoldingBlocks,[]);bot.entity.position=new Vec3(x,0,0);bot.inventory.slots[9]={name:'emerald',count:5};bot.emit('playerCollect',bot.entity,bot.entities[id])}}
+  const r=await collect.handler(bot,selected===undefined?[]:['item','minecraft:emerald'],{movements});assert.equal(r.ok,true);assert.equal(r.target.item,'emerald');assert.equal(r.target.position.x,x);assert.deepEqual(r.changes,[{kind:'inventory',item:'emerald',delta:3,carriedAfter:5}]);assert.equal(bot.listenerCount('playerCollect'),0);assert.equal(movements.canDig,true);assert.deepEqual(movements.scafoldingBlocks,[1])
 })
 test('collect accepts a nearby path node above farmland and keeps the item target on path failure', async () => {
   const bot=basic()
@@ -59,26 +62,31 @@ test('collect accepts a nearby path node above farmland and keeps the item targe
     assert.equal(goal.isEnd(new Vec3(-22,-60,-1)),false)
     throw Object.assign(new Error('No path'),{name:'NoPath'})
   }}
-  const response=await collect.handler(bot,['22'],{movements:{}})
+  const response=await collect.handler(bot,['item','wheat'],{movements:{}})
   assert.equal(response.errorCode,'PATH_NOT_FOUND')
-  assert.equal(response.target.entityId,22)
   assert.equal(response.target.item,'wheat')
   assert.equal(bot.listenerCount('playerCollect'),0)
 })
-test('collect distinguishes the requested pickup from incidental pickups when the path fails', async () => {
-  for (const collectedId of [22,23]) {
+test('collect accepts a different matching stack but not another item or another player', async () => {
+  for (const [name, own, succeeds] of [['wheat',true,true],['wheat_seeds',true,false],['wheat',false,false]]) {
     const bot=basic()
     bot.entity.id=10
     bot.entities={22:{id:22,name:'item',position:new Vec3(2,0,0),getDroppedItem:()=>({name:'wheat',count:1})}}
     bot.pathfinder={setGoal(){},setMovements(){},async goto(){
       bot.inventory.slots[9]={name:'wheat',count:1}
-      bot.emit('playerCollect',bot.entity,{id:collectedId})
+      bot.emit('playerCollect',own?bot.entity:{id:11},{id:99,name:'item',getDroppedItem:()=>({name})})
       throw Object.assign(new Error('No path'),{name:'NoPath'})
     }}
-    const response=await collect.handler(bot,['22'],{movements:{}})
-    assert.equal(response.ok,collectedId===22)
-    assert.equal(response.target.entityId,22)
+    const response=await collect.handler(bot,['item','wheat'],{movements:{}})
+    assert.equal(response.ok,succeeds)
+    assert.equal(response.target.item,'wheat')
+    assert.equal('entityId' in response.target,false)
     assert.equal(bot.listenerCount('playerCollect'),0)
+  }
+})
+test('collect rejects a bare numeric ID, missing item name, and extra arguments', async () => {
+  for (const args of [['22'],['item'],['item','wheat','22']]) {
+    assert.equal((await collect.handler({},args,{})).errorCode,'INVALID_ARGUMENTS')
   }
 })
 function craftingBot() {

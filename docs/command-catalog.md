@@ -42,7 +42,7 @@ Basic controls: look/move/sneak/jump/stop/wait. Assisted skills: goto/follow/col
 | goto &lt;x&gt; &lt;y&gt; &lt;z&gt; [allow-dig] [allow-place] | action | visible | Pathfind to a block position using absolute decimals or ~ offsets from feet at execution, floored to block coordinates. The target is the block cell where your feet should end up, not the position of a block you want to approach. No ^ local coordinates. A goal with no standing room returns DESTINATION_BLOCKED; choose another goal. Default: no digging or block placement. allow-dig permits digging en route, not in the goal feet or head cells. allow-place permits configured scaffolding from inventory for this action. Reports exact or partial-support arrival and last observed position |
 | follow &lt;playerName&gt; | action | visible | Follow a player continuously |
 | wait &lt;ticks&gt; | action | visible | Wait for a number of game ticks |
-| collect [entityId] | action | visible | Approach pickup range of the specified dropped-item entity id, or nearest drop when omitted, without digging or scaffolding; succeeds only on own pickup of that entity and inventory gain. No item selection/planning |
+| collect [item &lt;itemName&gt;] | action | visible | Approach the nearest drop, optionally filtered by exact item name, without digging or scaffolding. Success requires your own matching pickup and inventory gain; another stack of the same item counts. Changed items report delta and carriedAfter (total at inventory confirmation) |
 
 ## World interaction and item use (6)
 

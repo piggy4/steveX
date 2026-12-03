@@ -25,34 +25,41 @@ function pickupGoal(drop) {
 
 module.exports = {
   name: 'collect',
-  description: 'Approach pickup range of the specified dropped-item entity id, or nearest drop when omitted, without digging or scaffolding; succeeds only on own pickup of that entity and inventory gain. No item selection/planning',
-  usage: 'collect [entityId]',
+  description: 'Approach the nearest drop, optionally filtered by exact item name, without digging or scaffolding. Success requires your own matching pickup and inventory gain; another stack of the same item counts. Changed items report delta and carriedAfter (total at inventory confirmation)',
+  usage: 'collect [item <itemName>]',
   handler: operation('collect', async (bot, args, agent, { signal } = {}) => {
     if (!agent.movements) return { ok: false, errorCode: 'PATHFINDER_NOT_READY', error: 'Pathfinder not ready' }
 
-    const drop = Object.values(bot.entities).filter(e => e.name === 'item' && e.position && (args[0] === undefined || e.id === Number(args[0])))
-      .sort((a, b) => a.position.distanceTo(bot.entity.position) - b.position.distanceTo(bot.entity.position) || a.id - b.id)[0]
-    if (!drop) return { ok: false, errorCode: 'NO_DROPPED_ITEMS', error: 'No dropped items nearby' }
+    const requested = args[1]?.toLowerCase().replace(/^minecraft:/, '')
+    const drop = Object.values(bot.entities).filter(e => e.name === 'item' && e.position && (!requested || e.getDroppedItem?.()?.name === requested))
+      .sort((a, b) => a.position.distanceTo(bot.entity.position) - b.position.distanceTo(bot.entity.position))[0]
+    if (!drop) return { ok: false, errorCode: 'NO_DROPPED_ITEMS', error: requested ? `No loaded dropped items named ${requested}` : 'No dropped items nearby' }
     await syncInventory(bot,{signal})
     const before = counts(bot), item = drop.getDroppedItem?.()
-    const target = { entityId: drop.id, position: position(drop.position), ...(item ? { item: item.name, count: item.count } : {}) }
+    const target = { position: position(drop.position), ...(item ? { item: item.name, count: item.count } : {}) }
 
-    let collected = false
-    const onCollect = (collector, item) => { if (collector?.id === bot.entity.id && item?.id === drop.id) collected = true }
+    const collected = new Set()
+    const onCollect = (collector, entity) => {
+      if (collector !== bot.entity || entity?.name !== 'item') return
+      const name = entity.getDroppedItem?.()?.name
+      if (name && (!requested || name === requested)) collected.add(name)
+    }
     bot.on('playerCollect', onCollect)
     try {
       try {
         await runPathWithPolicy(bot, agent.movements, pickupGoal(drop.position), signal)
       } catch (error) {
         const failed = exceptionFailure('collect', error, signal)
-        if (!collected || failed.cancelled) return { ...failed, target }
+        if (!collected.size || failed.cancelled) return { ...failed, target }
       }
-      for (let i = 0; i < 20 && !collected; i++) await sleep(100, signal)
-      if (!collected) return { ok: false, errorCode: 'PICKUP_NOT_CONFIRMED', error: 'Reached drop area but pickup was not confirmed (inventory full, item moved or unavailable)', target }
+      for (let i = 0; i < 20 && !collected.size; i++) await sleep(100, signal)
+      if (!collected.size) return { ok: false, errorCode: 'PICKUP_NOT_CONFIRMED', error: 'Reached drop area but pickup was not confirmed (inventory full, item moved or unavailable)', target }
       await syncInventory(bot,{signal})
-      const changes = inventoryChanges(before, counts(bot))
-      if (!changes.some(c => c.delta > 0 && (!item || c.item === item.name))) return { ok: false, errorCode: 'PICKUP_NOT_CONFIRMED', error: 'Pickup event received but inventory gain not confirmed', target, changes, evidence: ['server-collect-event'] }
-      return { ok: true, confirmed: true, target, changes, evidence: ['server-collect-event','server-inventory-snapshot'], output: `Picked up: ${changes.filter(c => c.delta > 0).map(c => `${c.item} x${c.delta}`).join(', ')}`, entityId: drop.id }
+      const after = counts(bot)
+      const changes = inventoryChanges(before, after).map(change => ({...change, carriedAfter:after.get(change.item) ?? 0}))
+      const matching = changes.filter(c => c.delta > 0 && collected.has(c.item))
+      if (!matching.length) return { ok: false, errorCode: 'PICKUP_NOT_CONFIRMED', error: 'Pickup event received but inventory gain not confirmed', target, changes, evidence: ['server-collect-event'] }
+      return { ok: true, confirmed: true, target, changes, evidence: ['server-collect-event','server-inventory-snapshot'], output: `Picked up: ${matching.map(c => `${c.item} x${c.delta}`).join(', ')}` }
     } finally { bot.removeListener('playerCollect', onCollect) }
   })
 }
