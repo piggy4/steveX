@@ -75,7 +75,21 @@ function mindcraftSource(config) {
     note = '已下载；'
   }
   const tasksJs = fs.readFileSync(path.join(root, 'src/agent/tasks/tasks.js'), 'utf8')
-  if (tasksJs.includes('MINDCRAFT_REFEREE_GO')) return `${note}补丁已打上`
+  if (tasksJs.includes('MINDCRAFT_REFEREE_GO')) {
+    // Already patched once: find how many leading patches are in place and apply the rest, so a patch added later
+    // is not skipped (0004 once was, because only 0003's marker was looked at). Patches overlap (0002 edits 0001's
+    // lines), so a prefix is checked as a whole: its patches concatenated in order must reverse cleanly
+    // (several files passed to one `git apply -R` are not chained, a single concatenated stream is).
+    const patches = patchFiles(config)
+    const gitApply = (args, list) => spawnSync('git', ['apply', ...args], { cwd: root, input: list.map(p => fs.readFileSync(p)).join(''), encoding: 'utf8' }).status === 0
+    let done = patches.length
+    while (done > 0 && !gitApply(['--reverse', '--check'], patches.slice(0, done))) done--
+    const rest = patches.slice(done)
+    if (!rest.length) return `${note}补丁已打上（${patches.length} 个）`
+    if (!gitApply(['--check'], rest)) fail(`mindcraft 已打上前 ${done} 个补丁，但 ${rest.map(p => path.basename(p)).join('、')} 无法打上。请检查 ${root} 是否有其他改动。`)
+    sh(`git apply --whitespace=nowarn ${rest.map(p => `"${p}"`).join(' ')}`, root, '补打 mindcraft 补丁')
+    return `${note}补丁已打上（本次补打 ${rest.map(p => path.basename(p).slice(0, 4)).join('、')}）`
+  }
   if (fs.existsSync(path.join(root, '.git'))) {
     const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim()
     if (head !== commit) {

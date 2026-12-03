@@ -70,7 +70,7 @@
   [OK] Git：git version 2.50.1.windows.1
   [OK] steveX 依赖：已安装
   [OK] 模型 API 密钥：已配置
-  [OK] mindcraft 源码与补丁：已打上 4 个补丁
+  [OK] mindcraft 源码与补丁：已打上 5 个补丁
   [OK] mindcraft 依赖：已安装（mineflayer 4.39.0）
   [OK] 服务器与世界：已从 server_data.zip 解压
   [OK] 服务器配置：已生成 RCON 密码

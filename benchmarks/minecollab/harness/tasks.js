@@ -73,7 +73,8 @@ function agentGoal(task, index, names) {
     goal += 'You have to collaborate with other agents/bots, namely ' + names.filter(n => n !== names[index]).join(', ') +
       ' to complete the task as soon as possible by dividing the work among yourselves.'
   }
-  return goal
+  // Patch 0005: mindcraft swaps " for ' before passing the goal through !goal("..."); keep the text identical.
+  return goal && goal.replace(/"/g, "'")
 }
 
 module.exports = { NAMES, DEFAULT_TIMEOUT_SEC, testSetFiles, loadTask, loadTestSet, agentNames, worldFor, timeoutSec, isHellsKitchen, agentGoal }
