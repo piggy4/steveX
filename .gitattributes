@@ -5,3 +5,6 @@ vendor/bluemap-player-models/LICENSE -text
 src/data/block-outlines-1.21.11.json -text
 src/data/block-outlines-1.21.1.json -text
 src/data/block-outlines-1.19.4.json -text
+
+# git format-patch output applied with git apply: keep bytes exact (no CRLF conversion on checkout).
+benchmarks/pillagerbench/patches/** -text

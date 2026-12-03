@@ -178,4 +178,4 @@ function trialInput(dir, ref, { liveMindcraftRoot = null } = {}) {
   return null
 }
 
-module.exports = { trialEvents, trialInput, parseConversationLog }
+module.exports = { trialEvents, trialInput, parseConversationLog, stevexEvents }

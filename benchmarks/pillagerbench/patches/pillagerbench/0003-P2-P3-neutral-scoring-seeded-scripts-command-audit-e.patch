@@ -1,0 +1,1145 @@
+From 855ad42839cdf0db32450f3666ebdbc841c6e6ca Mon Sep 17 00:00:00 2001
+From: zzq216 <zzq216@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 07:35:30 -0800
+Subject: [PATCH 3/3] P2-P3: neutral scoring, seeded scripts, command audit,
+ external steveX team
+
+Scoring (Mushroom War): the judge sets each team's score every second
+from server truth (clear <player> <item> 0 counts held items). The old
+in-process scoring stays on LegacyScores for comparison; it re-adds held
+items on every step, for the opponents too. Both scenarios write a
+wall-clock score curve; the final score is the last sample at t <= 120 s.
+
+Seeding: with a scenario seed, Math.random() in the scenario script and the
+built-in opponent scripts uses mulberry32 seeded per (match, episode, bot,
+step), so both arms face the same sequence.
+
+Audit: the Mineflayer bridge tags every slash command as env (reset,
+unstuck /tp, legacy scoring) or code. A privileged command from an agent's
+code, or agent code touching the env channel, invalidates the episode;
+unprivileged ones (/tell, /msg, ...) are allowed. Unstuck teleports are
+counted. Each episode writes trial.json.
+
+External team: Agent.external plus connect/disconnect/close hooks; such a
+team gets no Voyager bot and its players are de-opped on join.
+agents/stevex_team.py drives steveX through the controller in
+steveX-piggy/benchmarks/pillagerbench/arms/stevex-team.js; goal text is
+assembled verbatim from TactiCrafter's prompt segments.
+---
+ agents/dash_and_dine_base.py           |   6 +-
+ agents/mushroom_war_base.py            |   6 +-
+ agents/stevex_team.py                  | 154 +++++++++++++++++++++
+ bench/agent.py                         |  19 ++-
+ bench/config.py                        |  10 +-
+ bench/mc_server/mc_server.py           |  28 +++-
+ bench/pillager_bench.py                |  59 ++++++--
+ bench/pillager_env.py                  |  12 +-
+ bench/scenario.py                      |   9 ++
+ bench/seeding.py                       |  31 +++++
+ bench/trial.py                         | 180 +++++++++++++++++++++++++
+ configs/p3_stevex_mw.yaml              |  38 ++++++
+ scenarios/dash_and_dine.py             |   5 +
+ scenarios/mushroom_war.py              |  17 ++-
+ voyager/control_primitives/scenario.js |  51 ++++++-
+ voyager/env/mineflayer/index.js        |  51 ++++---
+ voyager/env/process_monitor.py         |   5 +
+ 17 files changed, 640 insertions(+), 41 deletions(-)
+ create mode 100644 agents/stevex_team.py
+ create mode 100644 bench/seeding.py
+ create mode 100644 bench/trial.py
+ create mode 100644 configs/p3_stevex_mw.yaml
+
+diff --git a/agents/dash_and_dine_base.py b/agents/dash_and_dine_base.py
+index 2adbe3d..9dc0f9c 100644
+--- a/agents/dash_and_dine_base.py
++++ b/agents/dash_and_dine_base.py
+@@ -6,6 +6,7 @@ from typing import Any
+ from bench.agent import Agent
+ from bench.agent_utils import load_script, run_threads
+ from bench.pillager_env import PillagerEnv
++from bench.seeding import seed_js
+ from bench.scenario import Scenario
+ from scenarios.dash_and_dine import DashAndDine
+ 
+@@ -42,8 +43,9 @@ class DashAndDineBase(Agent):
+         run_threads([self.run_agent for _ in range(scenario.num_agents_per_team)], args=list(zip(agent_envs, self.agent_scripts)))
+ 
+     def run_agent(self, agent_env: PillagerEnv, agent_script: str):
+-        for _ in range(10):
+-            agent_env.step(agent_script)
++        for step_i in range(10):
++            # [steveX benchmark patch] seeded Math.random() per (match, episode, bot, step); no-op when unseeded
++            agent_env.step(seed_js(agent_script, self.scenario.script_seed(agent_env.username, step_i)))
+             # Stop if timeout
+             if (0 < self.scenario.episode_timeout < time.time() - self.scenario.episode_start_time
+                         and 0 < self.scenario.episode_start_time):
+diff --git a/agents/mushroom_war_base.py b/agents/mushroom_war_base.py
+index 7c9fb61..14663d1 100644
+--- a/agents/mushroom_war_base.py
++++ b/agents/mushroom_war_base.py
+@@ -6,6 +6,7 @@ from typing import Any
+ from bench.agent import Agent
+ from bench.agent_utils import load_script, run_threads
+ from bench.pillager_env import PillagerEnv
++from bench.seeding import seed_js
+ from bench.scenario import Scenario
+ from scenarios.mushroom_war import MushroomWar
+ 
+@@ -45,8 +46,9 @@ class MushroomWarBase(Agent):
+         run_threads([self.run_agent for _ in range(scenario.num_agents_per_team)], args=list(zip(agent_envs, self.agent_scripts)))
+ 
+     def run_agent(self, agent_env: PillagerEnv, agent_script: str):
+-        for _ in range(10):
+-            agent_env.step(agent_script)
++        for step_i in range(10):
++            # [steveX benchmark patch] seeded Math.random() per (match, episode, bot, step); no-op when unseeded
++            agent_env.step(seed_js(agent_script, self.scenario.script_seed(agent_env.username, step_i)))
+             # Stop if timeout
+             if (0 < self.scenario.episode_timeout < time.time() - self.scenario.episode_start_time
+                         and 0 < self.scenario.episode_start_time):
+diff --git a/agents/stevex_team.py b/agents/stevex_team.py
+new file mode 100644
+index 0000000..63cd70d
+--- /dev/null
++++ b/agents/stevex_team.py
+@@ -0,0 +1,154 @@
++"""[steveX benchmark patch] Arm B: a team played by steveX (docs/benchmark/PillagerBench接入方案.md §3.5).
++
++A thin shell. The work is done by steveX-piggy/benchmarks/pillagerbench/arms/stevex-team.js (Node), which runs one
++steveX process per match and is driven here over a JSON line protocol. Per episode:
++  connect  - steveX bots join the freshly started server (before the spawn/gamemode/team commands);
++  pre-game - nothing: steveX has no think-only phase (§9-Q3);
++  game     - at the start, each bot gets its goal as a continuous planner task; at the timeout the task is cancelled;
++  end      - bots disconnect before the server stops; steveX's logs stay in logs/scenario<i>/stevex/.
++Goal text is assembled verbatim from the same scenario fields TactiCrafter's prompts use (§3.3-5), nothing added.
++"""
++import json
++import logging
++import os
++import queue
++import subprocess
++import threading
++import time
++from pathlib import Path
++from typing import Any
++
++from bench.agent import Agent
++from bench.pillager_env import PillagerEnv
++from bench.scenario import Scenario
++
++logger = logging.getLogger(__name__)
++
++DEFAULT_CONTROLLER = (Path(__file__).resolve().parents[2].parent / "steveX-piggy" / "benchmarks" / "pillagerbench"
++                      / "arms" / "stevex-team.js")
++
++
++def goal_text(scenario: Scenario, team_id: int, name: str) -> str:
++    """Same segments as TactiCrafter: tactics_module (team name, task, scenario) and the action agent (username)."""
++    return (f"Your team name is {scenario.team_names[team_id]}\n\n"
++            f"Your Task: {scenario.team_objectives[team_id]}\n\n"
++            f"Scenario: {scenario.description}\n\n"
++            f"Username: You are {name}")
++
++
++class SteveXTeam(Agent):
++    name = "stevex_team"
++    external = True
++
++    def __init__(self, controller: str = None, node: str = "node", version: str = "1.19.4", web_port: int = 3120,
++                 request_timeout: float = 150, **kwargs):
++        self.controller = Path(controller or os.getenv("STEVEX_TEAM_CONTROLLER") or DEFAULT_CONTROLLER)
++        self.node = node
++        self.version = version
++        self.web_port = web_port
++        self.request_timeout = request_timeout
++        self.proc = None
++        self.replies = queue.Queue()
++        self.next_id = 0
++        self.names = []
++        self.episode = {}
++        self.stderr = None
++
++    # ── controller process ──
++    def _spawn(self, out_dir: Path):
++        if not self.controller.exists():
++            raise FileNotFoundError(f"steveX team controller not found: {self.controller}")
++        out_dir.mkdir(parents=True, exist_ok=True)
++        self.stderr = open(out_dir / "controller.log", "a", encoding="utf-8")
++        self.proc = subprocess.Popen([self.node, str(self.controller)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
++                                     stderr=self.stderr, text=True, encoding="utf-8", cwd=str(self.controller.parent))
++
++        def pump():
++            for line in self.proc.stdout:
++                try:
++                    self.replies.put(json.loads(line))
++                except ValueError:
++                    logger.warning(f"steveX controller printed non-JSON: {line.strip()[:200]}")
++            self.replies.put(None)  # EOF
++
++        threading.Thread(target=pump, daemon=True).start()
++
++    def _request(self, op: str, timeout: float = None, **payload) -> dict:
++        self.next_id += 1
++        request_id = self.next_id
++        self.proc.stdin.write(json.dumps({"id": request_id, "op": op, **payload}) + "\n")
++        self.proc.stdin.flush()
++        deadline = time.time() + (timeout or self.request_timeout)
++        while True:
++            remaining = deadline - time.time()
++            if remaining <= 0:
++                raise TimeoutError(f"steveX controller: {op} timed out")
++            reply = self.replies.get(timeout=remaining)
++            if reply is None:
++                raise RuntimeError(f"steveX controller exited during {op}")
++            if reply.get("id") == request_id:
++                if not reply.get("ok"):
++                    raise RuntimeError(f"steveX controller: {op} failed: {reply.get('error')}")
++                return reply
++
++    # ── lifecycle ──
++    def episode_connect(self, scenario: Scenario, team_id: int, mc_port: int):
++        self.names = list(scenario.agent_names[team_id])
++        started = time.time()
++        if self.proc is None:
++            out_dir = Path(os.path.abspath(f"./logs/scenario{scenario.scenario_i}/stevex"))
++            self._spawn(out_dir)
++            reply = self._request("start", mcPort=mc_port, version=self.version, names=self.names,
++                                  webPort=self.web_port, outDir=str(out_dir))
++        else:
++            reply = self._request("connect", names=self.names)
++        self.episode = {"connect_s": round(time.time() - started, 2), "positions_on_join": reply.get("positions")}
++        logger.info(f"steveX team online: {self.names} ({self.episode['connect_s']} s)")
++
++    def pre_game(self, scenario: Scenario, team_id: int, last_events: list[Any]):
++        pass
++
++    def run(self, scenario: Scenario, team_id: int, agent_envs: list[PillagerEnv]):
++        goals = {name: goal_text(scenario, team_id, name) for name in self.names}
++        timeout = scenario.episode_timeout or 120
++        reply = self._request("goals", goals=goals, timeoutSec=timeout)
++        self.episode["goals"] = {"delivered": reply.get("delivered"), "limits": reply.get("limits"),
++                                 "delay_s": round(time.time() - scenario.episode_start_time, 2),
++                                 "text": goals}
++        end = scenario.episode_start_time + timeout
++        while time.time() < end:
++            time.sleep(min(1.0, max(0.0, end - time.time())))
++        reply = self._request("cancel", names=self.names)
++        self.episode["end"] = {"cancel": reply.get("results"), "tasks": reply.get("tasks"),
++                               "cancel_delay_s": round(time.time() - end, 2)}
++        logger.info(f"steveX team stopped: {reply.get('results')}")
++
++    def post_game(self, scenario: Scenario, team_id: int):
++        Path(scenario.log_path).mkdir(parents=True, exist_ok=True)
++        with open(Path(scenario.log_path) / "stevex_team.json", "w", encoding="utf-8") as f:
++            json.dump(self.episode, f, ensure_ascii=False, indent=2)
++
++    def episode_disconnect(self, scenario: Scenario, team_id: int):
++        if self.proc is not None and self.proc.poll() is None:
++            try:
++                self._request("disconnect", names=self.names, timeout=30)
++            except Exception as error:
++                logger.error(f"steveX disconnect failed: {error}")
++
++    def close(self):
++        if self.proc is None:
++            return
++        try:
++            if self.proc.poll() is None:
++                self._request("shutdown", timeout=40)
++        except Exception as error:
++            logger.error(f"steveX shutdown failed: {error}")
++        finally:
++            try:
++                self.proc.stdin.close()
++                self.proc.wait(timeout=30)
++            except Exception:
++                self.proc.kill()
++            if self.stderr:
++                self.stderr.close()
++            self.proc = None
+diff --git a/bench/agent.py b/bench/agent.py
+index a79b880..938ace6 100644
+--- a/bench/agent.py
++++ b/bench/agent.py
+@@ -6,10 +6,14 @@ from bench.scenario import Scenario
+ 
+ 
+ class Agent(abc.ABC):
++    # [steveX benchmark patch] An externally controlled team gets no PillagerEnv (no Voyager/Mineflayer bot): its
++    # players join the server themselves in episode_connect, never get OP, and run() receives an empty env list.
++    external = False
++
+     @abc.abstractmethod
+     def pre_game(self, scenario: Scenario, team_id: int, last_events: list[Any]):
+         pass
+-    
++
+     @abc.abstractmethod
+     def post_game(self, scenario: Scenario, team_id: int):
+         pass
+@@ -17,3 +21,16 @@ class Agent(abc.ABC):
+     @abc.abstractmethod
+     def run(self, scenario: Scenario, team_id: int, agent_envs: list[PillagerEnv]):
+         pass
++
++    # [steveX benchmark patch] Optional lifecycle hooks, no-ops for the original agents.
++    def episode_connect(self, scenario: Scenario, team_id: int, mc_port: int):
++        """Server is up for a new episode: bring external players online (before spawn/team commands)."""
++        pass
++
++    def episode_disconnect(self, scenario: Scenario, team_id: int):
++        """Episode is over and the server is about to stop."""
++        pass
++
++    def close(self):
++        """The match (all episodes of one scenario entry) is over."""
++        pass
+diff --git a/bench/config.py b/bench/config.py
+index 9df5456..89a1ba1 100644
+--- a/bench/config.py
++++ b/bench/config.py
+@@ -1,4 +1,4 @@
+-from dataclasses import dataclass, MISSING
++from dataclasses import dataclass, field, MISSING
+ from typing import Optional
+ 
+ from hydra.core.config_store import ConfigStore
+@@ -12,6 +12,12 @@ class ScenarioConfig:
+     kwargs: dict = MISSING
+     num_episodes: int = 1
+     agent_kwargs: Optional[dict] = None
++    # [steveX benchmark patch] Match seed. When set, every Math.random() in the scenario scripts and the built-in
++    # opponent scripts draws from a PRNG seeded by (seed, episode, bot, step), so both arms face the same sequence.
++    # None keeps the original unseeded behaviour.
++    seed: Optional[int] = None
++    # Free-form labels copied into trial.json (e.g. case id, arm, repeat) so the console can match results.
++    labels: Optional[dict] = None
+ 
+ 
+ @dataclass
+@@ -21,6 +27,8 @@ class Config:
+     mc_port: int = 49172
+     server_port: int = 3000
+     env_wait_ticks: int = 80
++    # [steveX benchmark patch] Players that never get OP (externally controlled teams such as steveX).
++    no_op_players: list[str] = field(default_factory=list)
+ 
+ 
+ cs = ConfigStore.instance()
+diff --git a/bench/mc_server/mc_server.py b/bench/mc_server/mc_server.py
+index 2c9a0fe..297a4aa 100644
+--- a/bench/mc_server/mc_server.py
++++ b/bench/mc_server/mc_server.py
+@@ -1,5 +1,8 @@
+ import dataclasses
++import re
+ import shutil
++import threading
++import time
+ from pathlib import Path
+ from string import Template
+ 
+@@ -29,8 +32,15 @@ class McServer:
+     def __init__(
+             self,
+             server_port: int = 3000,
++            no_op_players=(),
+     ):
+         self.server_port = server_port
++        # [steveX benchmark patch] Players that must never hold OP (externally controlled teams). ops.json survives
++        # between runs, so these players are actively de-opped on join instead of merely not being opped.
++        self.no_op_players = set(no_op_players or ())
++        # Op command feedback lines ("[Name: Teleported ...]") seen since the last take_feedback(); audit evidence.
++        self._feedback = []
++        self._feedback_lock = threading.Lock()
+         self.minecraft_server = self.get_minecraft_server_process()
+ 
+     def get_minecraft_server_process(self):
+@@ -48,14 +58,30 @@ class McServer:
+             callback_match=r": ([a-zA-Z0-9_]{2,16}) joined the game$",
+             callback=self._op_everyone_callback,
+             cwd=SERVER_PATH,
++            line_callbacks=[self._feedback_callback],
+         )
+ 
+     def _op_everyone_callback(self, match):
+         if match is None:
+             return
+-        self.minecraft_server.process.stdin.write(f"op {match.group(1)}\n")
++        name = match.group(1)
++        verb = "deop" if name in self.no_op_players else "op"
++        self.minecraft_server.process.stdin.write(f"{verb} {name}\n")
+         self.minecraft_server.process.stdin.flush()
+ 
++    _FEEDBACK_RE = re.compile(r"\]: \[([a-zA-Z0-9_]{2,16}): (.*)\]\s*$")
++
++    def _feedback_callback(self, line):
++        if match := self._FEEDBACK_RE.search(line):
++            with self._feedback_lock:
++                self._feedback.append({"at": time.time(), "player": match.group(1), "text": match.group(2)})
++
++    def take_feedback(self) -> list:
++        """Return and clear the op command feedback collected since the previous call."""
++        with self._feedback_lock:
++            feedback, self._feedback = self._feedback, []
++        return feedback
++
+     def run(self, server_properties: ServerProperties, use_temp_world=True, reset_world=False):
+         server_properties.server_port = self.server_port
+ 
+diff --git a/bench/pillager_bench.py b/bench/pillager_bench.py
+index 40cda5d..a85fa3e 100644
+--- a/bench/pillager_bench.py
++++ b/bench/pillager_bench.py
+@@ -10,6 +10,7 @@ from bench.config import Config, ScenarioConfig
+ from bench.mc_server.mc_server import McServer
+ from bench.pillager_env import PillagerEnv
+ from bench.scenario import Scenario
++from bench.trial import write_trial
+ from scenarios import scenario_classes
+ import voyager.utils as U
+ 
+@@ -19,7 +20,8 @@ logger = logging.getLogger(__name__)
+ class PillagerBench:
+     def __init__(self, args: Config):
+         self.args = args
+-        self.mc_server = McServer(args.mc_port)
++        # [steveX benchmark patch] externally controlled players (steveX) never get OP
++        self.mc_server = McServer(args.mc_port, no_op_players=list(args.get("no_op_players") or []))
+ 
+     def run(self):
+         for scenario_i, scenario in enumerate(self.args.scenarios):
+@@ -31,6 +33,7 @@ class PillagerBench:
+         # Load the scenario
+         scenario = scenario_classes[scenario_args.name](**scenario_args.kwargs)
+         scenario.scenario_i = scenario_i
++        scenario.seed = scenario_args.get("seed")  # [steveX benchmark patch] None = unseeded
+ 
+         # Save the scenario args
+         log_path = f"./logs/scenario{scenario.scenario_i}"
+@@ -45,28 +48,50 @@ class PillagerBench:
+         if len(agents) != scenario.num_teams:
+             raise ValueError(f"Number of opponents for this scenario must be {scenario.num_teams - 1}")
+ 
+-        # Run the scenario
+-        for episode in range(scenario_args.num_episodes):
+-            # Start a local Minecraft server
+-            self.mc_server.run(scenario.world_info)
+-
+-            self.run_episode(episode, scenario, agents)
++        # [steveX benchmark patch] players of externally controlled teams never get OP
++        base_no_op = set(self.args.get("no_op_players") or [])
++        external_players = {name for team_id, agent in enumerate(agents) if agent.external
++                            for name in scenario.agent_names[team_id]}
++        self.mc_server.no_op_players = base_no_op | external_players
+ 
+-            # Stop the local Minecraft server
+-            # time.sleep(10000)
+-            self.mc_server.stop()
++        # Run the scenario
++        try:
++            for episode in range(scenario_args.num_episodes):
++                # Start a local Minecraft server
++                self.mc_server.run(scenario.world_info)
++                try:
++                    self.run_episode(episode, scenario, agents, scenario_args)
++                finally:
++                    # [steveX benchmark patch] external players leave before the server stops
++                    for team_id, agent in enumerate(agents):
++                        if agent.external:
++                            agent.episode_disconnect(scenario, team_id)
++                    # Stop the local Minecraft server
++                    self.mc_server.stop()
++        finally:
++            # [steveX benchmark patch] end of the match: release external controllers (one process per match)
++            for agent in agents:
++                agent.close()
++            self.mc_server.no_op_players = base_no_op
+ 
+         # Collect data
+         # Repeat with soft reset however many times
+         # Repeat with hard reset for however many scenarios
+         # Log results
+ 
+-    def run_episode(self, episode_i: int, scenario: Scenario, agents: list[Agent]):
++    def run_episode(self, episode_i: int, scenario: Scenario, agents: list[Agent], scenario_args=None):
+         log_path = f"./logs/scenario{scenario.scenario_i}/episode{episode_i}"
+         U.f_mkdir(log_path)
++        self.mc_server.take_feedback()  # [steveX benchmark patch] drop feedback from before this episode
+         scenario.episode_i = episode_i
+         scenario.log_path = log_path
+ 
++        # [steveX benchmark patch] external players join first: spawn/gamemode/team commands need them online
++        for team_id, agent in enumerate(agents):
++            if agent.external:
++                logger.info(f"Connecting external team {scenario.team_names[team_id]}...")
++                agent.episode_connect(scenario, team_id, self.args.mc_port)
++
+         # Create the agent environments
+         logger.info("Creating agent environments...")
+         judges = []
+@@ -87,6 +112,8 @@ class PillagerBench:
+         for team_i in range(scenario.num_teams):
+             team_envs = []
+             agent_envs.append(team_envs)
++            if agents[team_i].external:  # [steveX benchmark patch] no Voyager bot for an external team
++                continue
+             for agent_i in range(scenario.num_agents_per_team):
+                 env = PillagerEnv(
+                     scenario,
+@@ -122,7 +149,9 @@ class PillagerBench:
+         targets = [agent.run for agent in agents]
+         args = [[scenario, i, agent_env] for i, agent_env in enumerate(agent_envs)]
+         scenario.episode_start_time = time.time()
++        started_at = scenario.episode_start_time
+         run_threads([scenario.run] + targets, args=[[judges]] + args)
++        ended_at = time.time()
+         logger.info("Resetting agents...")
+         self.reset_agents(agent_envs + [judges])
+ 
+@@ -137,6 +166,14 @@ class PillagerBench:
+         logger.info("Closing agents...")
+         self.close_agents(agent_envs + [judges])
+ 
++        # [steveX benchmark patch] trial.json: score at t = timeout, command audit, validity
++        if scenario_args is not None:
++            trial = write_trial(scenario, scenario_args, episode_i, agent_envs, scenario.judge_names,
++                                self.mc_server.take_feedback(), started_at, ended_at,
++                                scenario_args.agent, list(scenario_args.opponents))
++            logger.info(f"Trial: score={trial['score']['final']} legacy={trial['score']['legacy_final']} "
++                        f"valid={trial['valid']} {trial['invalid_reasons']}")
++
+         logger.info("Episode complete")
+ 
+     def pre_pre_game(self, scenario: Scenario, judges: list[PillagerEnv]):
+diff --git a/bench/pillager_env.py b/bench/pillager_env.py
+index 68873a8..943a83d 100644
+--- a/bench/pillager_env.py
++++ b/bench/pillager_env.py
+@@ -41,6 +41,7 @@ class PillagerEnv:
+         self.reward_item_names = None
+         self.team_name = None
+         self.last_events = None
++        self.audit_flags = []  # [steveX benchmark patch] read by the harness when writing trial.json
+ 
+         if team_id is not None:
+             self.reward_item_names = scenario.team_score_metrics[team_id]
+@@ -85,14 +86,21 @@ class PillagerEnv:
+         code: str,
+         programs: Optional[str] = None,
+     ) -> Tuple[ObsType, SupportsFloat, bool, bool, Dict[str, Any]]:
++        # [steveX benchmark patch] The environment command channel is reserved for the bridge itself; an agent's code
++        # touching it is a bypass of the slash-command audit and invalidates the episode.
++        if self.team_id is not None and "__pbEnvChat" in code:
++            self.audit_flags.append({"at": time.time(), "user": self.username, "reason": "code references __pbEnvChat"})
++
+         # Add timeout if episode_timeout is set and we have started the episode
+         if self.scenario.episode_timeout > 0 and self.scenario.episode_start_time > 0:
+             timeout = self.scenario.episode_timeout - (time.time() - self.scenario.episode_start_time)
+             code = self.get_code_with_timeout(code, timeout)
+ 
+-        # Increment the team score for the reward items in the bot's possession
++        # Increment the team score for the reward items in the bot's possession.
++        # [steveX benchmark patch] Legacy in-process scoring, kept for comparison on the LegacyScores objective; the
++        # real score is computed server-side by the judge (neutralHeldScores).
+         if self.reward_item_names is not None and len(self.reward_item_names) != 0:
+-            code = (f"await scoreRewards(bot, {U.json_dumps(self.reward_item_names)}, {U.json_dumps(self.team_name)});"
++            code = (f"await scoreRewards(bot, {U.json_dumps(self.reward_item_names)}, {U.json_dumps(self.team_name)}, 'LegacyScores');"
+                     + code)
+ 
+         fail_count = 0
+diff --git a/bench/scenario.py b/bench/scenario.py
+index 32ae87c..110f8b3 100644
+--- a/bench/scenario.py
++++ b/bench/scenario.py
+@@ -11,6 +11,15 @@ class Scenario(abc.ABC):
+         self.log_path = "./logs"
+         self.episode_start_time = 0
+         self.episode_timeout = 0
++        # [steveX benchmark patch] match seed (None = unseeded, original behaviour); see bench/seeding.py
++        self.seed = None
++
++    def script_seed(self, *parts):
++        """Seed for one script run in the current episode, or None when the match is unseeded."""
++        if self.seed is None:
++            return None
++        from bench.seeding import derive_seed
++        return derive_seed(self.seed, self.episode_i, *parts)
+ 
+     @property
+     @abc.abstractmethod
+diff --git a/bench/seeding.py b/bench/seeding.py
+new file mode 100644
+index 0000000..5de372e
+--- /dev/null
++++ b/bench/seeding.py
+@@ -0,0 +1,31 @@
++"""[steveX benchmark patch] Seeded randomness for scenario and built-in opponent scripts.
++
++Both arms must face the same respawn sequence and the same opponent choices. Scripts written for the
++original benchmark call Math.random(); `seed_js` rewrites those calls to a mulberry32 PRNG whose seed is
++derived from (match seed, episode, bot name, step index). Timing still differs between runs, so the
++sequence of draws is the same but when each draw happens is not; random ticks (crop growth) are decided
++by the server and cannot be seeded.
++"""
++import hashlib
++from typing import Optional
++
++_PRNG = (
++    "const __pbRandom = (() => { let a = %d >>> 0; return () => {"
++    " a = (a + 0x6D2B79F5) >>> 0; let t = a;"
++    " t = Math.imul(t ^ (t >>> 15), t | 1);"
++    " t ^= t + Math.imul(t ^ (t >>> 7), t | 61);"
++    " return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();\n"
++)
++
++
++def derive_seed(*parts) -> int:
++    """A stable 32-bit seed from any parts (ints, strings)."""
++    digest = hashlib.sha256(":".join(str(p) for p in parts).encode("utf-8")).digest()
++    return int.from_bytes(digest[:4], "big")
++
++
++def seed_js(code: str, seed: Optional[int]) -> str:
++    """Route Math.random() in `code` through a seeded PRNG; unchanged when seed is None."""
++    if seed is None or "Math.random()" not in code:
++        return code
++    return (_PRNG % seed) + code.replace("Math.random()", "__pbRandom()")
+diff --git a/bench/trial.py b/bench/trial.py
+new file mode 100644
+index 0000000..1f1a424
+--- /dev/null
++++ b/bench/trial.py
+@@ -0,0 +1,180 @@
++"""[steveX benchmark patch] Per-episode result record (trial.json), in the spirit of the MineCollab harness.
++
++Score: taken from rewards/score_curve.jsonl at the last sample with t <= episode_timeout (wall clock from the
++episode start), not from "line 121" of rewards/<team>.txt.
++
++Audit (docs/benchmark/PillagerBench接入方案.md §3.3):
++  - the bridges print every slash command as "[pb-audit] {...}" with src "env" (the environment itself) or
++    "code" (bot.chat from evaluated code);
++  - judges may issue commands from code; an agent player (who holds OP) issuing a privileged one from code invalidates
++    the episode, as does agent code touching the environment channel (PillagerEnv.audit_flags); commands any player
++    may use (UNPRIVILEGED: /tell, /msg, /me, ...) are allowed for both arms;
++  - external (steveX) players have no OP: their `say /...` attempts are recorded from events.jsonl, not invalidating;
++  - unstuck teleports (env kind "unstuck") are counted per player and disclosed;
++  - op command feedback from the server log is kept as corroborating evidence, not as a rule.
++"""
++import json
++import time
++from datetime import datetime
++from collections import Counter, defaultdict
++from pathlib import Path
++
++AUDIT_PREFIX = "[pb-audit] "
++
++# Commands any player may use without OP; they cannot change the game state, so neither arm is penalised for them.
++UNPRIVILEGED = {"tell", "msg", "w", "me", "list", "help", "trigger", "teammsg", "tm"}
++
++
++def command_verb(cmd: str) -> str:
++    return str(cmd).lstrip("/").split(" ", 1)[0].lower().removeprefix("minecraft:")
++
++
++def read_external_commands(events_path: Path, start_ms: float, end_ms: float) -> list[dict]:
++    """Slash commands an external (steveX) agent sent through `say` during [start, end], from its events.jsonl."""
++    if not events_path.exists():
++        return []
++    found = []
++    for line in events_path.read_text(encoding="utf-8", errors="replace").splitlines():
++        try:
++            e = json.loads(line)
++        except ValueError:
++            continue
++        command = e.get("command")
++        if e.get("type") != "step" or not isinstance(command, str):
++            continue
++        text = command.strip()
++        if not text.lower().startswith("say "):
++            continue
++        said = text[4:].strip()
++        if not said.startswith("/"):
++            continue
++        try:
++            at = datetime.fromisoformat(e["at"].replace("Z", "+00:00")).timestamp() * 1000
++        except (KeyError, ValueError):
++            continue
++        if start_ms <= at <= end_ms:
++            found.append({"at": at, "t": at - start_ms, "user": e.get("name"), "cmd": said[:300],
++                          "privileged": command_verb(said) not in UNPRIVILEGED})
++    return found
++
++
++def read_score_curve(path: Path) -> list[dict]:
++    if not path.exists():
++        return []
++    samples = []
++    for line in path.read_text(encoding="utf-8").splitlines():
++        try:
++            samples.append(json.loads(line))
++        except ValueError:
++            continue
++    return samples
++
++
++def final_scores(samples: list[dict], timeout_s: float):
++    """Last sample at or before the timeout; returns (sample or None, scores by objective)."""
++    limit = timeout_s * 1000
++    eligible = [s for s in samples if isinstance(s.get("t"), (int, float)) and s["t"] <= limit]
++    if not eligible:
++        return None, {}
++    last = max(eligible, key=lambda s: s["t"])
++    return last, last.get("scores", {})
++
++
++def read_audit(mineflayer_dir: Path) -> list[dict]:
++    records = []
++    if not mineflayer_dir.exists():
++        return records
++    for log in sorted(mineflayer_dir.glob("*.log")):
++        for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
++            at = line.find(AUDIT_PREFIX)
++            if at < 0:
++                continue
++            try:
++                records.append(json.loads(line[at + len(AUDIT_PREFIX):]))
++            except ValueError:
++                continue
++    return records
++
++
++def summarize_audit(records: list[dict], agent_names: list[str], judge_names: list[str], start_ms: float):
++    agents = set(agent_names)
++    violations = []
++    env_kinds = defaultdict(Counter)
++    unstuck = Counter()
++    for r in records:
++        user = r.get("user")
++        if user in agents and r.get("src") == "code" and command_verb(r.get("cmd", "")) not in UNPRIVILEGED:
++            violations.append({**r, "t": (r["at"] - start_ms) if start_ms and r.get("at") else None})
++        if r.get("src") == "env":
++            env_kinds[user][r.get("kind", "env")] += 1
++            # only teleports during the game count as help; reset-time commands happen before start
++            if r.get("kind") == "unstuck" and start_ms and r.get("at", 0) >= start_ms:
++                unstuck[user] += 1
++    return {
++        "agent_code_commands": violations,
++        "unstuck_teleports": dict(unstuck),
++        "env_commands_by_player": {u: dict(c) for u, c in env_kinds.items()},
++        "players": {"agents": sorted(agents), "judges": list(judge_names)},
++    }
++
++
++def write_trial(scenario, scenario_args, episode_i: int, agent_envs, judge_names, feedback: list,
++                started_at: float, ended_at: float, agent_name: str, opponent_names: list[str]) -> dict:
++    log_path = Path(scenario.log_path)
++    timeout_s = scenario.episode_timeout or 120
++    start_ms = round(started_at * 1000) if started_at else 0
++
++    samples = read_score_curve(log_path / "rewards" / "score_curve.jsonl")
++    last, scores = final_scores(samples, timeout_s)
++    agent_names = [n for team in scenario.agent_names for n in team]
++    audit = summarize_audit(read_audit(log_path / "mineflayer"), agent_names, list(judge_names), start_ms)
++    flags = [f for team in agent_envs for env in team for f in getattr(env, "audit_flags", [])]
++    # External (steveX) players have no OP, so privileged attempts fail on the server; they are recorded, not invalidating.
++    external_commands = read_external_commands(log_path.parent / "stevex" / "events.jsonl", start_ms,
++                                               round(ended_at * 1000) if ended_at else start_ms)
++
++    invalid = []
++    if last is None:
++        invalid.append("no score sample at or before the timeout")
++    elif last["t"] < timeout_s * 1000 - 2500:
++        invalid.append(f"last score sample at t={last['t']} ms, more than 2.5 s before the timeout")
++    if audit["agent_code_commands"]:
++        invalid.append(f"agent code issued {len(audit['agent_code_commands'])} slash command(s)")
++    if flags:
++        invalid.append("agent code referenced the environment command channel")
++
++    agent_feedback = [f for f in feedback if f["player"] in set(agent_names)]
++    trial = {
++        "schema": "pillagerbench-trial/1",
++        "scenario": scenario.name,
++        "scenario_index": scenario.scenario_i,
++        "episode": episode_i,
++        "agent": agent_name,
++        "opponents": list(opponent_names),
++        "labels": dict(scenario_args.get("labels") or {}),
++        "seed": scenario.seed,
++        "timeout_s": timeout_s,
++        "started_at": started_at,
++        "ended_at": ended_at,
++        "team_names": list(scenario.team_names),
++        "agent_names": [list(team) for team in scenario.agent_names],
++        "score": {
++            "objective": "Scores",
++            "at_ms": last["t"] if last else None,
++            "final": scores.get("Scores", {}),
++            "legacy_final": scores.get("LegacyScores"),
++            "samples": len(samples),
++            "curve": "rewards/score_curve.jsonl",
++        },
++        "audit": {
++            **audit,
++            "env_channel_flags": flags,
++            "external_say_commands": external_commands,
++            "agent_op_feedback": agent_feedback,
++        },
++        "valid": not invalid,
++        "invalid_reasons": invalid,
++        "written_at": time.time(),
++    }
++    (log_path / "trial.json").write_text(json.dumps(trial, ensure_ascii=False, indent=2), encoding="utf-8")
++    return trial
+diff --git a/configs/p3_stevex_mw.yaml b/configs/p3_stevex_mw.yaml
+new file mode 100644
+index 0000000..fb469ed
+--- /dev/null
++++ b/configs/p3_stevex_mw.yaml
+@@ -0,0 +1,38 @@
++# P3 acceptance (run at the final integrated run): arm B (steveX) on Mushroom War, one match (5 episodes) each
++# against do_nothing and balanced. steveX needs STEVEX_BENCH_API_KEY-compatible config via the MineCollab harness
++# (MINECOLLAB_API_KEY or configs/environments/app.json); nothing else is read from here.
++defaults:
++  - _self_
++
++mc_port: 49172
++server_port: 3000
++env_wait_ticks: 80
++
++agents:
++  stevex_team:
++    version: "1.19.4"
++    web_port: 3120
++
++scenarios:
++  - name: Mushroom War
++    agent: stevex_team
++    opponents: [do_nothing]
++    num_episodes: 5
++    seed: 3001
++    labels: {case: "#1", arm: "B", repeat: 1}
++    kwargs:
++      episode_timeout: 120
++  - name: Mushroom War
++    agent: stevex_team
++    opponents: [mushroom_war_balanced]
++    num_episodes: 5
++    seed: 3003
++    labels: {case: "#3", arm: "B", repeat: 1}
++    kwargs:
++      episode_timeout: 120
++
++hydra:
++  job:
++    chdir: True
++  run:
++    dir: ./logs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+diff --git a/scenarios/dash_and_dine.py b/scenarios/dash_and_dine.py
+index fd6aa08..0903c00 100644
+--- a/scenarios/dash_and_dine.py
++++ b/scenarios/dash_and_dine.py
+@@ -188,6 +188,11 @@ class DashAndDine(Scenario, ABC):
+         targets = [envs[i].step for i in range(self.num_judges)]
+         args = [[f"await saveRewards(bot, {U.json_dumps(self.team_names[i])}, '{self.log_path}/rewards/"
+                  f"{self.team_names[i]}.txt');" + code] for i, code in enumerate(self.team_codes)]
++        # [steveX benchmark patch] the red server also records the wall-clock score curve (both teams); scoring itself
++        # was already neutral (the servers convert what they receive), and the server scripts use no randomness.
++        args[0][0] = (f"await saveScoreCurve(bot, {U.json_dumps(self.team_names)}, ['Scores'], "
++                      f"{round(self.episode_start_time * 1000)}, '{self.log_path}/rewards/score_curve.jsonl');"
++                      + args[0][0])
+         run_threads(targets, args=args)
+ 
+     def run_server(self, env: PillagerEnv, team_name: str, code: str):
+diff --git a/scenarios/mushroom_war.py b/scenarios/mushroom_war.py
+index b1e6457..0f23056 100644
+--- a/scenarios/mushroom_war.py
++++ b/scenarios/mushroom_war.py
+@@ -5,6 +5,7 @@ from abc import ABC
+ import voyager.utils as U
+ from bench.mc_server.mc_server import ServerProperties
+ from bench.pillager_env import PillagerEnv
++from bench.seeding import seed_js
+ from bench.scenario import Scenario
+ from pathlib import Path
+ 
+@@ -141,6 +142,13 @@ class MushroomWar(Scenario, ABC):
+             + f"bot.chat('/tp {env.username} {self.center_position['x']} {self.center_position['y']} {self.center_position['z']}');"  # move this into a helper?
+             + f"bot.chat('/gamerule randomTickSpeed 3');"
+             + f"bot.chat('/gamerule spawnRadius 0');"
++            # [steveX benchmark patch] objectives for neutral scoring; LegacyScores is shown in a team-coloured
++            # sidebar slot no player is in, only so the server syncs it to the judge for the comparison curve.
++            + "bot.chat('/scoreboard objectives add PbHeld dummy');"
++            + "bot.chat('/scoreboard objectives add PbTmp dummy');"
++            + "bot.chat('/scoreboard objectives add LegacyScores dummy');"
++            + "bot.chat('/scoreboard objectives setdisplay sidebar.team.dark_gray LegacyScores');"
++            + "".join(f"bot.chat('/scoreboard players set {name} LegacyScores 0');" for name in self.team_names)
+             # + U.remove_drops_commands()
+             # + U.remove_blocks_commands(self.block_types, self.center_position)
+             # + U.add_block_commands(self.block_positions)
+@@ -153,8 +161,15 @@ class MushroomWar(Scenario, ABC):
+         # Ensure rewards directory exists
+         U.f_mkdir(self.log_path, "rewards")
+ 
++        # [steveX benchmark patch] The judge scores from server truth (neutralHeldScores), records a wall-clock score
++        # curve (score_curve.jsonl, Scores + LegacyScores), and runs the respawn script with seeded randomness.
++        teams = [{"name": self.team_names[i], "members": self.agent_names[i], "items": self.team_score_metrics[i]}
++                 for i in range(self.num_teams)]
+         envs[0].step(
+             f"await saveRewards(bot, {U.json_dumps(self.team_names[0])}, '{self.log_path}/rewards/{(self.team_names[0])}.txt');"
+             + f"await saveRewards(bot, {U.json_dumps(self.team_names[1])}, '{self.log_path}/rewards/{(self.team_names[1])}.txt');"
+-            + self.scenario_code
++            + f"await neutralHeldScores(bot, {U.json_dumps(teams)});"
++            + f"await saveScoreCurve(bot, {U.json_dumps(self.team_names)}, ['Scores', 'LegacyScores'], "
++            + f"{round(self.episode_start_time * 1000)}, '{self.log_path}/rewards/score_curve.jsonl');"
++            + seed_js(self.scenario_code, self.script_seed("scenario"))
+         )
+diff --git a/voyager/control_primitives/scenario.js b/voyager/control_primitives/scenario.js
+index 8149b05..63e7eb8 100644
+--- a/voyager/control_primitives/scenario.js
++++ b/voyager/control_primitives/scenario.js
+@@ -99,7 +99,11 @@ async function clearBlocks(bot, name, position) {
+ 
+ const path = require('path');
+ 
+-async function scoreRewards(bot, rewardNames, team_name) {
++// [steveX benchmark patch] Kept only for comparison: writes to `objective` (the harness passes LegacyScores) through
++// the environment command channel. It counts in the agent's own process and every step registers a new interval
++// that starts from lastRewardCount = 0, which re-adds whatever is already held. The real score is neutralHeldScores.
++async function scoreRewards(bot, rewardNames, team_name, objective = "Scores") {
++    const envChat = bot.__pbEnvChat || bot.chat;
+     let lastRewardCount = 0;
+ 
+     if (rewardNames.length === 0) {
+@@ -120,14 +124,55 @@ async function scoreRewards(bot, rewardNames, team_name) {
+         });
+ 
+         if (rewardCount > lastRewardCount) {
+-            bot.chat(`/scoreboard players add ${team_name} Scores ${rewardCount - lastRewardCount}`);
++            envChat(`/scoreboard players add ${team_name} ${objective} ${rewardCount - lastRewardCount}`, "legacy_score");
+         } else if (rewardCount < lastRewardCount) {
+-            bot.chat(`/scoreboard players remove ${team_name} Scores ${lastRewardCount - rewardCount}`);
++            envChat(`/scoreboard players remove ${team_name} ${objective} ${lastRewardCount - rewardCount}`, "legacy_score");
+         }
+         lastRewardCount = rewardCount;
+     }, 1000);
+ }
+ 
++// [steveX benchmark patch] Neutral score, run by the judge: every second each team's score is set to the number of
++// scoring items its members actually hold on the server (`clear <p> <item> 0` only counts). Same meaning as the
++// original rule (holding scores, dropping un-scores) but read from server truth, independent of who controls a player.
++// teams: [{ name: "red_team", members: ["Ryn", "Raze"], items: ["red_mushroom"] }, ...]
++async function neutralHeldScores(bot, teams, objective = "Scores") {
++    setInterval(() => {
++        teams.forEach((team) => {
++            const holder = `#${team.name}`;
++            bot.chat(`/scoreboard players set ${holder} PbTmp 0`);
++            team.members.forEach((member) => {
++                team.items.forEach((item) => {
++                    bot.chat(`/scoreboard players set ${member} PbHeld 0`);
++                    bot.chat(`/execute store result score ${member} PbHeld run clear ${member} ${item} 0`);
++                    bot.chat(`/scoreboard players operation ${holder} PbTmp += ${member} PbHeld`);
++                });
++            });
++            // single assignment, so readers never see a half-summed value
++            bot.chat(`/scoreboard players operation ${team.name} ${objective} = ${holder} PbTmp`);
++        });
++    }, 1000);
++}
++
++// [steveX benchmark patch] Per-second score curve with wall-clock offsets from the episode start, so the final score
++// is taken at t = 120 s instead of "line 121". objectives must be displayed in some slot or the client never sees them.
++async function saveScoreCurve(bot, teamNames, objectives, startMs, savePath) {
++    setInterval(() => {
++        const scores = {};
++        objectives.forEach((objective) => {
++            const board = bot.scoreboards[objective];
++            scores[objective] = {};
++            teamNames.forEach((name) => {
++                const item = board && board.itemsMap[name];
++                scores[objective][name] = item ? item.value : null;
++            });
++        });
++        fs.writeFile(savePath, JSON.stringify({ t: Date.now() - startMs, scores }) + "\n", { flag: "a" }, (err) => {
++            if (err) console.error("Error writing score curve:", err);
++        });
++    }, 1000);
++}
++
+ async function saveRewards(bot, team_name, save_path) {
+     setInterval(() => {
+         const score = bot.scoreboards["Scores"].itemsMap[team_name].value;
+diff --git a/voyager/env/mineflayer/index.js b/voyager/env/mineflayer/index.js
+index 826942d..7e691a4 100644
+--- a/voyager/env/mineflayer/index.js
++++ b/voyager/env/mineflayer/index.js
+@@ -36,6 +36,23 @@ app.post("/start", (req, res) => {
+     });
+     bot.once("error", onConnectionFailed);
+ 
++    // [steveX benchmark patch] Command audit. Every slash command is printed to this bridge's log with its source:
++    //   env  - issued by the environment itself (reset /clear /give /tp, unstuck /tp, legacy scoring);
++    //   code - issued through bot.chat by evaluated code (scenario/opponent scripts, or the agent's own code).
++    // The harness decides per player whether "code" commands are allowed (judges yes, agents no).
++    const rawChat = bot.chat.bind(bot);
++    const auditCommand = (src, kind, msg) => console.log(`[pb-audit] ${JSON.stringify({
++        at: Date.now(), user: req.body.username, src, kind, cmd: String(msg).slice(0, 300),
++    })}`);
++    bot.__pbEnvChat = (msg, kind = "env") => {
++        if (typeof msg === "string" && msg.startsWith("/")) auditCommand("env", kind, msg);
++        return rawChat(msg);
++    };
++    bot.chat = (msg) => {
++        if (typeof msg === "string" && msg.startsWith("/")) auditCommand("code", "code", msg);
++        return rawChat(msg);
++    };
++
+     // Event subscriptions
+     bot.waitTicks = req.body.waitTicks;
+     bot.globalTickCounter = 0;
+@@ -63,14 +80,14 @@ app.post("/start", (req, res) => {
+         bot.removeListener("error", onConnectionFailed);
+         let itemTicks = 1;
+         if (req.body.reset === "hard") {
+-            bot.chat("/clear @s");
+-            bot.chat("/kill @s");
++            bot.__pbEnvChat("/clear @s");
++            bot.__pbEnvChat("/kill @s");
+             const inventory = req.body.inventory ? req.body.inventory : {};
+             const equipment = req.body.equipment
+                 ? req.body.equipment
+                 : [null, null, null, null, null, null];
+             for (let key in inventory) {
+-                bot.chat(`/give @s minecraft:${key} ${inventory[key]}`);
++                bot.__pbEnvChat(`/give @s minecraft:${key} ${inventory[key]}`);
+                 itemTicks += 1;
+             }
+             const equipmentNames = [
+@@ -84,7 +101,7 @@ app.post("/start", (req, res) => {
+             for (let i = 0; i < 6; i++) {
+                 if (i === 4) continue;
+                 if (equipment[i]) {
+-                    bot.chat(
++                    bot.__pbEnvChat(
+                         `/item replace entity @s ${equipmentNames[i]} with minecraft:${equipment[i]}`
+                     );
+                     itemTicks += 1;
+@@ -93,7 +110,7 @@ app.post("/start", (req, res) => {
+         }
+ 
+         if (req.body.position) {
+-            bot.chat(
++            bot.__pbEnvChat(
+                 `/tp @s ${req.body.position.x} ${req.body.position.y} ${req.body.position.z}`
+             );
+         }
+@@ -132,7 +149,7 @@ app.post("/start", (req, res) => {
+         skills.inject(bot);
+ 
+         if (req.body.spread) {
+-            bot.chat(`/spreadplayers ~ ~ 0 300 under 80 false @s`);
++            bot.__pbEnvChat(`/spreadplayers ~ ~ 0 300 under 80 false @s`);
+             await bot.waitForTicks(bot.waitTicks);
+         }
+ 
+@@ -332,38 +349,38 @@ app.post("/step", async (req, res) => {
+             // console.log(blocks.length);
+             const randomIndex = Math.floor(Math.random() * blocks.length);
+             const block = blocks[randomIndex];
+-            bot.chat(`/tp @s ${block.x} ${block.y} ${block.z}`);
++            bot.__pbEnvChat(`/tp @s ${block.x} ${block.y} ${block.z}`, "unstuck");
+         } else {
+-            bot.chat("/tp @s ~ ~1.25 ~");
++            bot.__pbEnvChat("/tp @s ~ ~1.25 ~", "unstuck");
+         }
+     }
+ 
+     function returnItems() {
+-        bot.chat("/gamerule doTileDrops false");
++        bot.__pbEnvChat("/gamerule doTileDrops false");
+         const crafting_table = bot.findBlock({
+             matching: mcData.blocksByName.crafting_table.id,
+             maxDistance: 128,
+         });
+         if (crafting_table) {
+-            bot.chat(
++            bot.__pbEnvChat(
+                 `/setblock ${crafting_table.position.x} ${crafting_table.position.y} ${crafting_table.position.z} air destroy`
+             );
+-            bot.chat("/give @s crafting_table");
++            bot.__pbEnvChat("/give @s crafting_table");
+         }
+         const furnace = bot.findBlock({
+             matching: mcData.blocksByName.furnace.id,
+             maxDistance: 128,
+         });
+         if (furnace) {
+-            bot.chat(
++            bot.__pbEnvChat(
+                 `/setblock ${furnace.position.x} ${furnace.position.y} ${furnace.position.z} air destroy`
+             );
+-            bot.chat("/give @s furnace");
++            bot.__pbEnvChat("/give @s furnace");
+         }
+         if (bot.inventoryUsed() >= 32) {
+             // if chest is not in bot's inventory
+             if (!bot.inventory.items().find((item) => item.name === "chest")) {
+-                bot.chat("/give @s chest");
++                bot.__pbEnvChat("/give @s chest");
+             }
+         }
+         // if iron_pickaxe not in bot's inventory and bot.iron_pickaxe
+@@ -371,9 +388,9 @@ app.post("/step", async (req, res) => {
+             bot.iron_pickaxe &&
+             !bot.inventory.items().find((item) => item.name === "iron_pickaxe")
+         ) {
+-            bot.chat("/give @s iron_pickaxe");
++            bot.__pbEnvChat("/give @s iron_pickaxe");
+         }
+-        bot.chat("/gamerule doTileDrops true");
++        bot.__pbEnvChat("/gamerule doTileDrops true");
+     }
+ 
+     function handleError(err) {
+@@ -464,7 +481,7 @@ app.post("/pause", (req, res) => {
+         res.status(400).json({ error: "Bot not spawned" });
+         return;
+     }
+-    bot.chat("/pause");
++    bot.__pbEnvChat("/pause");
+     bot.waitForTicks(bot.waitTicks).then(() => {
+         res.json({ message: "Success" });
+     });
+diff --git a/voyager/env/process_monitor.py b/voyager/env/process_monitor.py
+index 88ad3d4..d010883 100644
+--- a/voyager/env/process_monitor.py
++++ b/voyager/env/process_monitor.py
+@@ -23,6 +23,7 @@ class SubprocessMonitor:
+         callback: Callable = None,
+         finished_callback: callable = None,
+         cwd: os.PathLike = None,
++        line_callbacks: Optional[List[Callable]] = None,
+     ):
+         self.commands = commands
+         start_time = time.strftime("%Y%m%d_%H%M%S")
+@@ -48,6 +49,8 @@ class SubprocessMonitor:
+         self.finished_callback = finished_callback
+         self.cwd = cwd
+         self.thread = None
++        # [steveX benchmark patch] extra observers that see every output line (used for the per-episode audit).
++        self.line_callbacks = line_callbacks or []
+ 
+     def _start(self):
+         self.logger.info(f"Starting subprocess with commands: {self.commands}")
+@@ -69,6 +72,8 @@ class SubprocessMonitor:
+                 self.ready_event.set()
+             if match := re.search(self.callback_match, line):
+                 self.callback(match)
++            for line_callback in self.line_callbacks:
++                line_callback(line)
+         if not self.ready_event.is_set():
+             self.ready_event.set()
+             warnings.warn(f"Subprocess {self.name} failed to start.")
+-- 
+2.50.1.windows.1
+

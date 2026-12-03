@@ -145,6 +145,9 @@ MineCollab 的初始化和判分写在 agent 内部，必须抽出来。Pillager
 2. **agent 决策层禁止斜杠命令**：A 臂模型写的代码、B 臂 steveX 的 `say` 都不允许发斜杠命令。不拦截、不改写，只做**事后审计**：按服务器日志的 `issued server command` 加 Voyager 的调用来源，区分"环境层发的"和"agent 代码发的"。一局中只要出现 agent 代码发的斜杠命令，该局判**无效**并记录原因。
 3. **披露环境代劳**：每局记录 A 臂和内置对手的 `/tp` 脱困次数（Voyager `onStuck` / `teleportBot` 加日志），报告中作为"环境替 A 臂做的事"单列。steveX 没有这个能力，记为架构差异，不补。
 4. **审计记录**：服务器日志里所有斜杠命令及权限拒绝都按来源（裁判 / 环境层 / agent 代码）记进该局记录。
+7. **无需权限的命令两臂都放行**（2026-12-03 实现 P3 时细化）：`/tell`、`/msg`、`/w`、`/me`、`/list`、`/help`、`/trigger`、`/teammsg` 任何玩家不用 OP 都能执行，改变不了游戏状态，不判无效。
+   - A 臂持有 OP，代码发出的**需要权限的命令**判该局无效。
+   - B 臂（steveX）没有 OP，需要权限的命令在服务端执行失败，只记录尝试，不判无效。steveX 的命令目录明确告诉模型可以用 `say /命令`，所以这类尝试预计会出现。
 5. **任务层文本一致**：B 臂收到的目标文本 = 队伍目标 + 场景描述 + "你是 X，队友是 Y"，**逐字取自** PillagerBench 的 `scenario` 对象，与 A 臂提示词中这几段相同。不加时长、不加策略。
 6. **聊天公开**：两个场景里所有聊天双方可见（论文设定，对手模型就靠它）。steveX 的 `say` 也走公开聊天，一致。
 
@@ -338,12 +341,63 @@ D&D 的原始分 338 与表中 34.73 相差约 10 倍，印证 σ 表是 ÷10 �
 - 外部队伍开关、`stevex_team.py`、Node 侧启动和目标注入、到时取消、日志收集、比赛内进程复用。
 - **验收**：B 臂对 do_nothing 和一个内置对手各完整跑完 1 场（5 局），计分正确，无残留进程，事件日志齐全。
 
+#### P3 实现（2026-12-03，代码完成，实跑验收放到最后）
+
+| 部分 | 做法 | 文件 |
+|---|---|---|
+| 外部队伍开关 | `Agent.external`。外部队伍不建 PillagerEnv（没有 Voyager bot），队员自动加入不给 OP 的名单；新增三个钩子，原有 agent 不受影响：`episode_connect`（在出生点 `/tp`、`/gamemode`、`/team` 命令之前让队员入服）、`episode_disconnect`（停服前下线）、`close`（比赛结束） | `bench/agent.py`、`bench/pillager_bench.py` |
+| Python 薄壳 | `stevex_team`：比赛第一局启动控制器，之后每局重连。开局时给两人各发目标，到 120 秒取消。每局写 `stevex_team.json`（入服耗时、目标送达延迟、取消结果、任务状态） | `agents/stevex_team.py` |
+| 目标文本 | 逐字拼接 TactiCrafter 提示词里的对应段落：`Your team name is …`、`Your Task: …`、`Scenario: …`、`Username: You are …`，不加别的内容。MW 1208 字，D&D 2590 字，都在 steveX 的 4000 字上限内 | 同上 |
+| Node 控制器 | 每场比赛一个 steveX 进程，通过 stdin/stdout 按行收发 JSON。启动方式复用 MineCollab B 臂的 `stevex-entry.js`（用量日志、事件日志、优雅关闭），模型、接口、请求头沿用 MineCollab 配置，key 只经环境变量传。任务预算与 MineCollab 相同（`taskLimits`）。辅助投递 `allowAssistedDrop` 不开 | `benchmarks/pillagerbench/arms/stevex-team.js` |
+| 日志 | steveX 的 `events.jsonl`、`llm-usage.jsonl`、`stevex.log` 放在 `logs/scenario<i>/stevex/`，按局的时间窗切分；B 臂的 `say /…` 尝试写进 `trial.json` 的 `audit.external_say_commands` | `bench/trial.py` |
+| 验收配置 | B 臂在 MW 上对 do_nothing 和 balanced 各打 1 场（5 局） | `configs/p3_stevex_mw.yaml` |
+
+**已做的检查（不调模型）**：
+- 在 1.19.4 MW 服务器上走完整个控制器生命周期：启动后两人入服 0.9 秒；断开后重连 0.5 秒；没有任务时 cancel 返回 `NO_TASK`；关闭后无残留进程。
+- `stevex-config.json` 里只有环境变量名，没有 key。
+- 审计规则单测：A 臂的 `/tell` 放行、`/give` 判违规；B 臂只记录本局时间窗内的尝试，并标出是否需要权限。
+
+**留给实跑的验收**：
+- B 臂对 do_nothing 和 balanced 各打完 1 场；
+- 计分正确、事件日志齐全、无残留进程；
+- steveX 玩家确实没有 OP；
+- 目标送达延迟和取消延迟在可接受范围内。
+
 ### P4 控制台接入与小规模试跑（约 2 天）
 
 - 控制台加基准切换、比赛队列、分数曲线。
 - 两臂各跑 #2、#4、#7、#9 各 1 场。
 - **只修基础设施问题**，不调任何一臂的提示词或策略。
 - **验收**：基础设施导致的无效局少于 5%；得到每局耗时和花费，估算完整实验规模。
+
+#### P4 实现（2026-12-03，控制台部分完成；小规模试跑放到最后统一实跑）
+
+**使用方式**：照常运行 `run-minecollab.bat` 打开控制台，点左侧"⇄ 切换到 PillagerBench"（地址是 `/pb/`）。两个基准共用一个控制台进程，但不能同时运行：一方在跑时，另一方的"开始"会被拒绝，因为实时对抗需要独占机器。
+
+| 部分 | 做法 | 文件 |
+|---|---|---|
+| 配置 | PillagerBench 路径、端口、每场局数（5）、每局时长（120 s）、重复数（3）、实验种子。模型、接口、key 来源沿用 MineCollab 配置 | `benchmarks/pillagerbench/config.json` |
+| 编号与种子 | #1–#10 按 §2.3。比赛 = (编号, 臂, 重复)。种子 = sha256(实验种子, 编号, 重复)，两臂相同 | `harness/catalog.js` |
+| 存储与代码冻结 | `runs/benchmark/pillagerbench/<实验>/`，结构为 manifest + queue + `matches/<NN>-<臂>-r<k>-a<n>/`。冻结哈希覆盖 5 项：基准目录；PillagerBench 代码（排除 `.venv`、`__pycache__`、logs、每局复制的 world）；原始地图和 server.jar；steveX `src`；MineCollab B 臂入口。规则与 MineCollab 相同：改动需要确认，并记入 manifest | `harness/store.js` |
+| 执行 | 单一串行工位。每场生成一份 Hydra 配置（`match.yaml`，用 `-cd` 加入搜索路径，A 臂沿用 `tacticrafter_opencode`），运行 `python main.py`，按退出码和已完成局数判定结果：`completed`、`incomplete`、`infra_error`（超过 1 小时也算），或 `aborted`。基础设施错误最多重试 3 次。中止的比赛放回队首，不计入统计。每次开始前先查端口、清理上次残留的进程（只匹配 PillagerBench 的 server.jar、Mineflayer 桥、本实验的 `main.py`、steveX 控制器） | `harness/runner.js` |
+| 排队顺序 | 加入队列时，每个重复内按种子打乱编号，同一编号的两臂相邻、先后也按种子决定（§4"执行顺序"） | 同上 |
+| OpenAI 绊线 | 比赛期间把 `OPENAI_BASE_URL`、`OPENAI_API_BASE`、`DEEPSEEK_API_BASE` 指向本机 3130 端口，任何请求都记录下来并返回 403。有记录的比赛会被标为"需复核"。这就是 §2.1-8 要求的"只调用实验模型"核实，每场都自动做 | `harness/tripwire.js` |
+| 用量 | A 臂的 `llm.py` 改为记录原始 `usage`（含 OpenCode 的 list_cost），和 MineCollab 的格式一样，两臂共用 `summarizeUsage` | PillagerBench `voyager/llm.py` |
+| 汇总 | `summary.json/.md`。按 (臂, 编号) 统计有效局、平均 P、平均 D、胜率、调用次数、限流、费用、`/tp` 脱困、B 臂 `say /` 尝试；配对比较 D_B − D_A；学习曲线（第 1–5 局的平均 D）。D&D 分数 ÷10 | `harness/store.js` |
+| 页面 | 运行页：选编号、重复、臂；预览排队顺序；开始、暂停、中止；当前比赛的局数和实时比分；队列与系统消息。记录页：汇总表；(编号, 重复) × 两臂的结果表；点开看每局的明细（有效性、P、D、旧计分对照、脱困、命令尝试、B 臂目标送达和取消延迟）、逐秒分数曲线、B 臂每局的 steveX 事件流。支持 `#records/<编号>-<重复>` 直达 | `console/api.js`、`console/public/` |
+| MineCollab 侧改动 | 控制台挂载 `/api/pb/*` 和 `/pb/`；左侧加切换链接；两边互斥运行；`adapter.js` 导出 `stevexEvents`。这些文件不在 MineCollab 的冻结哈希里，不触发它的代码改动确认 | `minecollab/console/` |
+
+**已做的检查（不跑真实比赛）**：
+- 两臂生成的 Hydra 配置都用 `--cfg job` 解析通过：A 臂展开为论文配置、只换模型；B 臂为 steveX 队伍；种子和 labels 正确。
+- 在测试端口上调用控制台 API：状态、预览、加入队列、去重、清空、越界输入报错、目录穿越被拒；MineCollab 页面和 API 不受影响。
+- 用假 `main.py` 跑执行器：
+  - 正常完成时，5 局都读到，无效局不计入均值；
+  - 故意发出的 embeddings 请求被绊线拦下（403），比赛标为需复核；
+  - 已完成的比赛不会再次排队；
+  - 中止后标为 `aborted` 并放回队首，子进程被清理。
+- 无头 Chrome 截图检查了运行页、记录页、明细页的渲染。
+
+**还没做**：小规模试跑（两臂各跑 #2、#4、#7、#9 各 1 场）和 P1–P3 留下的实跑验收，按用户要求放到最后统一做。A 臂每局的模型输入输出目前只能看该场目录下的 `run.log`，页面上还没有像 B 臂那样的事件流。
 
 ### P5 正式实验
 

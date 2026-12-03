@@ -14,10 +14,15 @@ const { trialEvents, trialInput } = require('./adapter')
 const { parseSequence } = require('./public/sequence')
 
 const PUBLIC = path.join(__dirname, 'public')
+const PB_PUBLIC = path.resolve(__dirname, '../../pillagerbench/console/public')
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' }
 
 function createConsole(config) {
   let runner = new Runner(config, 'main', { create: true })
+  // PillagerBench shares this console (benchmark switch in the page). Its failure to load must not break MineCollab.
+  let pb = null
+  try { pb = require('../../pillagerbench/console/api').createPbConsole({ otherBusy: () => runner.busy() }) }
+  catch (error) { console.error('[console] PillagerBench 部分未加载：', error.message) }
   const secrets = []
   try { secrets.push(apiKey(config)) } catch {}
   if (config.server.rcon?.password) secrets.push(config.server.rcon.password)
@@ -128,7 +133,10 @@ function createConsole(config) {
     'POST /api/queue/move': body => { runner.moveItem(body.id, body.delta); return { ok: true } },
     'POST /api/queue/clear': () => { runner.clearQueue(); return { ok: true } },
     'POST /api/queue/assign': body => { runner.assignItems(body.ids || [], body.lane == null || body.lane === 'auto' ? null : Number(body.lane)); return { ok: true } },
-    'POST /api/run/start': body => { runner.start(body.lane ?? null, { acceptCodeChange: Boolean(body.acceptCodeChange) }); return { ok: true } },
+    'POST /api/run/start': body => {
+      if (pb?.busy()) throw new Error('PillagerBench 正在运行。它是实时对抗，需要独占机器，请先暂停 PillagerBench')
+      runner.start(body.lane ?? null, { acceptCodeChange: Boolean(body.acceptCodeChange) }); return { ok: true }
+    },
     'POST /api/run/pause': body => { runner.pauseAfterCurrent(body.lane ?? null); return { ok: true } },
     'POST /api/run/abort': body => { runner.abort(body.lane ?? null); return { ok: true } },
     'POST /api/lanes': body => {
@@ -174,19 +182,23 @@ function createConsole(config) {
     }
     try {
       const key = `${req.method} ${url.pathname}`
-      if (queries[key]) return send(200, queries[key](url.searchParams))
-      if (actions[key]) {
+      const query = queries[key] || pb?.queries[key]
+      const action = actions[key] || pb?.actions[key]
+      if (query) return send(200, query(url.searchParams))
+      if (action) {
         // Same-origin only: a page on another site cannot drive the runner.
         const origin = req.headers.origin
         if (origin && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin)) return send(403, { error: 'forbidden' })
         let raw = ''
         for await (const chunk of req) { raw += chunk; if (raw.length > 1e6) throw new Error('请求太大') }
-        return send(200, actions[key](raw ? JSON.parse(raw) : {}))
+        return send(200, action(raw ? JSON.parse(raw) : {}))
       }
       if (req.method === 'GET') {
-        const rel = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+/, '')
-        const file = path.resolve(PUBLIC, rel)
-        if (!file.startsWith(PUBLIC + path.sep) || !fs.existsSync(file)) return send(404, 'not found', 'text/plain; charset=utf-8')
+        const pbPage = url.pathname === '/pb' || url.pathname.startsWith('/pb/')
+        const base = pbPage ? PB_PUBLIC : PUBLIC
+        const rel = pbPage ? (url.pathname.replace(/^\/pb\/?/, '') || 'index.html') : url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+/, '')
+        const file = path.resolve(base, rel)
+        if (!file.startsWith(base + path.sep) || !fs.existsSync(file)) return send(404, 'not found', 'text/plain; charset=utf-8')
         return send(200, fs.readFileSync(file), TYPES[path.extname(file)] || 'application/octet-stream')
       }
       send(404, { error: 'not found' })
@@ -195,7 +207,7 @@ function createConsole(config) {
     }
   }
 
-  return { handle, get runner() { return runner } }
+  return { handle, get runner() { return runner }, get pb() { return pb } }
 }
 
 /** Start the console. Resolves with { url, close } once listening; rejects with code EADDRINUSE if already running. */
