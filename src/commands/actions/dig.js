@@ -8,6 +8,7 @@ const { protectedApproach } = require('../protected_approach')
 const { exceptionFailure } = require('../command_contract')
 const { aimedBlock, cropSelectionShape } = require('../rightclick_helpers')
 const { blockAim } = require('../look_feedback')
+const { vanillaOutline } = require('../block_outlines')
 module.exports = {
   name: 'dig',
   description: 'dig: break aimed block without moving. dig x y z: approach integer block coordinates without digging/building en route, then aim and break. dig stop: immediately cancel digging/approach, not unrelated motion. No auto tool selection or guaranteed pickup',
@@ -30,7 +31,8 @@ module.exports = {
         block = bot.blockAt(pos)
         if (!block) return fail('TARGET_NOT_LOADED', 'Block not loaded')
         feedback.target.block = block.name
-        if (!block.diggable || (block.boundingBox === 'empty' && !cropSelectionShape(block))) return fail('TARGET_NOT_DIGGABLE', 'Target is not a supported diggable block')
+        const outline=vanillaOutline(block,bot.version)
+        if (!block.diggable || (block.boundingBox === 'empty' && !(outline?.length || (outline===undefined&&cropSelectionShape(block))))) return fail('TARGET_NOT_DIGGABLE', 'Target is not a supported diggable block')
         if (!bot.canDigBlock(block)) {
           if (!agent?.movements || !bot.pathfinder) return fail('PATHFINDER_NOT_READY', 'Pathfinder not ready')
           feedback.phase = 'approach'; feedback.approachAttempted = true
@@ -43,7 +45,8 @@ module.exports = {
         block = current
         if (!bot.canDigBlock(block)) return fail('TARGET_NOT_DIGGABLE', 'Target is out of reach after approaching')
         feedback.phase = 'aim'
-        await bot.lookAt(cropSelectionShape(block)?blockAim(block).point:pos.offset(0.5, 0.5, 0.5), true)
+        const aim=outline!==undefined||cropSelectionShape(block)?blockAim(block,bot.version):null
+        await bot.lookAt(aim?.point??pos.offset(0.5, 0.5, 0.5), true)
         signal?.throwIfAborted()
         const hit = aimedBlock(bot)
         if (!hit || !hit.position.equals(pos)) return fail('TARGET_OBSTRUCTED', 'Target is not the first block along the aiming ray')

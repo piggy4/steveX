@@ -1,4 +1,5 @@
 const { aimedBlock, aimedEntity, controlBaseShapes, cropSelectionShape } = require('./rightclick_helpers')
+const {vanillaOutline}=require('./block_outlines')
 function crosshairFeedback(bot) {
   if (!bot.entity?.position || !bot.world?.raycast) return {crosshair:null,raycastAvailable:false}
   const eye=bot.entity.position.offset(0,bot.entity.eyeHeight??bot.entity.height,0)
@@ -8,13 +9,13 @@ function crosshairFeedback(bot) {
   return {raycastAvailable:true,crosshair:block?{type:'block',name:block.name,position:block.position,
     hitPoint:block.intersect,face:block.face,distance:eye.distanceTo(block.intersect)}:null}
 }
-function blockAim(block) {
-  // Prismarine supplies collision boxes, not a complete vanilla outline registry.
-  // Buttons have exact state-dependent outline boxes in the shared click helper.
-  const shapes=controlBaseShapes(block)
+function blockAim(block, version) {
+  // Unsupported states or versions use the existing Prismarine/legacy shapes.
+  const outline=vanillaOutline(block,version)
+  const shapes=outline??controlBaseShapes(block)
   if (!shapes?.length) return null
   const box=shapes[0]
   return {point:block.position.offset((box[0]+box[3])/2,(box[1]+box[4])/2,(box[2]+box[5])/2),
-    shapeSource:cropSelectionShape(block)?'crop-selection-shape':block.name.endsWith('_button')?'button-selection-shape':block.name==='lever'?'lever-mounting-base':'registry-collision-shape',shapeIndex:0}
+    shapeSource:outline!==undefined?'vanilla-outline-table':cropSelectionShape(block)?'crop-selection-shape':block.name.endsWith('_button')?'button-selection-shape':block.name==='lever'?'lever-mounting-base':'registry-collision-shape',shapeIndex:0}
 }
 module.exports={crosshairFeedback,blockAim}

@@ -2,3 +2,4 @@
 vendor/bluemap-player-models/player-models.js -text
 vendor/bluemap-player-models/items-registry.json -text
 vendor/bluemap-player-models/LICENSE -text
+src/data/block-outlines-1.21.11.json -text

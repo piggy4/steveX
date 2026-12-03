@@ -84,7 +84,7 @@ Invoke-RestMethod "$base/api/agents/$agent/command" -Method Post -ContentType 'a
 
 | 调用 | 参数与行为 | 最新测试状态 | 待测／边界 |
 | --- | --- | --- | --- |
-| `look angle <yaw> <pitch>` / `look at <x> <y> <z>` / `look block <x> <y> <z>` | angle 用原版度数；at 是精确空间点，不自动加半格；block 是整数网格，按首个支持形状框中心瞄准，~ 相对向下取整的脚部网格。按钮用状态相关选取框，其他用社区碰撞框，shapeSource 明示来源，无形状报错。三个模式均返回 4.5m 内首个方块／实体的 crosshair（命中点、距离、方块面），无命中 null；block 另有 targetMatched。ok 只代表转头，不移动／点击／寻找可见面 | 2026-10-25 同一真实存档：箱子开窗、按钮 powered 服务端确认、上下半砖及 at／angle 射线、石墙遮挡且右键不穿墙通过；自动覆盖实体遮挡、缺形状、超距及参数 | 更多无碰撞选取框／复杂形状、低 TPS 与移动中瞄准；不声称已具备完整原版 outline 数据库 |
+| `look angle <yaw> <pitch>` / `look at <x> <y> <z>` / `look block <x> <y> <z>` | angle 用原版度数；at 是精确空间点，不自动加半格；block 是整数网格，按首个支持形状框中心瞄准，~ 相对向下取整的脚部网格。1.21.11 优先使用固化原版选取框，未知状态或其他版本沿用现有回退，shapeSource 标明来源，无形状报错。三个模式均返回 4.5m 内首个方块／实体的 crosshair（命中点、距离、方块面），无命中 null；block 另有 targetMatched。ok 只代表转头，不移动／点击／寻找可见面 | 2026-10-25 同一真实存档：箱子开窗、按钮 powered 服务端确认、上下半砖及 at／angle 射线、石墙遮挡且右键不穿墙通过；自动覆盖实体遮挡、缺形状、超距及参数 | 更多无碰撞选取框／复杂形状、低 TPS 与移动中瞄准；不声称已具备完整原版 outline 数据库 |
 | `move <forward\|back\|left\|right\|sprint\|stop> [durationMs]` | 默认1000ms，整数1..30000；sprint 同时按 forward+sprint，结束／取消释放双键，实际速度受游戏条件限制。stop 无时长、排队停步并保留潜行／持物使用；载具仍拒绝 sprint | 实测：900ms 步行约4.08格、疾跑约5.03格；取消释放双键且后续命令可执行；原潜行摘要保留 | 低饥饿／碰撞／水中疾跑、载具实际方向、低 TPS；不自动防跌落 |
 | `sneak <on\|off\|tap>` | on 持续、off 松开、tap 短按 150ms；已保持时 tap 不松开 | 实测：12 组含服务端潜行、转向／移动保持、工作台放置、船矿车上下车 | 已保持时须 off 再 tap 才产生新边沿；长途路径、其他载具 |
 | `jump [durationMs]` | 默认 200ms，整数 1..30000；保持空格直到到时／取消松开，不等落地。仅首次按下尝试展翅，不自动使用烟花 | 时长校验、保持中落地不重发展翅、取消松键自动覆盖；真实 3/3：上浮 Y=100→105.2、落地后重复起跳、主动取消松键；见 [持续空格验收](api-validation/jump-duration-validation.md) | 低 TPS、复杂流体、鞘翅实机仍待补；持续保持可能落地后再次起跳 |
