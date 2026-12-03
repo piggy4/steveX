@@ -1,0 +1,67 @@
+{
+    "resource":  {
+                     "tokens_total":  489567,
+                     "ok":  3,
+                     "success_rate_pct":  60,
+                     "total":  5
+                 },
+    "benchmark":  "Odyssey",
+    "runs":  [
+                 {
+                     "trial":  1,
+                     "n":  2,
+                     "wall":  36.2,
+                     "status":  "budget_exhausted",
+                     "calls":  20,
+                     "steps":  20,
+                     "tokens":  84604,
+                     "modelMs":  25969,
+                     "collected":  2,
+                     "ok":  true
+                 },
+                 {
+                     "trial":  2,
+                     "n":  3,
+                     "wall":  40.2,
+                     "status":  "budget_exhausted",
+                     "calls":  20,
+                     "steps":  20,
+                     "tokens":  87375,
+                     "modelMs":  27821,
+                     "collected":  3,
+                     "ok":  true
+                 },
+                 {
+                     "trial":  3,
+                     "n":  5,
+                     "wall":  34.2,
+                     "status":  "budget_exhausted",
+                     "calls":  20,
+                     "steps":  20,
+                     "tokens":  98970,
+                     "modelMs":  21530,
+                     "collected":  1,
+                     "ok":  false
+                 },
+                 {
+                     "trial":  4,
+                     "n":  4,
+                     "wall":  38.2,
+                     "status":  "budget_exhausted",
+                     "calls":  20,
+                     "steps":  20,
+                     "tokens":  108892,
+                     "modelMs":  23846,
+                     "collected":  3,
+                     "ok":  false
+                 }
+             ],
+    "mode":  "adapted-referee",
+    "date":  "2026-12-03",
+    "minecraft":  "1.19.2",
+    "coverage":  {
+                     "scenarios":  4,
+                     "tested_scenarios":  "resource",
+                     "resource_runs":  5
+                 }
+}

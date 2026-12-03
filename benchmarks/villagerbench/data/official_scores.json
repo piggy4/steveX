@@ -1,0 +1,79 @@
+{
+    "minecraft":  "1.19.2",
+    "note":  "720s budget raises scores; agent still ends early with blocked; judge occasionally stays idle (idx2)",
+    "short_budget":  [
+                         {
+                             "idx":  0,
+                             "view":  0.267,
+                             "tokens":  137120,
+                             "block":  0.333,
+                             "calls":  24
+                         },
+                         {
+                             "idx":  1,
+                             "view":  0,
+                             "tokens":  93616,
+                             "block":  0,
+                             "calls":  17
+                         },
+                         {
+                             "idx":  2,
+                             "view":  0.26,
+                             "tokens":  107704,
+                             "block":  0,
+                             "calls":  19
+                         },
+                         {
+                             "idx":  3,
+                             "view":  0.34,
+                             "tokens":  106056,
+                             "block":  0.333,
+                             "calls":  20
+                         }
+                     ],
+    "means_720s":  {
+                       "samples":  4,
+                       "view":  0.3375,
+                       "block":  0.2918
+                   },
+    "judge_idle":  [
+
+                   ],
+    "budget_720s":  [
+                        {
+                            "block":  0.667,
+                            "calls":  26,
+                            "wall_s":  211.2,
+                            "view":  0.533,
+                            "tokens":  133380,
+                            "idx":  0
+                        },
+                        {
+                            "block":  0,
+                            "calls":  51,
+                            "wall_s":  364.9,
+                            "view":  0.267,
+                            "tokens":  331159,
+                            "idx":  1
+                        },
+                        {
+                            "block":  0,
+                            "calls":  12,
+                            "wall_s":  159.9,
+                            "view":  0,
+                            "tokens":  41036,
+                            "idx":  2
+                        },
+                        {
+                            "block":  0.5,
+                            "calls":  48,
+                            "wall_s":  310.9,
+                            "view":  0.55,
+                            "tokens":  311561,
+                            "idx":  3
+                        }
+                    ],
+    "date":  "2026-12-03",
+    "benchmark":  "VillagerBench",
+    "judge":  "official build_judger (Paper, spam-limits disabled)"
+}
