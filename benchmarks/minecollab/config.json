@@ -1,0 +1,48 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 55916,
+    "version": "1.21.1",
+    "dir": "server",
+    "pristineWorlds": "worlds",
+    "javaArgs": [
+      "-Xms1G",
+      "-Xmx3G",
+      "-Dminecollab.bench=true"
+    ],
+    "rconSecret": ".secrets/rcon.json",
+    "serverDataZip": "server_data.zip"
+  },
+  "llm": {
+    "model": "deepseek-v4.1-flash",
+    "chatCompletionsUrl": "https://opencode.ai/inference/go/openai/v1/chat/completions",
+    "openaiBaseUrl": "https://opencode.ai/inference/go/openai/v1",
+    "embeddingModel": "text-embedding-3-small",
+    "sessionHeader": "x-opencode-session",
+    "userAgent": "stevex-minecollab/0.1",
+    "apiKeyFrom": {
+      "file": "../../configs/environments/app.json",
+      "path": [
+        "agents",
+        0,
+        "llm",
+        "apiKey"
+      ]
+    }
+  },
+  "mindcraft": {
+    "root": "../../../mindcraft",
+    "repo": "https://github.com/mindcraft-bots/mindcraft.git",
+    "commit": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+    "patches": "patches/mindcraft",
+    "mindserverPort": 8080
+  },
+  "tasks": {
+    "root": "tasks"
+  },
+  "stevex": {
+    "root": "../..",
+    "webPort": 8095,
+    "llmTimeoutMs": 1200000
+  }
+}

@@ -4,6 +4,7 @@ const assert = require('node:assert/strict')
 const { execFileSync } = require('node:child_process')
 const { Brain } = require('../src/agent/brain')
 const { craftTimeoutMs } = require('../src/commands/craft_timing')
+const { clientOptionsFromEnv } = require('../src/llm/deepseek_client')
 
 const allowed = ['inventory', 'recipes', 'craft', 'say']
 const cases = [
@@ -159,8 +160,7 @@ async function main() {
         if (event === 'agent:llm:input') { row.calls.push({ input: payload.input }); save() }
         if (event === 'agent:llm:output') { row.calls.at(-1).response = payload.output; save() }
       } }
-      const brain = new Brain(agent, { apiKey: process.env.DEEPSEEK_API_KEY, model: process.env.DEEPSEEK_MODEL,
-        baseUrl: process.env.DEEPSEEK_BASE_URL, timeoutMs: 60000 }, bus, { goal: scenario.goal, allowedCommands: allowed })
+      const brain = new Brain(agent, { ...clientOptionsFromEnv(), timeoutMs: 1200000 }, bus, { goal: scenario.goal, allowedCommands: allowed })
       const chat = brain.llm.chat.bind(brain.llm)
       brain.llm.chat = async (messages, { signal }) => {
         if (report.modelCalls >= limits.maxTotalCalls || Date.now() >= caseDeadline) throw Error('Acceptance budget exhausted')

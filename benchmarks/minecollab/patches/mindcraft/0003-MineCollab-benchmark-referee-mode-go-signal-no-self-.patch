@@ -1,0 +1,119 @@
+From e2e8710eda93602035277dee0a0f361539a31efe Mon Sep 17 00:00:00 2001
+From: benchmark <benchmark@local>
+Date: Wed, 2 Dec 2026 19:54:00 -0800
+Subject: [PATCH 3/4] MineCollab benchmark: referee mode (go signal, no self
+ setup/judging, shadow verdicts)
+
+---
+ src/agent/agent.js       | 13 ++++++++++--
+ src/agent/tasks/tasks.js | 45 +++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 55 insertions(+), 3 deletions(-)
+
+diff --git a/src/agent/agent.js b/src/agent/agent.js
+index 5f5bf31..b15e4ac 100644
+--- a/src/agent/agent.js
++++ b/src/agent/agent.js
+@@ -14,7 +14,7 @@ import { handleTranslation, handleEnglishTranslation } from '../utils/translator
+ import { addBrowserViewer } from './vision/browser_viewer.js';
+ import { serverProxy, sendOutputToServer } from './mindserver_proxy.js';
+ import settings from './settings.js';
+-import { Task } from './tasks/tasks.js';
++import { Task, REFEREE } from './tasks/tasks.js';
+ import { speak } from './speak.js';
+ import { log, validateNameFormat, handleDisconnection } from './connection_handler.js';
+ 
+@@ -122,7 +122,10 @@ export class Agent {
+                 this._setupEventHandlers(save_data, init_message);
+                 this.startEvents();
+               
+-                if (!load_mem) {
++                if (REFEREE && settings.task) {
++                    // [MineCollab benchmark patch] The neutral referee sets up the world; start on its signal.
++                    this.task.refereeStart();
++                } else if (!load_mem) {
+                     if (settings.task) {
+                         this.task.initBotTask();
+                         this.task.setAgentGoal();
+@@ -535,6 +538,12 @@ export class Agent {
+         process.exit(code);
+     }
+     async checkTaskDone() {
++        if (REFEREE) {
++            // [MineCollab benchmark patch] The referee judges and ends trials; only shadow-log this
++            // agent's own verdict so referee/native agreement can be checked afterwards.
++            this.task.shadowValidate();
++            return;
++        }
+         if (this.task.data) {
+             let res = this.task.isDone();
+             if (res) {
+diff --git a/src/agent/tasks/tasks.js b/src/agent/tasks/tasks.js
+index b82540e..c5e4889 100644
+--- a/src/agent/tasks/tasks.js
++++ b/src/agent/tasks/tasks.js
+@@ -1,4 +1,4 @@
+-import { readFileSync , writeFileSync, existsSync} from 'fs';
++import { readFileSync , writeFileSync, existsSync, appendFileSync } from 'fs';
+ import { executeCommand } from '../commands/index.js';
+ import { getPosition } from '../library/world.js';
+ import { ConstructionTaskValidator, Blueprint } from './construction_tasks.js';
+@@ -6,6 +6,15 @@ import { CookingTaskInitiator } from './cooking_tasks.js';
+ 
+ const PROGRESS_FILE = './hells_kitchen_progress.json';
+ 
++// [MineCollab benchmark patch] Referee mode, enabled by MINDCRAFT_REFEREE_GO=<path of the go file>.
++// A neutral referee (outside mindcraft) clears/gives/builds/teleports and judges via the server; the
++// agents skip initBotTask() and isDone(), wait for the go file, then start the conversation and set
++// their goal exactly as the end of initBotTask() does. MINDCRAFT_REFEREE_SHADOW=<jsonl path> records
++// what mindcraft's own validator would have said, for referee/native agreement checks.
++export const REFEREE = process.env.MINDCRAFT_REFEREE_GO
++    ? { go: process.env.MINDCRAFT_REFEREE_GO, shadow: process.env.MINDCRAFT_REFEREE_SHADOW || null }
++    : null;
++
+ const hellsKitchenProgressManager = {
+   readProgress: function() {
+     try {
+@@ -508,6 +517,40 @@ export class Task {
+         await this.setAgentGoal();
+     }
+     
++    async refereeStart() {
++        while (!existsSync(REFEREE.go))
++            await new Promise((resolve) => setTimeout(resolve, 250));
++        this.taskStartTime = Date.now();
++        console.log('Referee go signal received.');
++        if (this.data.conversation && this.agent.count_id === 0) {
++            let other_name = this.available_agents.filter(n => n !== this.name)[0];
++            let waitCount = 0;
++            while (other_name === undefined && waitCount < 20) {
++                other_name = this.available_agents.filter(n => n !== this.name)[0];
++                await new Promise((resolve) => setTimeout(resolve, 1000));
++                waitCount++;
++            }
++            await executeCommand(this.agent, `!startConversation("${other_name}", "${this.data.conversation}")`);
++        }
++        await this.setAgentGoal();
++    }
++
++    shadowValidate() {
++        if (!REFEREE.shadow || !this.validator || !existsSync(REFEREE.go)) return;
++        const now = Date.now();
++        if (this.lastShadowAt && now - this.lastShadowAt < 2000) return;
++        this.lastShadowAt = now;
++        let res;
++        try { res = this.validator.validate(); } catch (err) { res = { valid: false, score: 0, error: err.message }; }
++        const key = `${res.valid}|${res.score}`;
++        if (key === this.lastShadowKey) return;
++        this.lastShadowKey = key;
++        try {
++            appendFileSync(REFEREE.shadow, JSON.stringify({ at: new Date(now).toISOString(), agent: this.name,
++                elapsedSec: (now - this.taskStartTime) / 1000, valid: res.valid, score: res.score }) + '\n');
++        } catch (err) { console.error('Shadow log failed:', err.message); }
++    }
++
+     async teleportBots() {
+         console.log('\n\nTeleporting bots');
+         function getRandomOffset(range) {
+-- 
+2.50.1.windows.1
+

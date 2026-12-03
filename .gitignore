@@ -27,3 +27,15 @@ vendor/**/run-renderer/
 
 # IDE specific files
 steveX.code-workspace
+
+# Local Minecraft server (jar, world, logs)
+server/
+
+# MineCollab benchmark: local server instance, pristine worlds and secrets
+benchmarks/minecollab/server/
+benchmarks/minecollab/worlds/
+benchmarks/minecollab/.secrets/
+benchmarks/minecollab/config.local.json
+benchmarks/minecollab/server_data.zip
+benchmarks/minecollab/server-slots/
+benchmarks/minecollab/mindcraft-slots/

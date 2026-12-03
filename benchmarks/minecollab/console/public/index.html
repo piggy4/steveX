@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MineCollab 实验控制台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand">MineCollab<span>实验控制台</span></div>
+  <nav>
+    <a href="#run" data-page="run">▶ 任务运行</a>
+    <a href="#records" data-page="records">☰ 任务记录</a>
+  </nav>
+  <div class="side-foot">
+    <label>实验
+      <select id="expSelect"></select>
+    </label>
+    <button id="newExp" class="link">＋ 新建实验</button>
+    <div id="sideLanes"></div>
+    <div id="sideMem" class="muted"></div>
+  </div>
+</aside>
+
+<main>
+  <header id="top">
+    <div id="progress"></div>
+  </header>
+
+  <!-- ── 运行页 ── -->
+  <section id="page-run" class="page">
+    <div class="card">
+      <div class="row wrap">
+        <label class="grow">选择任务
+          <input id="seq" placeholder="如 3-28, 40　指定工位：3-28 @2　多段：1-100 @1; 101-200　留空表示全部">
+        </label>
+        <label>类型
+          <select id="fType"><option value="all">全部</option><option value="techtree">crafting</option><option value="cooking">cooking</option><option value="hells_kitchen">Hell's Kitchen</option><option value="construction">construction</option></select>
+        </label>
+        <label>agent 数
+          <select id="fAgents"><option value="all">全部</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        </label>
+        <label>状态
+          <select id="fStatus"><option value="none">未执行</option><option value="unfinished">未全部执行</option><option value="mindcraft">mindcraft 执行过</option><option value="stevex">stevex 执行过</option><option value="both">都执行过</option><option value="all">全部</option></select>
+        </label>
+        <label>分配到
+          <select id="fLane"></select>
+        </label>
+        <label class="check"><input type="checkbox" id="fRerun">允许重跑</label>
+        <button id="addQueue" class="primary">加入队列</button>
+      </div>
+      <div id="preview" class="muted small"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h3>工位</h3>
+        <div class="spacer"></div>
+        <button id="startAll" class="primary">▶ 全部开始</button>
+        <button id="pauseAll">⏸ 全部跑完当前后暂停</button>
+        <button id="abortAll" class="danger">■ 全部立即中止</button>
+        <button id="laneSettings">⚙ 工位设置</button>
+      </div>
+      <div id="lanes" class="lanes"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h3 id="queueTitle">队列</h3>
+        <div class="spacer"></div>
+        <button id="clearQueue" class="link">清空队列</button>
+      </div>
+      <div id="queue" class="queue"></div>
+      <details id="noticesBox"><summary>系统消息</summary><div id="notices" class="small"></div></details>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h3>实时日志</h3>
+        <label class="inline">正在查看 <select id="viewLane"></select></label>
+        <div class="spacer"></div>
+        <span id="viewTask" class="muted"></span>
+      </div>
+      <div class="split" id="liveSplit"></div>
+    </div>
+  </section>
+
+  <!-- ── 记录页 ── -->
+  <section id="page-records" class="page" hidden>
+    <div class="card" id="overview"></div>
+    <div class="card">
+      <div class="row wrap">
+        <div id="statusTabs" class="tabs"></div>
+        <div class="spacer"></div>
+        <label>类型
+          <select id="rType"><option value="all">全部</option><option value="techtree">crafting</option><option value="cooking">cooking</option><option value="hells_kitchen">Hell's Kitchen</option><option value="construction">construction</option></select>
+        </label>
+        <label>agent 数
+          <select id="rAgents"><option value="all">全部</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        </label>
+        <label>两臂结果
+          <select id="rResult"><option value="all">不限</option><option value="aWin">A 成功、B 失败</option><option value="bWin">B 成功、A 失败</option><option value="bothOk">都成功</option><option value="bothFail">都失败</option><option value="warn">有 ⚠</option></select>
+        </label>
+        <label>搜索 <input id="rSearch" placeholder="编号 / 任务 ID / 物品"></label>
+      </div>
+      <div class="tablewrap"><table id="taskTable"></table></div>
+    </div>
+    <div id="detail"></div>
+  </section>
+</main>
+
+<div id="modal" hidden><div class="modal-box"><div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose" class="link">关闭</button></div><div id="modalBody"></div></div></div>
+
+<script src="sequence.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
