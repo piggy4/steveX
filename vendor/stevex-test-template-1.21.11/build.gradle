@@ -59,10 +59,20 @@ java {
 }
 
 sourceSets {
+    outlineExport {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
     leaseTest {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+}
+tasks.register('exportBlockOutlines', JavaExec) {
+    dependsOn outlineExportClasses
+    classpath = sourceSets.outlineExport.runtimeClasspath
+    mainClass = 'com.example.tools.ExportBlockOutlines'
+    args file('../../src/data/block-outlines-1.21.11.json').absolutePath
 }
 tasks.register('testFeedbackWriterLease', JavaExec) {
     dependsOn leaseTestClasses

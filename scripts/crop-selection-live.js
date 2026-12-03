@@ -50,7 +50,7 @@ async function main() {
     const ok=async command=>{const r=await call(command);assert.equal(r.ok,true,JSON.stringify(r));return r}
     const aim=async name=>{
       const result=await ok('look block 2 65 0')
-      assert.equal(result.shapeSource,'crop-selection-shape')
+      assert.equal(result.shapeSource,'vanilla-outline-table')
       assert.equal(result.crosshair?.name,name,JSON.stringify(result))
       assert.equal(result.targetMatched,true)
     }
@@ -64,6 +64,11 @@ async function main() {
     await wait(()=>bot.blockAt(target)?.name==='wheat')
     assert.equal((await ok('dig 2 65 0')).confirmed,true)
     await prove('wheat-coordinate','if block 2 65 0 air','if block 2 64 0 farmland')
+    send('setblock 2 65 0 carrots[age=7]')
+    await wait(()=>bot.blockAt(target)?.name==='carrots')
+    await aim('carrots')
+    assert.equal((await ok('dig 2 65 0')).confirmed,true)
+    await prove('carrot-coordinate','if block 2 65 0 air','if block 2 64 0 farmland')
     send('setblock 2 64 0 dirt','setblock 2 65 0 sweet_berry_bush[age=3]')
     await wait(()=>Number(bot.blockAt(target)?.getProperties().age)===3&&bot.blockAt(support)?.name==='dirt')
     await aim('sweet_berry_bush')

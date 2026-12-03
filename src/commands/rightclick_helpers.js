@@ -1,5 +1,6 @@
 const { counts } = require('./operation_result')
 const {RaycastIterator}=require('prismarine-world').iterators
+const {vanillaOutline}=require('./block_outlines')
 function placementCounts(bot) {
   const totals=counts(bot),offhand=bot.inventory?.slots?.[45]
   if(offhand)totals.set(offhand.name,(totals.get(offhand.name)||0)+offhand.count)
@@ -22,7 +23,9 @@ function blockClick(bot,block,hand) {
 }
 // Collision data omits controls with no collision. Select only their small
 // mounting base, not an invented full-cube hitbox or the whole lever handle.
-function controlBaseShapes(block) {
+function controlBaseShapes(block, version) {
+  const outline=vanillaOutline(block,version)
+  if(outline!==undefined)return outline
   const crop=cropSelectionShape(block)
   if(crop)return crop
   const button=block.name.endsWith('_button')
@@ -56,7 +59,7 @@ function aimedBlock(bot) {
   const self=bot.entity,eye=self.position.offset(0,self.eyeHeight??self.height,0),{Vec3}=require('vec3')
   const direction=new Vec3(-Math.sin(self.yaw)*Math.cos(self.pitch),Math.sin(self.pitch),-Math.cos(self.yaw)*Math.cos(self.pitch))
   return bot.world.raycast(eye,direction,4.5,(block,ray)=>{
-    const hit=ray.intersect(controlBaseShapes(block)||[],block.position)
+    const hit=ray.intersect(controlBaseShapes(block,bot.version)||[],block.position)
     if(!hit)return false
     block.face=hit.face;block.intersect=hit.pos;return true
   })
