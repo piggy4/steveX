@@ -1,9 +1,9 @@
-# PillagerBench 基准接入与双架构对比方案（草案，待审阅）
+# PillagerBench 基准接入与双架构对比方案
 
 > 论文：*PillagerBench: Benchmarking LLM-Based Agents in Competitive Minecraft Team Environments*（Schipper 等，IEEE CoG 2025，arXiv:2509.06235，以下称"论文"）
 > 论文代码：本地 `D:\Code(py)\MC_agent\PillagerBench-main\PillagerBench-main`（以下称 PillagerBench）
 > 姊妹方案：[MineCollab接入方案.md](MineCollab接入方案.md)。本方案沿用它的总体思路（中立裁判、两臂同条件、配对统计、补丁化改动），只写 PillagerBench 不同的部分。
-> 日期：2026-12-03　状态：**草案，未实施**。§9 的选择点需审阅拍板后再动代码。
+> 日期：2026-12-03　状态：**§9 全部拍板，P0 完成，进入 P1**。
 
 ---
 
@@ -139,10 +139,14 @@ MineCollab 的初始化和判分写在 agent 内部，必须抽出来。Pillager
 
 ### 3.3 公平的权限和信息
 
-1. **只给裁判 OP**：把"所有入服玩家自动 OP"改成只 OP 裁判名单（Judy、Red_Server、Blue_Server）。两臂 agent 和内置对手都不能用斜杠命令。P1 确认 A 臂和内置对手在无 OP 下行为不变。
-2. **审计**：服务器日志里任何 agent 发出的斜杠命令（`issued server command`）或权限拒绝都记进该局记录。
-3. **任务层文本一致**：B 臂收到的目标文本 = 队伍目标 + 场景描述 + "你是 X，队友是 Y"，**逐字取自** PillagerBench 的 `scenario` 对象，与 A 臂提示词中这几段相同。不加时长、不加策略。
-4. **聊天公开**：两个场景里所有聊天双方可见（论文设定，对手模型就靠它）。steveX 的 `say` 也走公开聊天，一致。
+> **2026-12-03 修订**（P0 发现 Voyager 环境层自己依赖 OP，见 §5 P0 结果；用户已拍板）。原方案"只给裁判 OP"作废，改为下面的分层处理。
+
+1. **环境层的 OP 命令保留**：Voyager 环境代码自己发的命令（寻路卡住时 `/tp` 脱困、重置时 `/clear` `/give`、`scoreRewards` 的 `/scoreboard`）属于环境基础设施，不是 agent 的决策，原样保留。内置对手因此与论文一致，两臂面对的对手完全相同。
+2. **agent 决策层禁止斜杠命令**：A 臂模型写的代码、B 臂 steveX 的 `say` 都不允许发斜杠命令。不拦截、不改写，只做**事后审计**：按服务器日志的 `issued server command` 加 Voyager 的调用来源，区分"环境层发的"和"agent 代码发的"。一局中只要出现 agent 代码发的斜杠命令，该局判**无效**并记录原因。
+3. **披露环境代劳**：每局记录 A 臂和内置对手的 `/tp` 脱困次数（Voyager `onStuck` / `teleportBot` 加日志），报告中作为"环境替 A 臂做的事"单列。steveX 没有这个能力，记为架构差异，不补。
+4. **审计记录**：服务器日志里所有斜杠命令及权限拒绝都按来源（裁判 / 环境层 / agent 代码）记进该局记录。
+5. **任务层文本一致**：B 臂收到的目标文本 = 队伍目标 + 场景描述 + "你是 X，队友是 Y"，**逐字取自** PillagerBench 的 `scenario` 对象，与 A 臂提示词中这几段相同。不加时长、不加策略。
+6. **聊天公开**：两个场景里所有聊天双方可见（论文设定，对手模型就靠它）。steveX 的 `say` 也走公开聊天，一致。
 
 ### 3.4 适配器 A（TactiCrafter）
 
@@ -188,7 +192,7 @@ MineCollab 的初始化和判分写在 agent 内部，必须抽出来。Pillager
 | 服务器 | 同一个 server.jar、同一份原始世界、每局重新复制；同一 gamerule（PillagerBench 场景代码设定） |
 | 对手 | 同一组内置对手脚本，同一阵营（对手打蓝、被测打红）。D&D 地图不对称（浆果离蓝队近），两臂都在红方，影响相同 |
 | 随机性 | 场景脚本随机数按 (编号, 重复, 局) 播种；随机刻不可控，用重复次数覆盖 |
-| 权限 | 只有裁判有 OP；斜杠命令审计 |
+| 权限 | 裁判和 Voyager 环境层保留 OP；agent 代码发斜杠命令判该局无效；按来源审计，`/tp` 脱困次数单列披露（§3.3） |
 | 信息 | 任务层文本逐字一致；都不告诉时长 |
 | 时间 | 每局 120 秒墙钟，由裁判计时；pre-game 不计时（论文设定），两臂都可以用，但 steveX 没有这个阶段（§9-Q3） |
 | 资源 | 正式实验每台机器只跑一个工位，避免 CPU 争抢影响寻路和响应时间（实时基准对负载更敏感） |
@@ -253,6 +257,17 @@ D&D 的原始分 338 与表中 34.73 相差约 10 倍，印证 σ 表是 ÷10 �
    - `look at` 一个点后，`dig` 或 `right click` 的射线会穿过作物，打到后面的方块。
    - 实测结果：挖到的是作物下面的耕地，小麦确实掉落、能拿到，但耕地被毁；甜浆果右键无法收获。
    - D&D 的主要食物来源都受影响，西瓜、南瓜、可可除外。
+   - **2026-12-03 复测**：上游提交 `6b588ccf`（Fix crop selection and obstructed digging）已合入 piggy。在 1.19.4 的 D&D 世界里用 compat-env 复测：
+
+     | 作物 | 操作 | 结果 |
+     |---|---|---|
+     | 小麦（age 7） | `dig x y z` | ✅ 作物被挖掉，下面的耕地完好 |
+     | 甜浆果丛（age 3） | `look block` 后 `right click`，再 `collect` | ✅ 浆果丛变为 age 1，拾得 2 个甜浆果 |
+     | 土豆、胡萝卜、甜菜根 | `dig x y z` | ❌ `TARGET_NOT_DIGGABLE` |
+     | 甘蔗 | `dig x y z` | ❌ `TARGET_NOT_DIGGABLE` |
+
+     原因是上游只给小麦和甜浆果丛补了选择框（`cropSelectionShape`），其他无碰撞箱的作物还没有。
+   - **2026-12-03 已修复**：上游 `06e59b91` 改用从原版导出的选择框表，但只覆盖 1.21.11。我们离线导出了 1.19.4 和 1.21.1 的表，运行时按 `bot.version` 自动选表（见 [block-outlines.md](../block-outlines.md)）。`scripts/crop-selection-live.js` 在原版 1.19.4 上 15 项全部通过：小麦、胡萝卜、土豆、甘蔗、棕蘑菇、甜浆果收获与挖除，还有墙后拒挖、普通挖掘、按钮、箱子和放置。D&D 世界内的复测待做。
 2. **goto 的寻路会挖穿障碍物。** 实测挖穿了牛圈的栅栏，同时切换了手持栏位，导致随后的 interactentity 用小麦喂了牛。这本身是 steveX 的既有行为，记录在案，不处理。
 
 **§3.3 需要修订：OP 不只裁判在用。** Voyager 的环境本身对所有 Voyager bot（A 臂和内置对手）用 OP 命令：
@@ -260,19 +275,51 @@ D&D 的原始分 338 与表中 34.73 相差约 10 倍，印证 σ 表是 ÷10 �
 - 重置时 `/clear`、`/give`；
 - 场景原语 `scoreRewards` 用 `/scoreboard`。
 
-只给裁判 OP 会改变 A 臂和内置对手的行为（尤其是脱困），P2 设计时要逐项决定保留还是关闭。注意：steveX 没有这类脱困能力。
+只给裁判 OP 会改变 A 臂和内置对手的行为（尤其是脱困）。注意：steveX 没有这类脱困能力。**已按此修订 §3.3（2026-12-03 拍板）。**
 
 ### P1 环境与 A 臂原生基线（约 1 天）
 
 - **内置对手互打**（无模型成本）：每个对手对 do_nothing 跑 10 局，得到本机的 σ_blue，与论文表对比。差距大的要查明原因（版本、性能、随机性）。
-- A 臂原生跑 1 场比赛（MW × balanced，5 局），确认 OpenCode Go 补丁、用量记录、跨局学习都正常，只有实验模型的接口被调用。
+- A 臂原生跑 1 场比赛（MW × balanced，5 局），确认 OpenCode Go 补丁、用量记录、跨局学习都正常。
+- **补做 P0 漏掉的一项**：用假 `OPENAI_API_KEY` 加网络日志，确认整场只调用了实验模型的接口（§2.1 第 8 条）。
 - **验收**：本机 σ_blue 与论文同一量级；A 臂一场比赛完整跑完，日志齐全。
 
 ### P2 中立计分与权限（约 2 天）
 
-- 实现 §3.2 的服务端计分、逐秒记录、终局取第 120 秒、随机数播种；§3.3 的只 OP 裁判和命令审计。
+- 实现 §3.2 的服务端计分、逐秒记录、终局取第 120 秒、随机数播种；§3.3 的按来源命令审计、agent 代码斜杠命令判无效、`/tp` 脱困计数。
 - A 臂在新旧计分下各跑若干局，逐秒对比。
-- **验收**：新旧计分差异全部能解释（包括确认或排除重复计分问题）；内置对手在无 OP 下 σ_blue 不变。
+- **验收**：新旧计分差异全部能解释（包括确认或排除重复计分问题）；审计能正确区分环境层和 agent 代码发的命令（用一段故意发 `/give` 的 A 臂代码验证会被判无效）；内置对手的 σ_blue 与 P1 一致。
+
+#### P2 实现（2026-12-03，代码完成，实跑验收按用户要求放到最后统一做）
+
+改动都在 PillagerBench 本地仓库，尚未提交、尚未导出补丁。
+
+| 项 | 做法 | 文件 |
+|---|---|---|
+| MW 服务端计分 | 裁判每秒对每个队员执行 `scoreboard players set <p> PbHeld 0` → `execute store result score <p> PbHeld run clear <p> <物品> 0`，累加到 `#<队> PbTmp`，最后一条命令一次性赋给 `<队> Scores`，读者不会看到加到一半的值 | `control_primitives/scenario.js` 的 `neutralHeldScores`；`scenarios/mushroom_war.py` |
+| 旧计分并行保留 | agent 进程里的 `scoreRewards` 改写 `LegacyScores`，走环境命令通道。为了让裁判客户端能读到，它挂在 `sidebar.team.dark_gray` 上（没有玩家属于该颜色的队伍，所以没人看得见） | `scenario.js`、`bench/pillager_env.py` |
+| 逐秒曲线与终局取值 | 裁判每秒写 `rewards/score_curve.jsonl`（`t` 是距开局的墙钟毫秒，含 `Scores` 和 `LegacyScores`）；终局取 `t ≤ 120000` 的最后一个样本；最后样本早于 117.5 秒判无效。原 `rewards/<team>.txt` 保留，内容变为新计分 | `saveScoreCurve`、`bench/trial.py` |
+| D&D | 计分本来就是中立的，不改；红方服务员加写同样的曲线 | `scenarios/dash_and_dine.py` |
+| 随机数播种 | `ScenarioConfig.seed` 设定后，MW 重生脚本和内置对手脚本里的 `Math.random()` 换成 mulberry32；种子 = sha256(比赛种子, 局, bot 名, 第几次 step)。不设则保持原样 | `bench/seeding.py`、`agents/*_base.py` |
+| 命令审计 | Mineflayer 桥里所有斜杠命令都打 `[pb-audit]` 日志，带来源：`env` 是桥自身发的（重置、`unstuck` 脱困、旧计分），`code` 是被执行代码经 `bot.chat` 发的。agent 玩家只要有 `code` 来源的命令就判无效；agent 代码引用环境通道（`__pbEnvChat`）也判无效；裁判的 `code` 命令放行。开局后的 `/tp` 脱困次数按玩家计数。服务器日志里 agent 玩家的 OP 反馈行只作旁证 | `mineflayer/index.js`、`bench/pillager_env.py`、`bench/trial.py` |
+| 外部队伍不给 OP | `no_op_players` 名单里的玩家入服时执行 `deop`（`ops.json` 会跨次保留，只"不 op"不够） | `bench/mc_server/mc_server.py`、`bench/config.py` |
+| 每局记录 | 每局写 `trial.json`：终局分、旧计分终局分、种子、labels、审计摘要、是否有效及原因 | `bench/trial.py`、`bench/pillager_bench.py` |
+
+**读代码已确认的旧计分问题**：`scoreRewards` 每次 step 都注册一个新的 `setInterval`，每个 interval 都从 `lastRewardCount = 0` 起算，所以第二次 step 时已持有的蘑菇会被再加一遍。受影响的不只是 A 臂，内置对手的 `run_agent` 最多 step 10 次，**蓝方的旧计分同样会被重复累加，论文的 MW σ_blue 可能偏高**。实跑时用 `LegacyScores` 与 `Scores` 的逐秒差异量化。
+
+**语义上的细微差别**：`clear … 0` 统计的是玩家全部物品，包括副手、光标上拿着的和 2×2 合成格里的；旧做法只数 `bot.inventory.items()`。这种差异只在极少情况下出现，记录在案。
+
+**已做的离线检查**：
+- 同一种子产生的序列相同，不同 step 的序列不同；
+- 两个场景实际生成的裁判代码、种子化后的对手脚本都能编译；
+- `trial.json` 在正常局和违规局（agent 代码发 `/give`）上的判定都正确，取值点为 119.3 秒的样本，重置时的 `/tp` 不计入脱困次数。
+
+**留给最后实跑的验收**：
+- 裁判每秒约 16 条命令时，服务器是否跟得上；
+- `clear` 找不到物品时，`execute store` 是否存 0（已先置 0 兜底）；
+- 新旧计分对比；
+- 故意发 `/give` 的 A 臂局被判无效；
+- steveX 玩家入服后确实没有 OP。
 
 ### P3 B 臂适配（约 2 天）
 
@@ -361,6 +408,7 @@ D&D 的原始分 338 与表中 34.73 相差约 10 倍，印证 σ 表是 ÷10 �
 ## 9. 选择点
 
 > **2026-12-02 拍板**：Q1、Q3–Q8 按下表建议执行；Q2 暂缓，等 P0 冒烟结果再定。
+> **2026-12-03 拍板**：Q2 定为 **1.19.4**（P0 冒烟未发现 1.19.4 特有问题，作物失败与版本无关）；§3.3 权限按修订后的分层处理。
 
 | 编号 | 问题 | 建议 |
 |---|---|---|
@@ -379,7 +427,8 @@ D&D 的原始分 338 与表中 34.73 相差约 10 倍，印证 σ 表是 ÷10 �
 
 | 风险 | 影响 | 应对 |
 |---|---|---|
-| steveX 在 1.19.4 上大面积不兼容 | B 臂跑不了 | P0 先测；按 Q2 的备选升级两臂到 1.21.1 |
+| steveX 在 1.19.4 上大面积不兼容 | B 臂跑不了 | P0 已测，未发现版本特有问题，Q2 定 1.19.4 |
+| steveX 不能收割无碰撞箱作物（土豆、胡萝卜、甜菜根、甘蔗） | D&D（#6–#10）的 B 臂基本无法得分 | 已修复（2026-12-03，1.19.4 选择框表，原版服务器实测通过）；待在 D&D 世界复测。MW 用的是蘑菇方块和粘液块，不受影响，B 臂先在 MW 上打通 |
 | 依赖版本漂移（langchain 不锁版本） | A 臂跑不起来或行为变化 | P0 锁定版本；补丁只改必要处 |
 | Windows 下 PillagerBench 的进程管理（psutil、子进程、路径带空格的世界名） | 残留进程、端口占用 | 复用 MineCollab 的残留进程清理；P0 专门测中止和重启 |
 | 实时基准对机器负载敏感 | 同一臂在不同机器、不同时段结果漂移 | 正式实验单机单工位；manifest 记录机器信息；队友机器的数据单独标注 |
@@ -391,8 +440,8 @@ D&D 的原始分 338 与表中 34.73 相差约 10 倍，印证 σ 表是 ÷10 �
 
 ## 11. 下一步
 
-1. 审阅本方案，拍板 §9 的选择点（Q2 可以等 P0 的冒烟结果再定）。
-2. 拍板后从 P0 开始实施，代码放在 `steveX-piggy/benchmarks/pillagerbench/`，结构对齐 `benchmarks/minecollab/`：
+1. ~~审阅本方案，拍板 §9 的选择点~~（2026-12-03 全部拍板）。P0 已完成，下一步 P1：内置对手互打测本机 σ_blue → A 臂 OpenCode 补丁 → A 臂跑 1 场 MW 并核实无 OpenAI 调用。
+2. 代码放在 `steveX-piggy/benchmarks/pillagerbench/`，代码放在 `steveX-piggy/benchmarks/pillagerbench/`，结构对齐 `benchmarks/minecollab/`：
    - `harness/`：比赛配置生成、结果整理；
    - `arms/`：steveX 队伍的 Node 侧；
    - `patches/pillagerbench/`：A 臂和环境的补丁；

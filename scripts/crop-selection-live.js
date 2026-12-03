@@ -8,15 +8,23 @@ const {loadCommands} = require('../src/commands')
 const {SteveXAgent} = require('../src/agent/agent')
 const {java,directory} = require('./bluemap-trial')
 
+// Defaults reproduce the 1.21.11 BlueMap trial server. Other versions with an exported outline table:
+// CROP_TEST_VERSION=1.21.1 CROP_TEST_SERVER_JAR=<vanilla server.jar> [CROP_TEST_JAVA=<java>] node scripts/crop-selection-live.js --live
+const version = process.env.CROP_TEST_VERSION || '1.21.11'
+const serverJar = process.env.CROP_TEST_SERVER_JAR || path.join(directory,'server/server-bootstrap.jar')
+const javaBin = process.env.CROP_TEST_JAVA || java
+// Gamerules were renamed to namespaced snake_case in 1.21.11.
+const randomTickRule = version === '1.21.11' ? 'minecraft:random_tick_speed' : 'randomTickSpeed'
+
 async function main() {
   if (!process.argv.includes('--live')) throw Error('Pass --live to start an isolated Minecraft server')
   const dir = await fs.mkdtemp(path.join(path.resolve(__dirname,'../runs'),'crop-selection-'))
   const port = Number(process.env.CROP_TEST_PORT || 25588)
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid CROP_TEST_PORT')
-  await fs.copyFile(path.join(directory,'server/eula.txt'),path.join(dir,'eula.txt'))
+  await fs.writeFile(path.join(dir,'eula.txt'),'eula=true\n')
   await fs.writeFile(path.join(dir,'server.properties'),
     `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nlevel-type=minecraft:flat\nspawn-protection=0\nview-distance=3\nsimulation-distance=3\n`)
-  const server=spawn(java,['-Xmx1024M','-jar',path.join(directory,'server/server-bootstrap.jar'),'nogui'],{cwd:dir,windowsHide:true})
+  const server=spawn(javaBin,['-Xmx1024M','-jar',serverJar,'nogui'],{cwd:dir,windowsHide:true})
   const closed=new Promise(resolve=>server.once('close',resolve))
   let log='',agent,spawnError
   server.on('error',error=>{spawnError=error})
@@ -42,7 +50,7 @@ async function main() {
   try {
     await wait(()=>log.includes('Done ('))
     const {commands,queryNames}=loadCommands()
-    agent=new SteveXAgent({minecraft:{host:'127.0.0.1',port,username:'CropTest',version:'1.21.11',auth:'offline'}},'CropTest',commands,{queryNames})
+    agent=new SteveXAgent({minecraft:{host:'127.0.0.1',port,username:'CropTest',version,auth:'offline'}},'CropTest',commands,{queryNames})
     agent.start()
     await wait(()=>agent.isOnline())
     const bot=agent.bot
@@ -54,7 +62,7 @@ async function main() {
       assert.equal(result.crosshair?.name,name,JSON.stringify(result))
       assert.equal(result.targetMatched,true)
     }
-    send('gamerule minecraft:random_tick_speed 0','fill -1 64 -1 4 64 2 stone','tp CropTest 0.5 65 0.5',
+    send(`gamerule ${randomTickRule} 0`,'fill -1 64 -1 4 64 2 stone','tp CropTest 0.5 65 0.5',
       'setblock 2 64 0 farmland[moisture=7]','setblock 2 65 0 wheat[age=0]')
     await wait(()=>bot.blockAt(target)?.name==='wheat'&&bot.entity.position.distanceTo(new Vec3(.5,65,.5))<.2)
     await aim('wheat')
@@ -69,6 +77,22 @@ async function main() {
     await aim('carrots')
     assert.equal((await ok('dig 2 65 0')).confirmed,true)
     await prove('carrot-coordinate','if block 2 65 0 air','if block 2 64 0 farmland')
+    // Remaining no-collision crops of the MineCollab cooking world.
+    send('setblock 2 65 0 potatoes[age=7]')
+    await wait(()=>bot.blockAt(target)?.name==='potatoes')
+    await aim('potatoes')
+    assert.equal((await ok('dig')).confirmed,true)
+    await prove('potato-crosshair','if block 2 65 0 air','if block 2 64 0 farmland')
+    send('setblock 3 64 0 water','setblock 2 64 0 dirt','setblock 2 65 0 sugar_cane')
+    await wait(()=>bot.blockAt(target)?.name==='sugar_cane'&&bot.blockAt(support)?.name==='dirt')
+    await aim('sugar_cane')
+    assert.equal((await ok('dig 2 65 0')).confirmed,true)
+    await prove('sugar-cane-coordinate','if block 2 65 0 air','if block 2 64 0 dirt')
+    send('setblock 3 64 0 stone','setblock 2 64 0 mycelium','setblock 2 65 0 brown_mushroom')
+    await wait(()=>bot.blockAt(target)?.name==='brown_mushroom'&&bot.blockAt(support)?.name==='mycelium')
+    await aim('brown_mushroom')
+    assert.equal((await ok('dig 2 65 0')).confirmed,true)
+    await prove('mushroom-coordinate','if block 2 65 0 air','if block 2 64 0 mycelium')
     send('setblock 2 64 0 dirt','setblock 2 65 0 sweet_berry_bush[age=3]')
     await wait(()=>Number(bot.blockAt(target)?.getProperties().age)===3&&bot.blockAt(support)?.name==='dirt')
     await aim('sweet_berry_bush')

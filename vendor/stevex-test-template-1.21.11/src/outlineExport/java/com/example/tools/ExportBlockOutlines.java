@@ -27,6 +27,35 @@ public final class ExportBlockOutlines {
             (proxy, method, args) -> { throw new ContextRequired(); }));
     }
 
+    // WorldVersion exposes name() from 1.21.6 on and getName() before that; the exporter is shared across versions.
+    private static String versionName() throws ReflectiveOperationException {
+        Object version = SharedConstants.getCurrentVersion();
+        for (String method : new String[]{"name", "getName"}) {
+            try {
+                return (String) version.getClass().getMethod(method).invoke(version);
+            } catch (NoSuchMethodException ignored) {
+            }
+        }
+        throw new NoSuchMethodException("WorldVersion name accessor");
+    }
+
+    // BlockStateBase.hasOffsetFunction() exists from 1.20; 1.19.4 only has the private Optional field it reads.
+    private static boolean hasOffset(BlockState state) throws ReflectiveOperationException {
+        try {
+            return (Boolean) state.getClass().getMethod("hasOffsetFunction").invoke(state);
+        } catch (NoSuchMethodException ignored) {
+            for (Class<?> type = state.getClass(); type != null; type = type.getSuperclass()) {
+                try {
+                    var field = type.getDeclaredField("offsetFunction");
+                    field.setAccessible(true);
+                    return ((java.util.Optional<?>) field.get(state)).isPresent();
+                } catch (NoSuchFieldException next) {
+                }
+            }
+            throw new NoSuchMethodException("BlockState offset accessor");
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
@@ -43,7 +72,7 @@ public final class ExportBlockOutlines {
             String name = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
             var range = names.computeIfAbsent(name, ignored -> new ArrayList<>(List.of(id, id)));
             range.set(1, id);
-            if (state.hasOffsetFunction()) {
+            if (hasOffset(state)) {
                 skipped++;
                 continue;
             }
@@ -57,7 +86,7 @@ public final class ExportBlockOutlines {
         }
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("format", 1);
-        data.put("minecraftVersion", SharedConstants.getCurrentVersion().name());
+        data.put("minecraftVersion", versionName());
         data.put("source", "vanilla BlockState.getShape().toAabbs()");
         data.put("blockRanges", names);
         data.put("stateShapes", stateShapes);
