@@ -1,0 +1,53 @@
+[
+  {
+    "prompts": [
+      ["Build an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x2 area supports at both ends, and the highest point of the arch must reach a height of 3. The bridge must be walkable from both ends."],
+      ["Create an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x2 area supports at both ends, and the highest point of the arch must reach a height of 3. The bridge must be walkable from both ends."],
+      ["Construct an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x2 area supports at both ends, and the highest point of the arch must reach a height of 3. The bridge must be walkable from both ends."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 0, "expected_count": 2}},
+            {"fn": "shape.is_top_surface_concave", "args": {"strict": "non-flat"}},
+            {"fn": "shape.is_bottom_surface_concave", "args": {"strict": "non-flat"}},
+            {"fn": "structural_stability.stress_score", "args": {"von_mises_stress": 3887}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends."],
+      ["Create an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends."],
+      ["Construct an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 0, "expected_count": 2}},
+            {"fn": "shape.is_top_surface_concave", "args": {"strict": "non-flat"}},
+            {"fn": "shape.is_bottom_surface_concave", "args": {"strict": "non-flat"}},
+            {"fn": "structural_stability.stress_score", "args": {"von_mises_stress": 4855}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build an arch bridge with a width of 3 and capable of crossing a river 5 units wide. The bridge must be supported by 3x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends."],
+      ["Create an arch bridge with a width of 3 and capable of crossing a river 5 units wide. The bridge must be supported by 3x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends."],
+      ["Construct an arch bridge with a width of 3 and capable of crossing a river 5 units wide. The bridge must be supported by 3x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 0, "expected_count": 2}},
+            {"fn": "shape.is_top_surface_concave", "args": {"strict": "non-flat"}},
+            {"fn": "shape.is_bottom_surface_concave", "args": {"strict": "non-flat"}},
+            {"fn": "structural_stability.stress_score", "args": {"von_mises_stress": 5877}}
+        ]
+    ]
+  }
+
+]

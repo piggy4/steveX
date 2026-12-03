@@ -1,0 +1,38 @@
+[
+  {
+    "prompts": [
+      ["Build a 10 × 10 × 2 flat roof (two block thick) supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second."],
+      ["Create a 10 × 10 × 2 flat roof (two block thick) supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second."],
+      ["Construct a 10 × 10 × 2 flat roof (two block thick) supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "structural_stability.stress_score", "args": {"von_mises_stress": 8943}},
+            {"fn": "material.is_block_cnt_geq", "args": {"min_count": 240}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 0, "expected_count": 5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 1, "expected_count": 5}},
+            {"fn": "dependency.material_sequence_order", "args": {"material_sequence": ["white_concrete", "iron", "gray_concrete"]}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build a 10 × 10 × 2 flat roof (two block thick) supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second."],
+      ["Create a 10 × 10 × 2 flat roof (two block thick) supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second."],
+      ["Construct a 10 × 10 × 2 flat roof (two block thick) supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "structural_stability.stress_score", "args": {"von_mises_stress": 9474}},
+            {"fn": "material.is_block_cnt_geq", "args": {"min_count": 232}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 0, "expected_count": 4}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 1, "expected_count": 4}},
+            {"fn": "dependency.material_sequence_order", "args": {"material_sequence": ["white_concrete", "iron", "gray_concrete"]}}
+        ]
+    ]
+  }
+
+]

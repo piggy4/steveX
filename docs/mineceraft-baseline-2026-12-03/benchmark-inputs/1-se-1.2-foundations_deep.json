@@ -1,0 +1,410 @@
+[
+  {
+    "prompts": [
+      ["Lay a 7×7 pile cap, 1 block thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×7 pile cap, 1 block thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 69}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 4}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×7 pile cap, 1 block thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×7 pile cap, 1 block thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 74}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 5}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×7 pile cap, 1 block thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×7 pile cap, 1 block thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 79}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 6}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×7 pile cap, 2 blocks thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×7 pile cap, 2 blocks thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 118}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 4}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×7 pile cap, 2 blocks thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×7 pile cap, 2 blocks thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 123}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 5}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×7 pile cap, 2 blocks thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×7 pile cap, 2 blocks thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 128}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 6}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×9 pile cap, 1 block thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×9 pile cap, 1 block thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 83}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 4}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×9 pile cap, 1 block thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×9 pile cap, 1 block thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 88}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 5}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×9 pile cap, 1 block thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×9 pile cap, 1 block thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 93}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 6}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×9 pile cap, 2 blocks thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×9 pile cap, 2 blocks thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 146}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 4}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×9 pile cap, 2 blocks thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×9 pile cap, 2 blocks thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 151}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 5}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 7×9 pile cap, 2 blocks thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 7×9 pile cap, 2 blocks thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 156}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 6}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×7 pile cap, 1 block thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×7 pile cap, 1 block thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 83}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 4}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×7 pile cap, 1 block thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×7 pile cap, 1 block thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 88}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 5}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×7 pile cap, 1 block thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×7 pile cap, 1 block thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 93}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 6}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×7 pile cap, 2 blocks thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×7 pile cap, 2 blocks thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 146}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 4}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×7 pile cap, 2 blocks thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×7 pile cap, 2 blocks thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 151}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 5}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×7 pile cap, 2 blocks thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×7 pile cap, 2 blocks thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 156}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 6}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×9 pile cap, 1 block thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×9 pile cap, 1 block thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 101}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 4}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×9 pile cap, 1 block thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×9 pile cap, 1 block thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 106}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 5}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×9 pile cap, 1 block thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×9 pile cap, 1 block thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 111}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -5, "expected_count": 6}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -5, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×9 pile cap, 2 blocks thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×9 pile cap, 2 blocks thick, with four 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 182}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 4}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×9 pile cap, 2 blocks thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×9 pile cap, 2 blocks thick, with five 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 187}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 5}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Lay a 9×9 pile cap, 2 blocks thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."],
+      ["Install a 9×9 pile cap, 2 blocks thick, with six 1×1 drilled piles, each 5 blocks deep, with a 1-block span. Use stone blocks."]
+    ],
+    "checks": [
+        [
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 192}},
+            {"fn": "material.is_all_material_equal_to", "args": {"expected_material": "stone"}},
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "size.min_y_is_equal", "args": {"expected_y": -6}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": -6, "expected_count": 6}},
+            {"fn": "shape.clusters_at_y_have_min_span", "args": {"y": -6, "min_span": 1}}
+        ]
+    ]
+  }
+
+]

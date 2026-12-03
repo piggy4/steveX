@@ -1,0 +1,38 @@
+[
+  {
+    "prompts": [
+      ["Build a 10 × 10 flat roof supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof."],
+      ["Create a 10 × 10 flat roof supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof."],
+      ["Construct a 10 × 10 flat roof supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "structural_stability.stress_score", "args": {"von_mises_stress": 62e6}},
+            {"fn": "material.is_block_cnt_geq", "args": {"min_count": 140}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 0, "expected_count": 5}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 1, "expected_count": 5}},
+            {"fn": "dependency.material_sequence_order", "args": {"material_sequence": ["stone", "oak_planks"]}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build a 10 × 10 flat roof supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof."],
+      ["Create a 10 × 10 flat roof supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof."],
+      ["Construct a 10 × 10 flat roof supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "structural_stability.stress_score", "args": {"von_mises_stress": 70e6}},
+            {"fn": "material.is_block_cnt_geq", "args": {"min_count": 132}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 0, "expected_count": 4}},
+            {"fn": "shape.cluster_count_at_y_is", "args": {"y": 1, "expected_count": 4}},
+            {"fn": "dependency.material_sequence_order", "args": {"material_sequence": ["stone", "oak_planks"]}}
+        ]
+    ]
+  }
+
+]

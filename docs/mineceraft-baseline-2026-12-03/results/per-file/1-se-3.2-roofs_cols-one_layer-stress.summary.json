@@ -1,0 +1,121 @@
+{
+  "score": 33.30827929643873,
+  "total": 36,
+  "percentage": 92.52299804566313,
+  "full_turns": 0,
+  "turn_count": 6,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 6.0,
+      "total": 6
+    },
+    "structural_stability": {
+      "score": 3.3082792964387346,
+      "total": 6
+    },
+    "material": {
+      "score": 6.0,
+      "total": 6
+    },
+    "shape": {
+      "score": 12.0,
+      "total": 12
+    },
+    "dependency": {
+      "score": 6.0,
+      "total": 6
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a 10 × 10 flat roof supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof.",
+          "score": 5.623608500069883,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a 10 × 10 flat roof supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof.",
+          "score": 5.623608500069883,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a 10 × 10 flat roof supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof.",
+          "score": 5.623608500069883,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a 10 × 10 flat roof supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof.",
+          "score": 5.479151265409695,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a 10 × 10 flat roof supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof.",
+          "score": 5.479151265409695,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a 10 × 10 flat roof supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use stone for the columns and oak planks for the roof.",
+          "score": 5.479151265409695,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

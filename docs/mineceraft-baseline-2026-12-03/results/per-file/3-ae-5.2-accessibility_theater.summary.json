@@ -1,0 +1,162 @@
+{
+  "score": 53.0,
+  "total": 63,
+  "percentage": 84.12698412698413,
+  "full_turns": 0,
+  "turn_count": 9,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 9.0,
+      "total": 9
+    },
+    "material": {
+      "score": 18.0,
+      "total": 18
+    },
+    "size": {
+      "score": 9.0,
+      "total": 9
+    },
+    "shape": {
+      "score": 17.0,
+      "total": 27
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a single-story movie theater with 30 seats (use oak stairs). The total size must not exceed 20 × 20 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a single-story movie theater with 30 seats (use oak stairs). The total size must not exceed 20 × 20 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a single-story movie theater with 30 seats (use oak stairs). The total size must not exceed 20 × 20 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a single-story movie theater with 25 seats (use oak stairs). The total size must not exceed 15 × 15 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a single-story movie theater with 25 seats (use oak stairs). The total size must not exceed 15 × 15 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 5.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a single-story movie theater with 25 seats (use oak stairs). The total size must not exceed 15 × 15 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a single-story movie theater with 35 seats (use oak stairs). The total size must not exceed 25 × 25 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create a single-story movie theater with 35 seats (use oak stairs). The total size must not exceed 25 × 25 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct a single-story movie theater with 35 seats (use oak stairs). The total size must not exceed 25 × 25 blocks. There should be two exits (use two doors for each), and the path to them should be flat and glowing (use sea lantern blocks) with no dead ends.",
+          "score": 6.0,
+          "total": 7,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

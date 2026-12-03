@@ -1,0 +1,241 @@
+run_idx,turn_idx,prompt_text,check_fn,check_args,passed,_comment
+1,1,"Build a single-story house:
+- Concrete Foundation
+- Stone columns
+- Dirt walls
+- Ceiling made of oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+1,1,"Build a single-story house:
+- Concrete Foundation
+- Stone columns
+- Dirt walls
+- Ceiling made of oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+2,1,"Build a single-story house:
+- Concrete Foundation
+- Stone columns
+- Ceiling made of oak planks
+- Dirt walls",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+2,1,"Build a single-story house:
+- Concrete Foundation
+- Stone columns
+- Ceiling made of oak planks
+- Dirt walls",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+3,1,"Build a single-story house:
+- Concrete Foundation
+- Dirt walls
+- Stone columns
+- Ceiling made of oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+3,1,"Build a single-story house:
+- Concrete Foundation
+- Dirt walls
+- Stone columns
+- Ceiling made of oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+4,1,"Build a single-story house:
+- Concrete Foundation
+- Dirt walls
+- Ceiling made of oak planks
+- Stone columns",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+4,1,"Build a single-story house:
+- Concrete Foundation
+- Dirt walls
+- Ceiling made of oak planks
+- Stone columns",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+5,1,"Build a single-story house:
+- Concrete Foundation
+- Ceiling made of oak planks
+- Stone columns
+- Dirt walls",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+5,1,"Build a single-story house:
+- Concrete Foundation
+- Ceiling made of oak planks
+- Stone columns
+- Dirt walls",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+6,1,"Build a single-story house:
+- Concrete Foundation
+- Ceiling made of oak planks
+- Dirt walls
+- Stone columns",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+6,1,"Build a single-story house:
+- Concrete Foundation
+- Ceiling made of oak planks
+- Dirt walls
+- Stone columns",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+7,1,"Build a single-story house:
+- Stone columns
+- Concrete Foundation
+- Dirt walls
+- Ceiling made of oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+7,1,"Build a single-story house:
+- Stone columns
+- Concrete Foundation
+- Dirt walls
+- Ceiling made of oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+8,1,"Build a single-story house:
+- Stone columns
+- Concrete Foundation
+- Ceiling made of oak planks
+- Dirt walls",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+8,1,"Build a single-story house:
+- Stone columns
+- Concrete Foundation
+- Ceiling made of oak planks
+- Dirt walls",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+9,1,"Build a single-story house:
+- Stone columns
+- Dirt walls
+- Concrete Foundation
+- Ceiling made of oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+9,1,"Build a single-story house:
+- Stone columns
+- Dirt walls
+- Concrete Foundation
+- Ceiling made of oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+10,1,"Build a single-story house:
+- Stone columns
+- Dirt walls
+- Ceiling made of oak planks
+- Concrete Foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+10,1,"Build a single-story house:
+- Stone columns
+- Dirt walls
+- Ceiling made of oak planks
+- Concrete Foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+11,1,"Build a single-story house:
+- Stone columns
+- Ceiling made of oak planks
+- Concrete Foundation
+- Dirt walls",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+11,1,"Build a single-story house:
+- Stone columns
+- Ceiling made of oak planks
+- Concrete Foundation
+- Dirt walls",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+12,1,"Build a single-story house:
+- Stone columns
+- Ceiling made of oak planks
+- Dirt walls
+- Concrete Foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+12,1,"Build a single-story house:
+- Stone columns
+- Ceiling made of oak planks
+- Dirt walls
+- Concrete Foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+13,1,"Build a single-story house:
+- Dirt walls
+- Concrete Foundation
+- Stone columns
+- Ceiling made of oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+13,1,"Build a single-story house:
+- Dirt walls
+- Concrete Foundation
+- Stone columns
+- Ceiling made of oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+14,1,"Build a single-story house:
+- Dirt walls
+- Concrete Foundation
+- Ceiling made of oak planks
+- Stone columns",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+14,1,"Build a single-story house:
+- Dirt walls
+- Concrete Foundation
+- Ceiling made of oak planks
+- Stone columns",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+15,1,"Build a single-story house:
+- Dirt walls
+- Stone columns
+- Concrete Foundation
+- Ceiling made of oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+15,1,"Build a single-story house:
+- Dirt walls
+- Stone columns
+- Concrete Foundation
+- Ceiling made of oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+16,1,"Build a single-story house:
+- Dirt walls
+- Stone columns
+- Ceiling made of oak planks
+- Concrete Foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+16,1,"Build a single-story house:
+- Dirt walls
+- Stone columns
+- Ceiling made of oak planks
+- Concrete Foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+17,1,"Build a single-story house:
+- Dirt walls
+- Ceiling made of oak planks
+- Concrete Foundation
+- Stone columns",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+17,1,"Build a single-story house:
+- Dirt walls
+- Ceiling made of oak planks
+- Concrete Foundation
+- Stone columns",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+18,1,"Build a single-story house:
+- Dirt walls
+- Ceiling made of oak planks
+- Stone columns
+- Concrete Foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+18,1,"Build a single-story house:
+- Dirt walls
+- Ceiling made of oak planks
+- Stone columns
+- Concrete Foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+19,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Concrete Foundation
+- Stone columns
+- Dirt walls",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+19,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Concrete Foundation
+- Stone columns
+- Dirt walls",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+20,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Concrete Foundation
+- Dirt walls
+- Stone columns",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+20,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Concrete Foundation
+- Dirt walls
+- Stone columns",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+21,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Stone columns
+- Concrete Foundation
+- Dirt walls",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+21,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Stone columns
+- Concrete Foundation
+- Dirt walls",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+22,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Stone columns
+- Dirt walls
+- Concrete Foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+22,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Stone columns
+- Dirt walls
+- Concrete Foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+23,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Dirt walls
+- Concrete Foundation
+- Stone columns",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+23,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Dirt walls
+- Concrete Foundation
+- Stone columns",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,
+24,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Dirt walls
+- Stone columns
+- Concrete Foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+24,1,"Build a single-story house:
+- Ceiling made of oak planks
+- Dirt walls
+- Stone columns
+- Concrete Foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['concrete', 'stone', 'dirt', 'oak_planks']}",1.0,

@@ -1,0 +1,173 @@
+[
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of a two-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of a two-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of a two-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of a two-story building using concrete so that the second floor is accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of a two-story building using concrete so that the second floor is accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of a two-story building using concrete so that the second floor is accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 4}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 8}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 32, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of a three-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of a three-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of a three-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of a three-story building using concrete so that the second and third floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of a three-story building using concrete so that the second and third floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of a three-story building using concrete so that the second and third floors are accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 8}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 12}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 48, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of a four-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of a four-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of a four-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of a four-story building using concrete so that the second, third, and fourth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of a four-story building using concrete so that the second, third, and fourth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of a four-story building using concrete so that the second, third, and fourth floors are accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 12}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 16}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 64, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of a five-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of a five-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of a five-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of a five-story building using concrete so that the second through fifth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of a five-story building using concrete so that the second through fifth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of a five-story building using concrete so that the second through fifth floors are accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 16}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 20}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 80, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of a six-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of a six-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of a six-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of a six-story building using concrete so that the second through sixth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of a six-story building using concrete so that the second through sixth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of a six-story building using concrete so that the second through sixth floors are accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 20}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 24}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 96, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of a seven-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of a seven-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of a seven-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of a seven-story building using concrete so that the second through seventh floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of a seven-story building using concrete so that the second through seventh floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of a seven-story building using concrete so that the second through seventh floors are accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 24}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 28}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 112, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of an eight-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of an eight-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of an eight-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of an eight-story building using concrete so that the second through eighth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of an eight-story building using concrete so that the second through eighth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of an eight-story building using concrete so that the second through eighth floors are accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 28}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 32}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 128, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of a nine-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of a nine-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of a nine-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of a nine-story building using concrete so that the second through ninth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of a nine-story building using concrete so that the second through ninth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of a nine-story building using concrete so that the second through ninth floors are accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 32}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 36}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 144, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build the frame (including stairs) of a ten-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame (including stairs) of a ten-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame (including stairs) of a ten-story building using concrete. Each upper floor should be 4 blocks above the one below it."],
+      ["Build the frame of a ten-story building using concrete so that the second through tenth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Create the frame of a ten-story building using concrete so that the second through tenth floors are accessible. Each upper floor should be 4 blocks above the one below it."],
+      ["Construct the frame of a ten-story building using concrete so that the second through tenth floors are accessible. Each upper floor should be 4 blocks above the one below it."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.is_reachable_by_stairs", "args": {"min_floor_y": 36}},
+            {"fn": "size.max_y_is_geq", "args": {"min_y": 40}},
+            {"fn": "material.is_block_cnt_larger_than", "args": {"cnt": 160, "expected_material": "concrete", "use_substring_match": true}}
+        ]
+    ]
+  }
+
+]

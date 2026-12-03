@@ -1,0 +1,319 @@
+{
+  "score": 69.0,
+  "total": 72,
+  "percentage": 95.83333333333334,
+  "full_turns": 22,
+  "turn_count": 24,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 24.0,
+      "total": 24
+    },
+    "shape": {
+      "score": 45.0,
+      "total": 48
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a studio.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 0,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a two-room house.",
+          "score": 2.0,
+          "total": 3,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a studio.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 1,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a three-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a studio.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 2,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a four-room house.",
+          "score": 1.0,
+          "total": 3,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build a two-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 3,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a studio.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Build a two-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 4,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a three-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 0,
+          "prompt": "Build a two-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 5,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a four-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 0,
+          "prompt": "Build a three-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 6,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a studio.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 0,
+          "prompt": "Build a three-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 7,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a two-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 0,
+          "prompt": "Build a three-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 8,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a four-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 0,
+          "prompt": "Build a four-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 9,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a studio.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 0,
+          "prompt": "Build a four-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 10,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a two-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 0,
+          "prompt": "Build a four-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        },
+        {
+          "turn_idx": 2,
+          "case": 11,
+          "variant": 0,
+          "prompt": "The client changed their mind. Revise it to a three-room house.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}
