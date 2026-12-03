@@ -34,7 +34,8 @@ function inventoryAction(name,execute) {
   })
 }
 function dropAction(name) {
-  return inventoryAction(name,async(bot,args,signal)=>{
+  return inventoryAction(name,async(bot,input,signal)=>{
+    const {items:args,recipient}=require('./drop_input').splitDrop(input)
     const bySlot=args[0].toLowerCase()==='slot',slot=bySlot?require('./slot_scope').storageIndex(args[1]):null
     const item=bySlot?bot.inventory.slots[slot]:findItem(bot,args[0])
     if(!item)return failure('EMPTY_SLOT',`Slot ${args[1]} is empty`)
@@ -42,6 +43,24 @@ function dropAction(name) {
     const selected=compactItemView(item),matching=bySlot?[item]:bot.inventory.items().filter(i=>sameItem(i,item))
     const rawCount=args[bySlot?2:1],requested=rawCount===undefined?item.count:Number(rawCount),available=matching.reduce((n,i)=>n+i.count,0)
     if(requested>available)return failure('INSUFFICIENT_ITEMS',`Requested ${requested} ${item.name}, available ${available} with the selected components`)
+    let throwAim
+    if (recipient) {
+      if (requested > item.count) return failure('DROP_ASSIST_SINGLE_STACK_REQUIRED', 'Assisted throw must use one stack')
+      const { supportedVersion, findThrowAim } = require('./drop_trajectory')
+      if (bot.version !== supportedVersion) return failure('DROP_ASSIST_UNSUPPORTED_VERSION', `Assisted throw requires Minecraft ${supportedVersion}`)
+      const player = Object.values(bot.players ?? {}).find(p => p.username?.toLowerCase() === recipient.toLowerCase())
+      const target = player?.entity
+      if (!target?.position || target.id === bot.entity?.id) return failure('DROP_RECIPIENT_UNAVAILABLE', 'Recipient must be a different loaded player')
+      const sender = bot.entity
+      const origin = sender.position.clone(), destination = target.position.clone()
+      const aim = findThrowAim(bot,sender,target)
+      if (!aim) return failure('DROP_TRAJECTORY_UNAVAILABLE', 'No supported throw from the current position')
+      await bot.look(Math.PI - aim.yaw, -aim.pitch)
+      signal?.throwIfAborted()
+      if (bot.entity !== sender || !sender.onGround || player.entity !== target || sender.position.distanceTo(origin) > 0.05 ||
+          target.position.distanceTo(destination) > 0.05) return failure('DROP_TRAJECTORY_CHANGED', 'Sender or recipient moved before the throw')
+      throwAim = { recipient: player.username, yaw: aim.yaw * 180 / Math.PI, pitch: aim.pitch * 180 / Math.PI }
+    }
     const before=variantCount(bot,item)
     let remaining=requested
     for(const source of matching){
@@ -55,7 +74,9 @@ function dropAction(name) {
       await bot.transfer({window:bot.inventory,itemType:current.type,metadata:current.metadata,count,sourceStart:source.slot,sourceEnd:source.slot+1,destStart:-999})
       remaining-=count
     }
-    return {target:{item:selected,requestedCount:requested,...(bySlot?{source:{ref:args[1]}}:{})},output:`Dropped ${requested} ${item.name}; inventory reduction confirmed, world pickup is not guaranteed`,verify:()=>!bot.inventory.selectedItem && before-variantCount(bot,item)===requested}
+    return {target:{item:selected,requestedCount:requested,...(bySlot?{source:{ref:args[1]}}:{})},
+      ...(throwAim ? {throwAim, delivery:'unverified'} : {}),
+      output:`Dropped ${requested} ${item.name}; inventory reduction confirmed, world pickup is not guaranteed`,verify:()=>!bot.inventory.selectedItem && before-variantCount(bot,item)===requested}
   })
 }
 module.exports={failure,sameItem,variantCount,findItem,inventoryAction,dropAction,compactItemView}

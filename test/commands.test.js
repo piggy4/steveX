@@ -28,7 +28,7 @@ test('goto rejects nonfinite coordinates before accessing the pathfinder', async
   }
   let goal
   const agent = { movements: {}, bot: { entity: { position: { x: -0.001, y: -59.5, z: 12.999 } },
-    pathfinder: { goto: async value => { goal = value } } } }
+    pathfinder: { setMovements(){}, setGoal(){}, goto: async value => { goal = value } } } }
   const result = await goto.handler(agent.bot, ['-0.001', '-59.5', '12.999'], agent)
   assert.equal(result.ok, true)
   assert.deepEqual([goal.x, goal.y, goal.z], [-1, -60, 12])
@@ -37,12 +37,62 @@ test('goto rejects nonfinite coordinates before accessing the pathfinder', async
 test('goto never treats an upstream empty-path resolution as proof of arrival', async () => {
   let stopped = false
   const bot = { entity: { position: { x: 106.5, y: -57.4, z: 48.5 } },
-    pathfinder: { goto: async () => {}, setGoal: goal => { assert.equal(goal, null); stopped = true } } }
+    pathfinder: { setMovements(){}, goto: async () => {}, setGoal: goal => { assert.equal(goal, null); stopped = true } } }
   const result = await goto.handler(bot, ['106', '-60', '48'], { bot, movements: {} })
   assert.equal(result.ok, false)
   assert.match(result.error, /without reaching/)
   assert.equal(stopped, true)
   assert.deepEqual(result.target, { x: 106, y: -60, z: 48 })
+})
+
+test('goto disables digging by default and scopes allow-dig to one path, including cancellation', async () => {
+  const movements = {canDig:true,allow1by1towers:true,scafoldingBlocks:[1],exclusionAreasBreak:[]}
+  const original = {...movements}
+  const observed = []
+  let interrupt
+  const bot={entity:{position:{x:1,y:64,z:1}},pathfinder:{
+    setMovements(){},
+    setGoal(goal){assert.equal(goal,null)},
+    async goto(goal){
+      const {exclusionAreasBreak,...policy}=movements
+      observed.push(policy)
+      if(movements.canDig){
+        assert.equal(exclusionAreasBreak.at(-1)({position:goal}),100)
+        assert.equal(exclusionAreasBreak.at(-1)({position:{...goal,x:goal.x-1}}),0)
+      }
+      interrupt?.abort()
+    }
+  }}
+  const agent={bot,movements}
+  assert.equal((await goto.handler(bot,['1','64','1'],agent)).ok,true)
+  assert.deepEqual(movements,original)
+  interrupt=new AbortController()
+  assert.equal((await goto.handler(bot,['~','~','~','allow-dig'],agent,{signal:interrupt.signal})).errorCode,'CANCELLED')
+  assert.deepEqual(movements,original)
+  interrupt=null
+  assert.equal((await goto.handler(bot,['1','64','1'],agent)).ok,true)
+  assert.deepEqual(observed,[false,true,false].map(canDig=>({canDig,allow1by1towers:false,scafoldingBlocks:[]})))
+  assert.equal((await goto.handler(bot,['1','64','1','true'],agent)).errorCode,'INVALID_ARGUMENTS')
+  assert.equal((await goto.handler(bot,['1','64','1','allow-place','ALLOW-PLACE'],agent)).errorCode,'INVALID_ARGUMENTS')
+  assert.equal((await goto.handler(bot,['1','64','1','allow-place'],agent)).ok,true)
+  assert.deepEqual(observed.at(-1),{canDig:false,allow1by1towers:true,scafoldingBlocks:[1]})
+  assert.equal((await goto.handler(bot,['1','64','1','allow-place','allow-dig'],agent)).ok,true)
+  assert.deepEqual(observed.at(-1),{canDig:true,allow1by1towers:true,scafoldingBlocks:[1]})
+  assert.deepEqual(movements,original)
+})
+
+test('goto collision preflight only applies to allow-dig and defers a bottom slab', async()=>{
+  let calls=0,height=1
+  const bot={entity:{position:{x:1,y:64,z:1}},
+    blockAt:({y})=>({shapes:y===64?[[0,0,0,1,height,1]]:[]}),
+    pathfinder:{setGoal(){},setMovements(){},async goto(){calls++}}}
+  const agent={bot,movements:{}}
+  assert.equal((await goto.handler(bot,['1','64','1','allow-dig'],agent)).errorCode,'DESTINATION_BLOCKED')
+  assert.equal(calls,0)
+  assert.equal((await goto.handler(bot,['1','64','1'],agent)).ok,true)
+  height=.5
+  assert.equal((await goto.handler(bot,['1','64','1','allow-dig'],agent)).ok,true)
+  assert.equal(calls,2)
 })
 
 test('attack requires an explicit target before game access', async () => {

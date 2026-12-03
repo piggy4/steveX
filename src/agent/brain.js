@@ -40,8 +40,11 @@ class Brain {
     this.failureBackoffMs = opts.failureBackoffMs ?? 1000
     if (!Number.isFinite(this.failureBackoffMs) || this.failureBackoffMs < 0 || this.failureBackoffMs > 10000) throw new Error('Invalid failureBackoffMs')
     const allowed = opts.allowedCommands ? new Set(opts.allowedCommands) : null
+    this.allowAssistedDrop = opts.allowAssistedDrop === true
+    const dropInput = require('../commands/drop_input')
     const list = loadCommands().list.filter(c => (!agent.commands || agent.commands[c.name])
       && (allowed ? allowed.has(c.name) : c.llmDefaultVisible))
+      .map(c => c.name === 'drop' && !this.allowAssistedDrop ? {...c, usage:dropInput.usage, description:dropInput.description} : c)
     this.availableCommands = list
     this.refreshCatalog()
     this.planner = new CommandPlanner(this.llm, bus, { name: agent.name, sessionId: agent.sessionId }, raw => this.pickCommand(raw))
@@ -94,6 +97,8 @@ class Brain {
       const line = lineRaw.trim()
       if (!line) continue
       const first = line.split(/\s+/)[0].toLowerCase()
+      if (first === 'drop' && !this.allowAssistedDrop &&
+        require('../commands/drop_input').splitDrop(line.split(/\s+/).slice(1))?.recipient) return null
       if (names.has(first)) return line
     }
     return null

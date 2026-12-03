@@ -89,7 +89,7 @@ Invoke-RestMethod "$base/api/agents/$agent/command" -Method Post -ContentType 'a
 | `sneak <on\|off\|tap>` | on 持续、off 松开、tap 短按 150ms；已保持时 tap 不松开 | 实测：12 组含服务端潜行、转向／移动保持、工作台放置、船矿车上下车 | 已保持时须 off 再 tap 才产生新边沿；长途路径、其他载具 |
 | `jump [durationMs]` | 默认 200ms，整数 1..30000；保持空格直到到时／取消松开，不等落地。仅首次按下尝试展翅，不自动使用烟花 | 时长校验、保持中落地不重发展翅、取消松键自动覆盖；真实 3/3：上浮 Y=100→105.2、落地后重复起跳、主动取消松键；见 [持续空格验收](api-validation/jump-duration-validation.md) | 低 TPS、复杂流体、鞘翅实机仍待补；持续保持可能落地后再次起跳 |
 | `stop` | 即时取消活动／排队动作、停 Brain、清控制及保持状态 | 实测：潜行释放；摘要通过：等待、挖掘、寻路、跟随中断 | 原生窗口操作取消 |
-| `goto <x> <y> <z>` | 绝对坐标或 ~ 相对脚部坐标；出队时采样当前坐标，解析后向下取整；不支持 ^。采用已配置路径器策略，不等同 dig/collect 的受保护接近；完成核对实际到达 | 实测：goto ~3 ~ ~1 到达解析目标，并记录服务端 Pos；负坐标、混合坐标及排队后解析自动覆盖；原绕障摘要保留 | 气泡柱、加载边界、复杂地形；超时不等于证明无路 |
+| `goto <x> <y> <z> [allow-dig] [allow-place]` | 支持绝对坐标和 `~` 相对脚部坐标。默认不挖不搭；`allow-dig` 允许沿途挖掘，预检目标碰撞箱并保护目标脚部、头部格；`allow-place` 允许使用库存中的已配置垫脚方块。两项可独立或组合使用，仅对本次动作有效。 | 1.19.4 实测：显式挖掘仍拒绝占满目标格的工作台；默认不跨越测试缺口，开启放置后搭桥到达。 | 复杂多格碰撞、低 TPS、完整交餐复跑待测 |
 | `follow <playerName>` | 精确用户名不区分大小写，约 2 格动态跟随；返回 RUNNING | 摘要通过：移动、离线、远距离卸载后松键及重新跟随 | 切换目标；卸载后不会追旧坐标 |
 | `wait <ticks>` | 正整数客户端 physicsTick，不是墙钟秒数 | 摘要通过：正常等待、非法参数与 stop；新右键测试中使用 | 低 TPS、真实断线清理 |
 | `collect [entityId]` | 指定已加载掉落物 ID；省略为最近掉落。自身拾取事件与库存正增量才成功，禁破坏寻路，不按用途选物 | 实测：指定较远 diamond ID，自身拾取及库存 +2；原最近目标路径有摘要实测 | 抢拾、移动目标待补；部分拾取只报告实际增量 |
@@ -112,7 +112,7 @@ Invoke-RestMethod "$base/api/agents/$agent/command" -Method Post -ContentType 'a
 | `equip item <itemName> [destination]` / `equip slot <slot> [destination]` / `equip <itemName> [destination]` | 名称精确匹配；默认 hand，可 head/torso/legs/feet/off-hand；先关窗口；来源为 `inventory:1..27` 或 `hotbar:1..9`。同名附魔、耐久、NBT 或组件不同返回 EQUIP_SELECTION_REQUIRED 及 candidates，不装备；相同属性忽略堆叠数量，取首槽；不选最优装备 | 当前equip slot实测：附魔钻石头盔装备／卸下与服务端组件一致 | 同名多组件候选、满包及异常装备实机待补；候选是观测快照，执行时读取当前槽位，无自动回退 |
 | `hotbar <slot>` | 整数 `1..9`，用于选中快捷栏 | 新编号实测第 9 格 | 高延迟切换后使用 |
 | `unequip [hand\|head\|torso\|legs\|feet\|off-hand]` | 默认 hand；满包拒绝，不自动丢物 | 摘要通过：盔甲／副手回包、空槽、满包无损拒绝 | 不可卸装备、并发库存变化 |
-| `drop <itemName> [count]` / `drop slot <slot> [count]` | 按名默认首堆，显式数量只跨同组件堆；先关窗口，按槽使用 `inventory:1..27` 或 `hotbar:1..9`，只操作所选堆、不跨槽补足，默认该堆全部 | 实测：指定组件堆部分丢弃、默认全部、超量拒绝及其他堆不变 | 满包光标、网络异常；不保证掉落后安全或一定生成可拾取实体 |
+| `drop <itemName> [count] [to <player>]` / `drop slot <slot> [count] [to <player>]` | 先关窗口。默认首堆，普通按名显式数量只跨同组件堆；按槽只操作所选堆。可选 `to` 只允许单堆，自动计算角度但不移动；找不到支持的轨迹不丢。人工可用，LLM 仅在 `brain.allowAssistedDrop: true` 时可用。 | 自动覆盖参数、平地预测、拒绝障碍及模型隔离；原版 1.19.4 实测按名、按槽投递各 11 分，隔墙拒绝且保留面包 | `to` 仅支持 1.19.4 干燥同高平地；掉落只确认库存减少，接收者移动或满包时不保证接收 |
 | `craft <itemName> [times] [auto\|hand\|table] [recipeIndex]` | 默认 auto；times 为合成执行次数 1..64。一种当前可用方案直接做，多种返回 availableRecipes 供选择；不自动规划 | 最新DeepSeek复杂组126次调用：6个可行任务物品均达标，缺料正确BLOCKED；严格全流程6/7，红石任务做齐但36次预算内未DONE；动力铁轨384独立计数一致，无合成API失败。见本轮复测 | 重复查询／格式遵守／预算收尾需通用Agent改进；更多配方、取消及未知效果待测，不新增合成专用规划 |
 
 ## 7. 窗口与界面（6 个 action）

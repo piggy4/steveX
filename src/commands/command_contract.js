@@ -33,7 +33,7 @@ Object.assign(contracts, {
   findblock: { usage:'findblock <blockName|#tag> [radius] [count] | findblock tags [filter] | findblock tag <#tag>', min:1, fields:[field('blockName',v=>registryName(v)||/^#(?:[a-z0-9_.-]+:)?[a-z0-9_./-]+$/i.test(v),'exact block name or #namespace:tag'),field('radius',integer(1,128),'integer 1..128'),field('count',integer(1,16),'integer result limit 1..16 (default 1)')] },
   recipes: { usage:'recipes <itemName>', min:1, fields:[field('itemName',registryName,'exact registry name, optional minecraft: prefix')] },
   look: { usage:'look angle <yaw> <pitch> | look at <x> <y> <z> | look block <x> <y> <z>', min:3, fields:[enumField('mode',['angle','at','block']),...['a','b','c'].map(name=>field(name,()=>true,'decimal or ~ relative value'))] },
-  goto: { usage:'goto <x> <y> <z>', min:3, fields:['x','y','z'].map(name=>field(name,relativeCoordinate,'finite decimal or ~ relative coordinate within safe numeric range')) },
+  goto: { usage:'goto <x> <y> <z> [allow-dig] [allow-place]', min:3, fields:[...['x','y','z'].map(name=>field(name,relativeCoordinate,'finite decimal or ~ relative coordinate within safe numeric range')),...['policy','additional policy'].map(name=>enumField(name,['allow-dig','allow-place']))] },
   move: { usage:'move <forward|back|left|right|sprint|stop> [durationMs]', min:1, fields:[enumField('control',['forward','back','left','right','sprint','stop']),field('durationMs',integer(1,30000),'integer milliseconds 1..30000')] },
   swing: { usage:'swing [hand|off-hand]', min:0, fields:[enumField('hand',['hand','off-hand'])] },
   follow: { usage:'follow <playerName>', min:1, fields:[field('playerName',()=>true,'one exact player name')] },
@@ -42,7 +42,7 @@ Object.assign(contracts, {
   equip: { usage:'equip item <itemName> [destination] | equip slot <slot> [destination] | equip <itemName> [destination]', min:1, fields:[field('source',()=>true,'item name, item or slot'),field('selection',()=>true,'item name, slot or destination'),enumField('destination',['hand','head','torso','legs','feet','off-hand'])] },
   hotbar: { usage:'hotbar <index>', min:1, fields:[field('index',integer(1,9),'keyboard hotbar index 1..9')] },
   unequip: { usage:'unequip [hand|head|torso|legs|feet|off-hand]', min:0, fields:[enumField('destination',['hand','head','torso','legs','feet','off-hand'])] },
-  drop: {usage:'drop <itemName> [count] | drop slot <slot> [count]',min:1,fields:[field('itemName',registryName,'exact registry item name or slot'),field('selection',()=>true,'item count or inventory: or hotbar: reference'),field('count',integer(1),'positive item count')]},
+  drop: {usage:require('./drop_input').assistedUsage,min:1,fields:[field('itemName',registryName,'exact registry item name or slot'),field('selection',()=>true,'item count or inventory: or hotbar: reference'),field('count',integer(1),'positive item count')]},
 })
 
 function normalizeFailure(name, value) {
@@ -67,6 +67,9 @@ function invalid(name, message, argument) {
 }
 function validateArguments(name, args) {
   if(name==='drop'){
+    const parsed = require('./drop_input').splitDrop(args)
+    if (!parsed) return invalid(name,'Expected item or slot, optional count, and optional to <player>')
+    args = parsed.items
     if(!Array.isArray(args)||args.some(v=>typeof v!=='string'||!v||/\s/.test(v)))return invalid(name,'Expected exact name [count] or slot inventory: or hotbar: reference [count]')
     if(args[0]?.toLowerCase()==='slot')return args.length>=2&&args.length<=3&&require('./slot_scope').storageIndex(args[1])>=0&&(args[2]===undefined||integer(1)(args[2]))?null:invalid(name,'drop slot requires inventory: or hotbar: reference and optional positive count')
     return args.length>=1&&args.length<=2&&registryName(args[0])&&(args[1]===undefined||integer(1)(args[1]))?null:invalid(name,'Expected exact item name and optional positive count')
@@ -87,6 +90,8 @@ function validateArguments(name, args) {
   const spec = contracts[name]
   if (!spec) return null
   if (!Array.isArray(args) || args.length < spec.min || args.length > spec.fields.length) return invalid(name, `Expected ${spec.min === spec.fields.length ? spec.min : spec.min + '..' + spec.fields.length} arguments`)
+  if(name==='goto'&&args.length===5&&typeof args[3]==='string'&&typeof args[4]==='string'&&args[3].toLowerCase()===args[4].toLowerCase())
+    return invalid(name,'Specify each movement policy at most once')
   if (name === 'dig') {
     if (args.length === 1 && typeof args[0] === 'string' && args[0].toLowerCase() === 'stop') return null
     if (args.length !== 0 && args.length !== 3) return invalid(name, 'Expected no arguments, stop, or three integer coordinates')
@@ -120,7 +125,7 @@ function withContract(name, handler) {
   const guarded = async function (bot, args = [], agent, options = {}) {
     const failure = validateArguments(name,args)
     if (failure) return failure
-    const normalized = name === 'dig' && args.length === 1 ? ['stop'] : args.map((value,i)=>contracts[name].fields[i].values ? value.toLowerCase() : value)
+    const normalized = name === 'drop' ? args : name === 'dig' && args.length === 1 ? ['stop'] : args.map((value,i)=>contracts[name].fields[i].values ? value.toLowerCase() : value)
     try { return feedback(name,await handler.call(this,bot,normalized,agent,options)) }
     catch (error) { return feedback(name,exceptionFailure(name,error,options.signal)) }
   }

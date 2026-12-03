@@ -1,0 +1,37 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const { Vec3 } = require('vec3')
+const { validateArguments } = require('../src/commands/command_contract')
+const { findThrowAim } = require('../src/commands/drop_trajectory')
+const { Brain } = require('../src/agent/brain')
+
+test('drop accepts an optional final recipient after item or slot and count', () => {
+  for (const input of ['bread', 'bread to Target', 'bread 1 to Target', 'slot inventory:2 to Target', 'slot hotbar:1 2 to Target']) {
+    assert.equal(validateArguments('drop', input.split(' ')), null, input)
+  }
+  for (const input of ['bread to', 'bread to Target 1', 'bread 0 to Target', 'slot 10 to Target', 'bread 1 to @a']) {
+    assert.equal(validateArguments('drop', input.split(' ')).ok, false, input)
+  }
+})
+
+test('throw search chooses an angle on supported terrain and rejects obstacles and unverified versions', () => {
+  const origin = { onGround:true, position:new Vec3(0.5, 0, 0.5) }
+  const target = { position:new Vec3(2.5, 0, 0.5) }
+  const bot = {version:'1.19.4', blockAt:p=>({name:p.y < 0 ? 'stone' : 'air'})}
+  const selected = findThrowAim(bot, origin, target)
+  assert.ok(selected)
+  assert.equal(selected.yaw, -Math.PI / 2)
+  assert.deepEqual(findThrowAim(bot, origin, target), selected)
+  assert.equal(findThrowAim({...bot,version:'1.21.11'}, origin, target), null)
+  assert.equal(findThrowAim({...bot,blockAt:p=>({name:p.y < 0 || p.x === 1 ? 'stone' : 'air'})}, origin, target), null)
+  assert.equal(findThrowAim({...bot,blockAt:()=>null}, origin, target), null)
+})
+
+test('Brain exposes and accepts assisted drop only with explicit opt-in', () => {
+  for (const enabled of [false, true]) {
+    const brain = new Brain({}, {}, {}, {allowAssistedDrop:enabled, allowedCommands:['drop']})
+    assert.equal(brain.table.includes('[to <player>]'), enabled)
+    assert.equal(brain.pickCommand('drop bread'), 'drop bread')
+    assert.equal(brain.pickCommand('drop bread 1 to Target'), enabled ? 'drop bread 1 to Target' : null)
+  }
+})

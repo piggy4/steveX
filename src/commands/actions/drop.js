@@ -1,7 +1,8 @@
 const { dropAction } = require('../inventory_actions')
+const { assistedUsage, description } = require('../drop_input')
 module.exports = {
   name: 'drop',
-  description: 'Drop exact-name items or drop slot <inventoryRef|hotbarRef> [count] from one fixed player slot. Slot mode never spills to another stack; omitted count drops the selected stack. Name mode spans identical-component stacks only. Confirms carried loss, not world pickup; close windows first',
-  usage: 'drop <itemName> [count] | drop slot <slot> [count]',
+  description: description + '. Optional to <player>: compute a throw for an exact nearby player on supported flat terrain in 1.19.4; no walking or guaranteed pickup',
+  usage: assistedUsage,
   handler: dropAction('drop')
 }
