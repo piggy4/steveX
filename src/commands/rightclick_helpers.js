@@ -8,6 +8,7 @@ function placementCounts(bot) {
 const windows = new Set('chest trapped_chest ender_chest barrel hopper dispenser dropper furnace blast_furnace smoker crafting_table enchanting_table anvil chipped_anvil damaged_anvil brewing_stand beacon grindstone cartography_table smithing_table loom stonecutter'.split(' '))
 function opensWindow(block) { return windows.has(block.name)||block.name==='crafter'||block.name.endsWith('shulker_box') }
 function interactive(block) {
+  if(block.name==='sweet_berry_bush')return Number(block.getProperties().age)>=2
   return opensWindow(block)||/(?:_door|_trapdoor|_fence_gate|_button|_bed)$/.test(block.name)||['lever','bell','note_block','repeater','comparator','daylight_detector','respawn_anchor','lectern','jukebox','chiseled_bookshelf','decorated_pot','composter','cake'].includes(block.name)
 }
 function airUse(bot,item) {
@@ -22,6 +23,8 @@ function blockClick(bot,block,hand) {
 // Collision data omits controls with no collision. Select only their small
 // mounting base, not an invented full-cube hitbox or the whole lever handle.
 function controlBaseShapes(block) {
+  const crop=cropSelectionShape(block)
+  if(crop)return crop
   const button=block.name.endsWith('_button')
   if(block.name!=='lever'&&!button)return block.shapes
   const p=block.getProperties(),depth=button?(p.powered?1:2):3
@@ -38,6 +41,15 @@ function controlBaseShapes(block) {
     else box=[0,low,5,depth,high,11]
   }
   return [box.map(n=>n/16)]
+}
+function cropSelectionShape(block) {
+  if(block.name!=='wheat'&&block.name!=='sweet_berry_bush')return null
+  const age=Number(block.getProperties?.().age)
+  if(!Number.isInteger(age)||age<0)return null
+  if(block.name==='wheat')return age<=7?[[0,0,0,1,(age+1)/8,1]]:null
+  if(age===0)return [[3/16,0,3/16,13/16,8/16,13/16]]
+  if(age<=3)return [[1/16,0,1/16,15/16,1,15/16]]
+  return null
 }
 function aimedBlock(bot) {
   if(!bot.world?.raycast)return bot.blockAtCursor(4.5)
@@ -61,4 +73,4 @@ function aimedEntity(bot,block) {
   }
   return selected
 }
-module.exports={placementCounts,opensWindow,interactive,airUse,blockClick,aimedEntity,aimedBlock,controlBaseShapes}
+module.exports={placementCounts,opensWindow,interactive,airUse,blockClick,aimedEntity,aimedBlock,controlBaseShapes,cropSelectionShape}
