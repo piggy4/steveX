@@ -1,4 +1,4 @@
-const { aimedBlock, aimedEntity, controlBaseShapes } = require('./rightclick_helpers')
+const { aimedBlock, aimedEntity, controlBaseShapes, cropSelectionShape } = require('./rightclick_helpers')
 function crosshairFeedback(bot) {
   if (!bot.entity?.position || !bot.world?.raycast) return {crosshair:null,raycastAvailable:false}
   const eye=bot.entity.position.offset(0,bot.entity.eyeHeight??bot.entity.height,0)
@@ -15,6 +15,6 @@ function blockAim(block) {
   if (!shapes?.length) return null
   const box=shapes[0]
   return {point:block.position.offset((box[0]+box[3])/2,(box[1]+box[4])/2,(box[2]+box[5])/2),
-    shapeSource:block.name.endsWith('_button')?'button-selection-shape':block.name==='lever'?'lever-mounting-base':'registry-collision-shape',shapeIndex:0}
+    shapeSource:cropSelectionShape(block)?'crop-selection-shape':block.name.endsWith('_button')?'button-selection-shape':block.name==='lever'?'lever-mounting-base':'registry-collision-shape',shapeIndex:0}
 }
 module.exports={crosshairFeedback,blockAim}

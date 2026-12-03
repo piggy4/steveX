@@ -1,0 +1,94 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs/promises')
+const path = require('node:path')
+const {spawn} = require('node:child_process')
+const {setTimeout: sleep} = require('node:timers/promises')
+const {Vec3} = require('vec3')
+const {loadCommands} = require('../src/commands')
+const {SteveXAgent} = require('../src/agent/agent')
+const {java,directory} = require('./bluemap-trial')
+
+async function main() {
+  if (!process.argv.includes('--live')) throw Error('Pass --live to start an isolated Minecraft server')
+  const dir = await fs.mkdtemp(path.join(path.resolve(__dirname,'../runs'),'crop-selection-'))
+  const port = Number(process.env.CROP_TEST_PORT || 25588)
+  if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid CROP_TEST_PORT')
+  await fs.copyFile(path.join(directory,'server/eula.txt'),path.join(dir,'eula.txt'))
+  await fs.writeFile(path.join(dir,'server.properties'),
+    `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nlevel-type=minecraft:flat\nspawn-protection=0\nview-distance=3\nsimulation-distance=3\n`)
+  const server=spawn(java,['-Xmx1024M','-jar',path.join(directory,'server/server-bootstrap.jar'),'nogui'],{cwd:dir,windowsHide:true})
+  const closed=new Promise(resolve=>server.once('close',resolve))
+  let log='',agent,spawnError
+  server.on('error',error=>{spawnError=error})
+  for(const stream of [server.stdout,server.stderr])stream.on('data',chunk=>{log+=chunk})
+  const send=(...commands)=>server.stdin.write(commands.join('\n')+'\n')
+  const target=new Vec3(2,65,0)
+  const support=target.offset(0,-1,0)
+  async function wait(predicate){
+    for(let i=0;i<600;i++) {
+      if(spawnError)throw spawnError
+      if(predicate())return
+      if(server.exitCode!==null)break
+      await sleep(100)
+    }
+    throw Error(log.slice(-1800))
+  }
+  async function prove(label,...conditions) {
+    const offset=log.length
+    send(`execute ${conditions.join(' ')} run say PASS-${label}`)
+    await wait(()=>log.slice(offset).includes('PASS-'+label))
+    console.log('PASS',label)
+  }
+  try {
+    await wait(()=>log.includes('Done ('))
+    const {commands,queryNames}=loadCommands()
+    agent=new SteveXAgent({minecraft:{host:'127.0.0.1',port,username:'CropTest',version:'1.21.11',auth:'offline'}},'CropTest',commands,{queryNames})
+    agent.start()
+    await wait(()=>agent.isOnline())
+    const bot=agent.bot
+    const call=command=>agent.executeCommand(command,{signal:AbortSignal.timeout(10000)})
+    const ok=async command=>{const r=await call(command);assert.equal(r.ok,true,JSON.stringify(r));return r}
+    const aim=async name=>{
+      const result=await ok('look block 2 65 0')
+      assert.equal(result.shapeSource,'crop-selection-shape')
+      assert.equal(result.crosshair?.name,name,JSON.stringify(result))
+      assert.equal(result.targetMatched,true)
+    }
+    send('gamerule minecraft:random_tick_speed 0','fill -1 64 -1 4 64 2 stone','tp CropTest 0.5 65 0.5',
+      'setblock 2 64 0 farmland[moisture=7]','setblock 2 65 0 wheat[age=0]')
+    await wait(()=>bot.blockAt(target)?.name==='wheat'&&bot.entity.position.distanceTo(new Vec3(.5,65,.5))<.2)
+    await aim('wheat')
+    assert.equal((await ok('dig')).confirmed,true)
+    await prove('wheat-crosshair','if block 2 65 0 air','if block 2 64 0 farmland')
+    send('setblock 2 65 0 wheat[age=7]')
+    await wait(()=>bot.blockAt(target)?.name==='wheat')
+    assert.equal((await ok('dig 2 65 0')).confirmed,true)
+    await prove('wheat-coordinate','if block 2 65 0 air','if block 2 64 0 farmland')
+    send('setblock 2 64 0 dirt','setblock 2 65 0 sweet_berry_bush[age=3]')
+    await wait(()=>Number(bot.blockAt(target)?.getProperties().age)===3&&bot.blockAt(support)?.name==='dirt')
+    await aim('sweet_berry_bush')
+    assert.equal((await ok('right click')).confirmed,true)
+    await prove('berry-harvest','if block 2 65 0 sweet_berry_bush[age=1]',
+      'positioned 2 65 0 if entity @e[type=item,nbt={Item:{id:"minecraft:sweet_berries"}},distance=..4]')
+    send('fill 1 65 0 1 66 0 stone')
+    await wait(()=>bot.blockAt(new Vec3(1,66,0))?.name==='stone')
+    const blocked=await ok('look block 2 65 0')
+    assert.equal(blocked.targetMatched,false)
+    assert.equal(blocked.crosshair?.name,'stone')
+    assert.equal((await call('dig 2 65 0')).errorCode,'TARGET_OBSTRUCTED')
+    await prove('wall-reject','if block 2 65 0 sweet_berry_bush[age=1]','if block 1 65 0 stone','if block 1 66 0 stone')
+    send('fill 1 65 0 1 66 0 air')
+    await wait(()=>bot.blockAt(new Vec3(1,66,0))?.name==='air')
+    assert.equal((await ok('dig 2 65 0')).confirmed,true)
+    await prove('berry-dig','if block 2 65 0 air','if block 2 64 0 dirt')
+  } finally {
+    agent?.bot?.end()
+    if(!spawnError&&server.exitCode===null)send('stop')
+    await Promise.race([closed,sleep(10000,undefined,{ref:false})])
+    if(!spawnError&&server.exitCode===null)server.kill()
+    await closed
+    await fs.writeFile(path.join(dir,'server.log'),log)
+    console.log('Evidence:',dir)
+  }
+}
+main().catch(error=>{console.error(error);process.exitCode=1})
