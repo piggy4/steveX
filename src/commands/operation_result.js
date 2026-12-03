@@ -51,7 +51,9 @@ async function waitFor(predicate, signal, timeoutMs = 2500) {
 async function digConfirmed(bot, block, signal) {
   const observed = observeBlock(bot, block.position)
   try {
-    await bot.dig(block)
+    // Preserve the validated crop ray rather than re-aiming at its block center.
+    if(require('./rightclick_helpers').cropSelectionShape(block))await bot.dig(block,'ignore')
+    else await bot.dig(block)
     const acknowledged = await waitFor(() => observed.stateId !== null && observed.stateId !== block.stateId, signal)
     const after = bot.blockAt(block.position), target = { block: block.name, position: position(block.position) }
     if (!acknowledged || !after || after.type === block.type) {

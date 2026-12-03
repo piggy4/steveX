@@ -6,6 +6,8 @@ const { Vec3 } = require('vec3')
 const { goals } = require('mineflayer-pathfinder')
 const { protectedApproach } = require('../protected_approach')
 const { exceptionFailure } = require('../command_contract')
+const { aimedBlock, cropSelectionShape } = require('../rightclick_helpers')
+const { blockAim } = require('../look_feedback')
 module.exports = {
   name: 'dig',
   description: 'dig: break aimed block without moving. dig x y z: approach integer block coordinates without digging/building en route, then aim and break. dig stop: immediately cancel digging/approach, not unrelated motion. No auto tool selection or guaranteed pickup',
@@ -28,7 +30,7 @@ module.exports = {
         block = bot.blockAt(pos)
         if (!block) return fail('TARGET_NOT_LOADED', 'Block not loaded')
         feedback.target.block = block.name
-        if (!block.diggable || block.boundingBox === 'empty') return fail('TARGET_NOT_DIGGABLE', 'Target is not a diggable solid block')
+        if (!block.diggable || (block.boundingBox === 'empty' && !cropSelectionShape(block))) return fail('TARGET_NOT_DIGGABLE', 'Target is not a supported diggable block')
         if (!bot.canDigBlock(block)) {
           if (!agent?.movements || !bot.pathfinder) return fail('PATHFINDER_NOT_READY', 'Pathfinder not ready')
           feedback.phase = 'approach'; feedback.approachAttempted = true
@@ -41,13 +43,14 @@ module.exports = {
         block = current
         if (!bot.canDigBlock(block)) return fail('TARGET_NOT_DIGGABLE', 'Target is out of reach after approaching')
         feedback.phase = 'aim'
-        await bot.lookAt(pos.offset(0.5, 0.5, 0.5), true)
+        await bot.lookAt(cropSelectionShape(block)?blockAim(block).point:pos.offset(0.5, 0.5, 0.5), true)
         signal?.throwIfAborted()
-        const hit = bot.blockAtCursor(4.5)
+        const hit = aimedBlock(bot)
         if (!hit || !hit.position.equals(pos)) return fail('TARGET_OBSTRUCTED', 'Target is not the first block along the aiming ray')
         if (hit.stateId !== block.stateId) return fail('TARGET_CHANGED', 'Target changed while aiming')
+        block = hit
       } else {
-        block = bot.blockAtCursor(4.5)
+        block = aimedBlock(bot)
         if (!block) return fail('NO_TARGET', 'No block in sight')
         feedback.target = { block: block.name, position: { x: block.position.x, y: block.position.y, z: block.position.z } }
         if (!bot.canDigBlock(block)) return fail('TARGET_NOT_DIGGABLE', 'Block is not diggable or out of reach')

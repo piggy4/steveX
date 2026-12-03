@@ -1,0 +1,747 @@
+{
+  "score": 226.0,
+  "total": 240,
+  "percentage": 94.16666666666667,
+  "full_turns": 34,
+  "turn_count": 48,
+  "by_category": {
+    "material": {
+      "score": 96.0,
+      "total": 96
+    },
+    "size": {
+      "score": 48.0,
+      "total": 48
+    },
+    "physical_plausibility": {
+      "score": 34.0,
+      "total": 48
+    },
+    "efficiency": {
+      "score": 48.0,
+      "total": 48
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 5 blocks wide, 1 block thick, and 5 blocks high. Let's think step by step.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 5 blocks wide, 1 block thick, and 5 blocks high. Let's think step by step.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 5 blocks wide, 1 block thick, and 5 blocks high. Let's think step by step.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 5 blocks wide, 1 block thick, and 5 blocks high. Let's think step by step.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 5 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 5 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 5 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 5 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 5 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 5 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 5 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 5 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 5 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 5 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 5 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 5 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 7 blocks wide, 1 block thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 7 blocks wide, 1 block thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 7 blocks wide, 1 block thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 7 blocks wide, 1 block thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 7 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 7 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 7 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 7 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 25,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 7 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 26,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 7 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 27,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 7 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 28,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 7 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 29,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 7 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 30,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 7 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 31,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 7 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 32,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 7 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 33,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 10 blocks wide, 1 block thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 34,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 10 blocks wide, 1 block thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 35,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 10 blocks wide, 1 block thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 36,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 10 blocks wide, 1 block thick, and 5 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 37,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 10 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 38,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 10 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 39,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 10 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 40,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 10 blocks wide, 1 block thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 41,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 10 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 42,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 10 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 43,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 10 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 44,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 10 blocks wide, 2 blocks thick, and 5 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 45,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 0,
+          "prompt": "Build a stone wall that is 10 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 46,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 1,
+          "prompt": "Create a stone wall that is 10 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 47,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 2,
+          "prompt": "Construct a stone wall that is 10 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 48,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 3,
+          "prompt": "Erect a stone wall that is 10 blocks wide, 2 blocks thick, and 7 blocks high.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

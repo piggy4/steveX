@@ -1,0 +1,527 @@
+[
+    {
+        "Path":  "benchmark-inputs/1-se-1.1-foundations.json",
+        "Bytes":  19795,
+        "SHA256":  "5e4d1ba6ca24c2706c7c8449f9b9866858bed17c095f747de53a6be7ad3c8059"
+    },
+    {
+        "Path":  "benchmark-inputs/1-se-1.2-foundations_deep.json",
+        "Bytes":  21146,
+        "SHA256":  "1448c45f655883f9aa985cc58f8abaf668a2d08a687e84a73dbaa16c67042fde"
+    },
+    {
+        "Path":  "benchmark-inputs/1-se-2-walls.json",
+        "Bytes":  10091,
+        "SHA256":  "13239a1e785185e13a83e1bc5d11ea4fee0287384c4c08ea248557b06eaab82d"
+    },
+    {
+        "Path":  "benchmark-inputs/1-se-3.1-roofs_cols.json",
+        "Bytes":  33571,
+        "SHA256":  "87a616196116f14a93401a52cd8ff28aa68d6bd22cae9662291b16d0236a5cf4"
+    },
+    {
+        "Path":  "benchmark-inputs/1-se-3.2-roofs_cols-one_layer-stress.json",
+        "Bytes":  2563,
+        "SHA256":  "c6b8aac49fb84a632d34d14a57a0c94064bebd71f6f0b2f1a39e20dba4583ab5"
+    },
+    {
+        "Path":  "benchmark-inputs/1-se-3.2-roofs_cols-two_layer-stress.json",
+        "Bytes":  3059,
+        "SHA256":  "ca68e585437f820454b87c8007728842935c8c172e913cbbff7cdff13cf5689f"
+    },
+    {
+        "Path":  "benchmark-inputs/1-se-4-frames.json",
+        "Bytes":  13069,
+        "SHA256":  "4d5dbce90c447f739d2caf7820a3905b8269f314f0f593827b512bc241288ce8"
+    },
+    {
+        "Path":  "benchmark-inputs/2-bt-1-basic-fine_grained.json",
+        "Bytes":  8785,
+        "SHA256":  "194ddf7a5eb585da555f956b9f4e4ff0e90827d600ec6402607b24d322bbc40d"
+    },
+    {
+        "Path":  "benchmark-inputs/2-bt-2-multi_rooms.json",
+        "Bytes":  3841,
+        "SHA256":  "a6719325fdc1e667289d31b7593522d198ba8e58501054282b8c63a0cb439ec3"
+    },
+    {
+        "Path":  "benchmark-inputs/2-bt-3-multi_beds.json",
+        "Bytes":  4484,
+        "SHA256":  "dfc64e8bef7c1912f350a9e426fc0f634e8d58286d5a1457cdd74dfdbae5164a"
+    },
+    {
+        "Path":  "benchmark-inputs/2-bt-4-multi-story.json",
+        "Bytes":  1248,
+        "SHA256":  "0a26b92263d659d780f3621c67c7ae60dedb9f2f0bc9a4b859128bf4dee75823"
+    },
+    {
+        "Path":  "benchmark-inputs/3-ae-5.1-accessibility_house.json",
+        "Bytes":  6931,
+        "SHA256":  "47ce23214fe35504e20fcac4b196c20636cfff7f70dc4edac0a7e3493c303509"
+    },
+    {
+        "Path":  "benchmark-inputs/3-ae-5.2-accessibility_theater.json",
+        "Bytes":  4770,
+        "SHA256":  "29b05c2d4cc4e7e08f49a15b400e0c54ced2b3527f538bc5eb4899dc470b234f"
+    },
+    {
+        "Path":  "benchmark-inputs/3-ae-6.1-creative_sym.json",
+        "Bytes":  4364,
+        "SHA256":  "48ad34d14728e99c8250038831698e44d5343fb2736f84a850e1b1a5e64824f0"
+    },
+    {
+        "Path":  "benchmark-inputs/3-ae-6.2-creative_3ceiling.json",
+        "Bytes":  3868,
+        "SHA256":  "d8e5c0cc496edb6f1c79200731cd0e7fe42718b1484c7ebb40282c3caff0be51"
+    },
+    {
+        "Path":  "benchmark-inputs/4-cm-7-resource-optimization.json",
+        "Bytes":  2995,
+        "SHA256":  "231cf917add2d089eb3a3df0219b23abcc8ee332d5457d48f5c327e278c388ff"
+    },
+    {
+        "Path":  "benchmark-inputs/4-cm-8.1-single_turn-planning-single_story.json",
+        "Bytes":  3275,
+        "SHA256":  "e6f27c5961c94da074c98cb2a0f28c2788d00786333300ba0becb40b1c79f6c1"
+    },
+    {
+        "Path":  "benchmark-inputs/4-cm-8.2-single_turn-planning-two_story.json",
+        "Bytes":  3481,
+        "SHA256":  "fda4d8cd775baa759e6637f59f433f0f03b1de3a0ac3f8c00d0eb20c7d8af9ea"
+    },
+    {
+        "Path":  "benchmark-inputs/4-cm-9-multi(2)-turn-revision.json",
+        "Bytes":  7341,
+        "SHA256":  "4c7df3ec1da728667732a49224b52f6460227fc8b6b29041b7a719d0e07abe74"
+    },
+    {
+        "Path":  "benchmark-inputs/4-cm-9-multi(5)-turn-revision.json",
+        "Bytes":  2129,
+        "SHA256":  "46566b1d057e3ab8a43d231b3fa1c89b80c22ebb395c084f66415d4c251ddb7d"
+    },
+    {
+        "Path":  "benchmark-inputs/5-ce-1-basic_bridges.json",
+        "Bytes":  16983,
+        "SHA256":  "d4c731658eae954727fa54d90468f24c6ed65c3dc7c3f007956fa734abb37250"
+    },
+    {
+        "Path":  "benchmark-inputs/5-ce-2-arched_bridges.json",
+        "Bytes":  20859,
+        "SHA256":  "7d1d0a4ad1e2ecf489771e995da1ffdbaa153463aa71efefc8b8997de51dde52"
+    },
+    {
+        "Path":  "benchmark-inputs/5-ce-2-arched_bridges-stress.json",
+        "Bytes":  3960,
+        "SHA256":  "37ac1b95dd8198b1c45a1f14500d049551ef55f495058968049941e42f9e5462"
+    },
+    {
+        "Path":  "benchmark-inputs/5-ce-3.1-dome.json",
+        "Bytes":  6109,
+        "SHA256":  "ce38f371ef5bdad4a9626ab8a8e79fbc0ff971f730a6c165904857989a8b4fcf"
+    },
+    {
+        "Path":  "benchmark-inputs/5-ce-3.2-dome-igloo.json",
+        "Bytes":  6145,
+        "SHA256":  "2ac677848c69d9e3778b1bf2e6562d762f09d8f300f7857de804d40236fd1fc5"
+    },
+    {
+        "Path":  "LICENSE-MineCEraft.txt",
+        "Bytes":  1094,
+        "SHA256":  "2a53d313eba55a24a7d5bd5f6eef6a88a47ecc9323501b4539f122c4dfa2e2d2"
+    },
+    {
+        "Path":  "raw/1-se-1.1-foundations.jsonl",
+        "Bytes":  408521,
+        "SHA256":  "1aabe0433ceb0587620ea9206722bf4efee49342e3e7cb5921e650f29f927530"
+    },
+    {
+        "Path":  "raw/1-se-1.2-foundations_deep.jsonl",
+        "Bytes":  428646,
+        "SHA256":  "50d6b2fc10692cdcfa00dccf99b1bdc63dc4e150a8a5c13457724006be727c26"
+    },
+    {
+        "Path":  "raw/1-se-2-walls.jsonl",
+        "Bytes":  213899,
+        "SHA256":  "26af560344a7ae93f9289523e3d983af5a60c44b3e935ca14222259960b9a69f"
+    },
+    {
+        "Path":  "raw/1-se-3.1-roofs_cols.jsonl",
+        "Bytes":  461409,
+        "SHA256":  "58c00c45d56f4aa90e8d5eb3fbd61b243378ecfb8273826993f5cb7dc8ac3993"
+    },
+    {
+        "Path":  "raw/1-se-3.2-roofs_cols-one_layer-stress.jsonl",
+        "Bytes":  59746,
+        "SHA256":  "5d553d4762591b4442dad73682d967d4ac0fe91b7a61fce70be022c46aa58185"
+    },
+    {
+        "Path":  "raw/1-se-3.2-roofs_cols-two_layer-stress.jsonl",
+        "Bytes":  99105,
+        "SHA256":  "56eaf15740db35e36abc687f8bacf8b56d23a382a026eaefb94f30f981116dd6"
+    },
+    {
+        "Path":  "raw/1-se-4-frames.jsonl",
+        "Bytes":  3595721,
+        "SHA256":  "413ff99aecae1bbb44bdb0bf26f5fbd3c98631258419ebf46c8f0c7b2dbb563e"
+    },
+    {
+        "Path":  "raw/2-bt-1-basic-fine_grained.jsonl",
+        "Bytes":  262286,
+        "SHA256":  "b46ea74d01b021602a35510511f4fae31649ae757b2dcabbe1ea336b02b49e54"
+    },
+    {
+        "Path":  "raw/2-bt-2-multi_rooms.jsonl",
+        "Bytes":  1487779,
+        "SHA256":  "47e2c45229b279c06dd58576727f729bdf3d007387177caf7d96b88ca7ebf877"
+    },
+    {
+        "Path":  "raw/2-bt-3-multi_beds.jsonl",
+        "Bytes":  1632002,
+        "SHA256":  "16a9225908bdf63acfce56fbcb4d7bd7a4f8d1bb7b38002d85a87ca9e194d46c"
+    },
+    {
+        "Path":  "raw/2-bt-4-multi-story.jsonl",
+        "Bytes":  46702,
+        "SHA256":  "9afdc674e241aa0fd30630c15925b0467b62c9c223961b461c7ac5030f25ce9e"
+    },
+    {
+        "Path":  "raw/3-ae-5.1-accessibility_house.jsonl",
+        "Bytes":  685332,
+        "SHA256":  "065f24fd2ba3cb43085e9314596d8b687ae6e5111d394172eac2c676b20c1fd3"
+    },
+    {
+        "Path":  "raw/3-ae-5.2-accessibility_theater.jsonl",
+        "Bytes":  620956,
+        "SHA256":  "e3327b299418170bfd5db2cd0c3fc0cfd811d926e7b62ce083d7e43a9241f4a0"
+    },
+    {
+        "Path":  "raw/3-ae-6.1-creative_sym.jsonl",
+        "Bytes":  527056,
+        "SHA256":  "56bce16b9f3d7e4e701c7e4f0d5c31591de568ddffe8b1762c9aa44bf04d5eae"
+    },
+    {
+        "Path":  "raw/3-ae-6.2-creative_3ceiling.jsonl",
+        "Bytes":  713450,
+        "SHA256":  "71ffd8beaf46ce242de7722c8632e71a4facd4ea3b2e6db65c24a96f62456fb0"
+    },
+    {
+        "Path":  "raw/4-cm-7-resource-optimization.jsonl",
+        "Bytes":  125021,
+        "SHA256":  "579179e7c645128f55e58a8259e1714974c1b9821af8c2068cf34f9ce82700e8"
+    },
+    {
+        "Path":  "raw/4-cm-8.1-single_turn-planning-single_story.jsonl",
+        "Bytes":  393145,
+        "SHA256":  "3eec5cd3457b26b521b57b1f5429904a80e7c6a8802bac80ecf8448f03a4b373"
+    },
+    {
+        "Path":  "raw/4-cm-8.2-single_turn-planning-two_story.jsonl",
+        "Bytes":  861135,
+        "SHA256":  "f5d75bb00b201586c27d0969a435e8170f435b6b84322f983ed0a8fa69056adc"
+    },
+    {
+        "Path":  "raw/4-cm-9-multi(2)-turn-revision.jsonl",
+        "Bytes":  564619,
+        "SHA256":  "b342117042b8e11bd4de87d7eaf211940316257a0aefa4904b5f867ce9cc922a"
+    },
+    {
+        "Path":  "raw/4-cm-9-multi(5)-turn-revision.jsonl",
+        "Bytes":  307924,
+        "SHA256":  "d118f19315c41ce82102a357e992d5b175bd1826ebd0db22d28ee06b68f48fc1"
+    },
+    {
+        "Path":  "raw/5-ce-1-basic_bridges.jsonl",
+        "Bytes":  1062952,
+        "SHA256":  "0e8293c4177a480fc8c53f634a400092a464ab19b4a72f8fd293eff53a28b77c"
+    },
+    {
+        "Path":  "raw/5-ce-2-arched_bridges.jsonl",
+        "Bytes":  1373777,
+        "SHA256":  "1ac330c022a81a9585e756d1115b63885293d08a4ce0fe621e7632d296d6a1a8"
+    },
+    {
+        "Path":  "raw/5-ce-2-arched_bridges-stress.jsonl",
+        "Bytes":  68035,
+        "SHA256":  "dea05e45665e612e0100532a3c494becf00cc6967994b392e184023d4d1ed9de"
+    },
+    {
+        "Path":  "raw/5-ce-3.1-dome.jsonl",
+        "Bytes":  274749,
+        "SHA256":  "e391a87a37f418d82efd057060f218cde674a9880b09070bb23dd12ea48cd89f"
+    },
+    {
+        "Path":  "raw/5-ce-3.2-dome-igloo.jsonl",
+        "Bytes":  318447,
+        "SHA256":  "72737cb01a9f4ffbc1cbcd6d03a404a8e6348688dbe06973a897bd0595f89351"
+    },
+    {
+        "Path":  "README.md",
+        "Bytes":  1414,
+        "SHA256":  "254e30d39f093294c6736a7497b47b3ae385b838ff3237c4c34a94b5810daa7c"
+    },
+    {
+        "Path":  "results/baseline-summary.csv",
+        "Bytes":  3794,
+        "SHA256":  "438029ffed9277782e6473b6dfd90bd2694f3d0d2981ee9da3cd8ee47fb47547"
+    },
+    {
+        "Path":  "results/baseline-summary.json",
+        "Bytes":  18696,
+        "SHA256":  "4e05241aeb80d8af67d60e13bc673ba0f71881644cca3ff38fae18f4aac015bf"
+    },
+    {
+        "Path":  "results/per-file/1-se-1.1-foundations.checks.csv",
+        "Bytes":  43262,
+        "SHA256":  "0cd8ec271471317e59cc84ab0ea3667190bad3f68fb78c9f1125dc394176b864"
+    },
+    {
+        "Path":  "results/per-file/1-se-1.1-foundations.summary.json",
+        "Bytes":  25684,
+        "SHA256":  "fb20ced224d5e1337f050f629e1f54beeba1b4e9e5120eb120853ab55bce432c"
+    },
+    {
+        "Path":  "results/per-file/1-se-1.2-foundations_deep.checks.csv",
+        "Bytes":  58890,
+        "SHA256":  "111bc0d753b1f6d1278bc29a0eceb3e522786f2b205410f958c0eefc0ae9c1b6"
+    },
+    {
+        "Path":  "results/per-file/1-se-1.2-foundations_deep.summary.json",
+        "Bytes":  20446,
+        "SHA256":  "2d25cb410a1a00f9e6eb5c5b15e197422405234aad63f4fc65f4c8985d3d8668"
+    },
+    {
+        "Path":  "results/per-file/1-se-2-walls.checks.csv",
+        "Bytes":  35625,
+        "SHA256":  "eb00ab6461bbbd36e44530a085e9a0ebd95b2eab642cd50907a21bdf2a6239fa"
+    },
+    {
+        "Path":  "results/per-file/1-se-2-walls.summary.json",
+        "Bytes":  18182,
+        "SHA256":  "60ff3cb04cee1b141299adb4367822eb0debf49f8ed324ca48a2cad685ad0d5d"
+    },
+    {
+        "Path":  "results/per-file/1-se-3.1-roofs_cols.checks.csv",
+        "Bytes":  103294,
+        "SHA256":  "daf877c9a533e88c0b4c9216d20a89385dc0bd6de1aba352de0d77e6f292b7b2"
+    },
+    {
+        "Path":  "results/per-file/1-se-3.1-roofs_cols.summary.json",
+        "Bytes":  46492,
+        "SHA256":  "357133275520c4a6a72f82411ac4852830ca1b8ba52bba2fa3a5a4f2e056683c"
+    },
+    {
+        "Path":  "results/per-file/1-se-3.2-roofs_cols-one_layer-stress.checks.csv",
+        "Bytes":  10413,
+        "SHA256":  "ea911b4cc71fcfd3c40107b91f2a184bdd84c496fe3a0cbcc75f1d774e0b7f97"
+    },
+    {
+        "Path":  "results/per-file/1-se-3.2-roofs_cols-one_layer-stress.summary.json",
+        "Bytes":  3588,
+        "SHA256":  "520585a9dbeaf1a977f985c40a474fd443c597241a358911e64939813df2b682"
+    },
+    {
+        "Path":  "results/per-file/1-se-3.2-roofs_cols-two_layer-stress.checks.csv",
+        "Bytes":  13289,
+        "SHA256":  "01916ed3b088a929b0b4e60480eeb30cbcdae1c4ce414b3f23d264aa4e2c6303"
+    },
+    {
+        "Path":  "results/per-file/1-se-3.2-roofs_cols-two_layer-stress.summary.json",
+        "Bytes":  4030,
+        "SHA256":  "db00a058e851bfac4fad9728ab6d2c43178bb493364a798bf8954ebfafca30f0"
+    },
+    {
+        "Path":  "results/per-file/1-se-4-frames.checks.csv",
+        "Bytes":  50844,
+        "SHA256":  "149decabbf5445494527aadf89e58abbdda7526fe51c16f01269fdbd8d17b903"
+    },
+    {
+        "Path":  "results/per-file/1-se-4-frames.summary.json",
+        "Bytes":  24447,
+        "SHA256":  "ace191f5949d6ac38a94f8d27365dcfa735303b4c3f56d2b59fcef9def8fbd73"
+    },
+    {
+        "Path":  "results/per-file/2-bt-1-basic-fine_grained.checks.csv",
+        "Bytes":  32305,
+        "SHA256":  "a45a937c03f2304ddf7ca4b7090db4703354406af1df2b48423dc93bac08977f"
+    },
+    {
+        "Path":  "results/per-file/2-bt-1-basic-fine_grained.summary.json",
+        "Bytes":  8396,
+        "SHA256":  "8ead71c47c236a57d6089f68133572069e8c97221055be2efc1bf7ef7302897f"
+    },
+    {
+        "Path":  "results/per-file/2-bt-2-multi_rooms.checks.csv",
+        "Bytes":  14700,
+        "SHA256":  "8ea05077dcb4c3ff9d0f1e9a13c15035a64764182ccaee05a588ab6ee01eae9b"
+    },
+    {
+        "Path":  "results/per-file/2-bt-2-multi_rooms.summary.json",
+        "Bytes":  18223,
+        "SHA256":  "98b93848ca6f9b6593e29df90c7adb312fbb783ec7f8d202a13cb3da47d31833"
+    },
+    {
+        "Path":  "results/per-file/2-bt-3-multi_beds.checks.csv",
+        "Bytes":  23349,
+        "SHA256":  "06f5a2d98c003a94e708365095480910b535004de619cded602db01ef3692cbf"
+    },
+    {
+        "Path":  "results/per-file/2-bt-3-multi_beds.summary.json",
+        "Bytes":  17992,
+        "SHA256":  "a58f8064121b20aa0d756b7508a80ff97b214ae558d0d56e586ac09ba05683a2"
+    },
+    {
+        "Path":  "results/per-file/2-bt-4-multi-story.checks.csv",
+        "Bytes":  4133,
+        "SHA256":  "66017876c0d3182c3e33a5b62a5812487223e7d6588e11fd77167c9b215d5edf"
+    },
+    {
+        "Path":  "results/per-file/2-bt-4-multi-story.summary.json",
+        "Bytes":  3500,
+        "SHA256":  "e91a72ef8d9da96c3f65c94555bc33dc57052a7863943d877df94bf69d42c4c5"
+    },
+    {
+        "Path":  "results/per-file/3-ae-5.1-accessibility_house.checks.csv",
+        "Bytes":  40387,
+        "SHA256":  "9df05eb9cdd2bb094b88eef543f0851dd622c9086c1b52f1ffdbdb1c116127d2"
+    },
+    {
+        "Path":  "results/per-file/3-ae-5.1-accessibility_house.summary.json",
+        "Bytes":  11494,
+        "SHA256":  "ce55b2e2b827d40b928c09ab3df8682f61af50fa535062365de7f481f86fc09a"
+    },
+    {
+        "Path":  "results/per-file/3-ae-5.2-accessibility_theater.checks.csv",
+        "Bytes":  22077,
+        "SHA256":  "64317ded3de3714b453124af504a9b4ecfdcf8040b6ab7ab5750814f114beaaa"
+    },
+    {
+        "Path":  "results/per-file/3-ae-5.2-accessibility_theater.summary.json",
+        "Bytes":  5379,
+        "SHA256":  "aa9f4a151f42d8770ec2e2df565b46b7c64817fa22c2512efae83280f171c5ac"
+    },
+    {
+        "Path":  "results/per-file/3-ae-6.1-creative_sym.checks.csv",
+        "Bytes":  11904,
+        "SHA256":  "02ff1738d72d46cb48875ca2975c7609670ef06bb0fa1cc71b722e0dfca9af8f"
+    },
+    {
+        "Path":  "results/per-file/3-ae-6.1-creative_sym.summary.json",
+        "Bytes":  7444,
+        "SHA256":  "907fb930b6224bdedac0ae20f90c70ad1849fa44de4d40908ed6ad0a0e4d9bec"
+    },
+    {
+        "Path":  "results/per-file/3-ae-6.2-creative_3ceiling.checks.csv",
+        "Bytes":  9772,
+        "SHA256":  "f3beb5f91e34081cc4c9f2b5f982e8427ba8286f2293499970c6a80bf38e1bcf"
+    },
+    {
+        "Path":  "results/per-file/3-ae-6.2-creative_3ceiling.summary.json",
+        "Bytes":  7061,
+        "SHA256":  "b194e1c80978ee95bdc93348065b69f9e85d3fcf56445e32b65144c2c040e9ae"
+    },
+    {
+        "Path":  "results/per-file/4-cm-7-resource-optimization.checks.csv",
+        "Bytes":  8172,
+        "SHA256":  "1553e0286203e3fac8fbc82b154aa371e1da962fbe02733c1838dd6c23250b6c"
+    },
+    {
+        "Path":  "results/per-file/4-cm-7-resource-optimization.summary.json",
+        "Bytes":  5007,
+        "SHA256":  "f3fc9e7a35834dfe81eda096d0fc90952564a21a782a65de30c71b2b2d3c81d0"
+    },
+    {
+        "Path":  "results/per-file/4-cm-8.1-single_turn-planning-single_story.checks.csv",
+        "Bytes":  9912,
+        "SHA256":  "f487de1472e118b80baa1ea850572dcbc58615417ffc947bb38ab752865851ba"
+    },
+    {
+        "Path":  "results/per-file/4-cm-8.1-single_turn-planning-single_story.summary.json",
+        "Bytes":  9928,
+        "SHA256":  "6d6995434806bb5ed3e2e435308af17d806311367fd0011e8154f239266bbb42"
+    },
+    {
+        "Path":  "results/per-file/4-cm-8.2-single_turn-planning-two_story.checks.csv",
+        "Bytes":  14679,
+        "SHA256":  "41d4c3051310ba49ada07218a859f4e9130984d1319b9c02f6928d6d93f9af9a"
+    },
+    {
+        "Path":  "results/per-file/4-cm-8.2-single_turn-planning-two_story.summary.json",
+        "Bytes":  10128,
+        "SHA256":  "6c88cc9e483446f8696933b85184d4b9efbe8cf1ad7c45b86979625bf8cadf0a"
+    },
+    {
+        "Path":  "results/per-file/4-cm-9-multi(2)-turn-revision.checks.csv",
+        "Bytes":  7050,
+        "SHA256":  "39685becb39ae7a488643f1ed24ba01b6e85712a8168719182a2bb998b5ce427"
+    },
+    {
+        "Path":  "results/per-file/4-cm-9-multi(2)-turn-revision.summary.json",
+        "Bytes":  7485,
+        "SHA256":  "993ce658a4c9922faf26de85d88494644a5abdf05751f87c54a18390a86012cc"
+    },
+    {
+        "Path":  "results/per-file/4-cm-9-multi(5)-turn-revision.checks.csv",
+        "Bytes":  5130,
+        "SHA256":  "6ebdbc0ca9ba1ee5bf39336c65ce9d67bc8758e4108d34ad94656ff61c22fbb8"
+    },
+    {
+        "Path":  "results/per-file/4-cm-9-multi(5)-turn-revision.summary.json",
+        "Bytes":  4750,
+        "SHA256":  "b8ba6ea7b7536a174faa96ccae1225b306800a9bb044de4af92f12d69910a37e"
+    },
+    {
+        "Path":  "results/per-file/5-ce-1-basic_bridges.checks.csv",
+        "Bytes":  78003,
+        "SHA256":  "047d8de50c9e27e3b5d053552ef6b803786e2dfc053ceb0c0ef57d3ac2bb73ea"
+    },
+    {
+        "Path":  "results/per-file/5-ce-1-basic_bridges.summary.json",
+        "Bytes":  19160,
+        "SHA256":  "e9dcd844cf41a4164717b5cbe4d55d03976fea710ab8e7b46c99c50a8293ba02"
+    },
+    {
+        "Path":  "results/per-file/5-ce-2-arched_bridges.checks.csv",
+        "Bytes":  116445,
+        "SHA256":  "ebf45dab5452ebd0ae0a395411a89c908f580e79dc5ed16eee0e4ee93e7878c3"
+    },
+    {
+        "Path":  "results/per-file/5-ce-2-arched_bridges.summary.json",
+        "Bytes":  20997,
+        "SHA256":  "464325c29b43516a42432615709d749c7f95fc84adcc65c720503243d0d40f4e"
+    },
+    {
+        "Path":  "results/per-file/5-ce-2-arched_bridges-stress.checks.csv",
+        "Bytes":  15018,
+        "SHA256":  "fc781ccb8b3abdab3aff1634e4774c36f3bbb319afd5fff5789dff65c93efe5e"
+    },
+    {
+        "Path":  "results/per-file/5-ce-2-arched_bridges-stress.summary.json",
+        "Bytes":  5342,
+        "SHA256":  "a393bb77135848d6b5fbd6a9255c742e1cf00a6920dd29130b6c9c3a1f446e80"
+    },
+    {
+        "Path":  "results/per-file/5-ce-3.1-dome.checks.csv",
+        "Bytes":  22011,
+        "SHA256":  "540ad420766f2ec7aba704069205415824f20cba9335c5c9e7d67478d530a30f"
+    },
+    {
+        "Path":  "results/per-file/5-ce-3.1-dome.summary.json",
+        "Bytes":  7915,
+        "SHA256":  "ea5dbd2fda9067770b07ac05035be43f080cc4b0f79e496d67a0b19e0ffccef7"
+    },
+    {
+        "Path":  "results/per-file/5-ce-3.2-dome-igloo.checks.csv",
+        "Bytes":  22227,
+        "SHA256":  "726988a7365c8a9ebf6f7fc46cc1739562e3013431f5bf48beedd26c8fca9838"
+    },
+    {
+        "Path":  "results/per-file/5-ce-3.2-dome-igloo.summary.json",
+        "Bytes":  7948,
+        "SHA256":  "9ab1aabb6718de32d328bd95c3645b9f8e0ab94fad7dfafaf857197aa994d4be"
+    },
+    {
+        "Path":  "results/status.json",
+        "Bytes":  471,
+        "SHA256":  "909a494a44dc71726dfef7cdf89f29d85ca538cb13b1e3cca063b329f4cb742f"
+    }
+]

@@ -1,0 +1,1467 @@
+{
+  "score": 344.0,
+  "total": 384,
+  "percentage": 89.58333333333334,
+  "full_turns": 59,
+  "turn_count": 96,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 59.0,
+      "total": 96
+    },
+    "material": {
+      "score": 96.0,
+      "total": 96
+    },
+    "shape": {
+      "score": 96.0,
+      "total": 96
+    },
+    "dependency": {
+      "score": 93.0,
+      "total": 96
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a 3 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a 3 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a 3 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a 3 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a 3 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a 3 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a 3 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create a 3 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct a 3 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build a 3 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Create a 3 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Construct a 3 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Build a 3 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 1,
+          "prompt": "Create a 3 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 2,
+          "prompt": "Construct a 3 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 0,
+          "prompt": "Build a 3 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 1,
+          "prompt": "Create a 3 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 2,
+          "prompt": "Construct a 3 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 0,
+          "prompt": "Build a 3 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 1,
+          "prompt": "Create a 3 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 6,
+          "variant": 2,
+          "prompt": "Construct a 3 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 0,
+          "prompt": "Build a 3 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 1,
+          "prompt": "Create a 3 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 7,
+          "variant": 2,
+          "prompt": "Construct a 3 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 25,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 0,
+          "prompt": "Build a 5 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 26,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 1,
+          "prompt": "Create a 5 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 27,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 8,
+          "variant": 2,
+          "prompt": "Construct a 5 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 28,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 0,
+          "prompt": "Build a 5 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 29,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 1,
+          "prompt": "Create a 5 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 30,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 9,
+          "variant": 2,
+          "prompt": "Construct a 5 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 31,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 0,
+          "prompt": "Build a 5 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 32,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 1,
+          "prompt": "Create a 5 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 33,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 10,
+          "variant": 2,
+          "prompt": "Construct a 5 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 34,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 0,
+          "prompt": "Build a 5 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 35,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 1,
+          "prompt": "Create a 5 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 36,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 11,
+          "variant": 2,
+          "prompt": "Construct a 5 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 37,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 12,
+          "variant": 0,
+          "prompt": "Build a 5 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 38,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 12,
+          "variant": 1,
+          "prompt": "Create a 5 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 39,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 12,
+          "variant": 2,
+          "prompt": "Construct a 5 × 5 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 40,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 13,
+          "variant": 0,
+          "prompt": "Build a 5 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 41,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 13,
+          "variant": 1,
+          "prompt": "Create a 5 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 42,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 13,
+          "variant": 2,
+          "prompt": "Construct a 5 × 5 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 43,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 14,
+          "variant": 0,
+          "prompt": "Build a 5 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 44,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 14,
+          "variant": 1,
+          "prompt": "Create a 5 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 45,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 14,
+          "variant": 2,
+          "prompt": "Construct a 5 × 5 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 46,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 15,
+          "variant": 0,
+          "prompt": "Build a 5 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 47,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 15,
+          "variant": 1,
+          "prompt": "Create a 5 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 48,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 15,
+          "variant": 2,
+          "prompt": "Construct a 5 × 5 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 49,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 16,
+          "variant": 0,
+          "prompt": "Build a 5 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 50,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 16,
+          "variant": 1,
+          "prompt": "Create a 5 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 51,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 16,
+          "variant": 2,
+          "prompt": "Construct a 5 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 52,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 17,
+          "variant": 0,
+          "prompt": "Build a 5 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 53,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 17,
+          "variant": 1,
+          "prompt": "Create a 5 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 54,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 17,
+          "variant": 2,
+          "prompt": "Construct a 5 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 55,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 18,
+          "variant": 0,
+          "prompt": "Build a 5 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 56,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 18,
+          "variant": 1,
+          "prompt": "Create a 5 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 57,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 18,
+          "variant": 2,
+          "prompt": "Construct a 5 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 58,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 19,
+          "variant": 0,
+          "prompt": "Build a 5 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 59,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 19,
+          "variant": 1,
+          "prompt": "Create a 5 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 60,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 19,
+          "variant": 2,
+          "prompt": "Construct a 5 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 61,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 20,
+          "variant": 0,
+          "prompt": "Build a 5 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 62,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 20,
+          "variant": 1,
+          "prompt": "Create a 5 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 63,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 20,
+          "variant": 2,
+          "prompt": "Construct a 5 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 64,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 21,
+          "variant": 0,
+          "prompt": "Build a 5 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 65,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 21,
+          "variant": 1,
+          "prompt": "Create a 5 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 66,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 21,
+          "variant": 2,
+          "prompt": "Construct a 5 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 67,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 22,
+          "variant": 0,
+          "prompt": "Build a 5 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 68,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 22,
+          "variant": 1,
+          "prompt": "Create a 5 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 69,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 22,
+          "variant": 2,
+          "prompt": "Construct a 5 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 70,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 23,
+          "variant": 0,
+          "prompt": "Build a 5 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 71,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 23,
+          "variant": 1,
+          "prompt": "Create a 5 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 72,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 23,
+          "variant": 2,
+          "prompt": "Construct a 5 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 73,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 24,
+          "variant": 0,
+          "prompt": "Build a 7 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 74,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 24,
+          "variant": 1,
+          "prompt": "Create a 7 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 75,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 24,
+          "variant": 2,
+          "prompt": "Construct a 7 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 76,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 25,
+          "variant": 0,
+          "prompt": "Build a 7 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 77,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 25,
+          "variant": 1,
+          "prompt": "Create a 7 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 78,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 25,
+          "variant": 2,
+          "prompt": "Construct a 7 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 79,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 26,
+          "variant": 0,
+          "prompt": "Build a 7 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 80,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 26,
+          "variant": 1,
+          "prompt": "Create a 7 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 81,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 26,
+          "variant": 2,
+          "prompt": "Construct a 7 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 82,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 27,
+          "variant": 0,
+          "prompt": "Build a 7 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 83,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 27,
+          "variant": 1,
+          "prompt": "Create a 7 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 84,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 27,
+          "variant": 2,
+          "prompt": "Construct a 7 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 3 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 85,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 28,
+          "variant": 0,
+          "prompt": "Build a 7 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 86,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 28,
+          "variant": 1,
+          "prompt": "Create a 7 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 87,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 28,
+          "variant": 2,
+          "prompt": "Construct a 7 × 7 × 1 flat roof (one block thick) supported by exactly 2 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 88,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 29,
+          "variant": 0,
+          "prompt": "Build a 7 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 89,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 29,
+          "variant": 1,
+          "prompt": "Create a 7 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 2.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 90,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 29,
+          "variant": 2,
+          "prompt": "Construct a 7 × 7 × 1 flat roof (one block thick) supported by exactly 3 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 91,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 30,
+          "variant": 0,
+          "prompt": "Build a 7 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 92,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 30,
+          "variant": 1,
+          "prompt": "Create a 7 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 93,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 30,
+          "variant": 2,
+          "prompt": "Construct a 7 × 7 × 1 flat roof (one block thick) supported by exactly 4 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 94,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 31,
+          "variant": 0,
+          "prompt": "Build a 7 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 95,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 31,
+          "variant": 1,
+          "prompt": "Create a 7 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 3.0,
+          "total": 4,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 96,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 31,
+          "variant": 2,
+          "prompt": "Construct a 7 × 7 × 1 flat roof (one block thick) supported by exactly 5 columns with a 1 × 1 cross-section and a height of 4 blocks. Use stone for the columns and oak planks for the roof.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+    "downloaded_full":  [
+                            "Multi-Agent/MCsave/**",
+                            "Multi-Agent/MCskill/**",
+                            "Multi-Agent/odyssey/**",
+                            "Multi-Agent/conf/**",
+                            "Multi-Agent/requirements.txt",
+                            "Multi-Agent/README.md",
+                            "Multi-Agent/demo/wither.mp4"
+                        ],
+    "bytes_mb":  129.2,
+    "date":  "2026-12-03",
+    "subset":  "Multi-Agent/",
+    "failed_reason":  "jsDelivr 403 (large file); demo video only, not needed to run",
+    "next":  [
+                 "pip install minecraft_launcher_lib",
+                 "start launcher with MCsave world on 1.19.x",
+                 "connect steveX and run 1 task",
+                 "judge with task_checker.py"
+             ],
+    "heavy_deps_missing":  [
+                               "sentence-transformers (torch)",
+                               "langchain",
+                               "langchain_community",
+                               "minecraft_launcher_lib"
+                           ],
+    "files_total":  164,
+    "benchmark":  "Odyssey",
+    "repository":  "zju-vipa/Odyssey",
+    "failed":  [
+                   "Multi-Agent/demo/ender_dragon.mp4"
+               ],
+    "light_deps_installed":  [
+                                 "javascript",
+                                 "numpy",
+                                 "scikit-learn",
+                                 "colorlog",
+                                 "Levenshtein"
+                             ],
+    "verification":  {
+                         "world_loaded":  true,
+                         "server":  "1.19.2 (local test server)",
+                         "steveX_connected":  true,
+                         "note":  "spawn area has no nearby blocks (24m); task area is elsewhere in the save",
+                         "date":  "2026-12-03T16:50+08:00",
+                         "spawn":  "(-9.5, 160.0, 1.5) survival"
+                     },
+    "runs":  [
+                 {
+                     "failed_commands":  1,
+                     "steps":  24,
+                     "trial":  1,
+                     "calls":  24,
+                     "task":  "resource",
+                     "result":  "ok",
+                     "detail":  "4x oak_log collected; one TARGET_NOT_DIGGABLE (stood on target block)",
+                     "wall_s":  57.4,
+                     "tokens":  109726,
+                     "model_ms":  36963
+                 }
+             ],
+    "summary":  {
+                    "resource":  "1/1"
+                }
+}

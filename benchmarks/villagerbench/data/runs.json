@@ -1,0 +1,122 @@
+{
+    "benchmark":  "VillagerBench",
+    "runs":  [
+                 {
+                     "steps":  20,
+                     "trial":  1,
+                     "calls":  24,
+                     "task":  "build",
+                     "result":  "2/3",
+                     "detail":  "torch -\u003e wall_torch (11,-59,10)",
+                     "wall_s":  199.1,
+                     "tokens":  102517,
+                     "model_ms":  187883
+                 },
+                 {
+                     "steps":  20,
+                     "trial":  2,
+                     "calls":  25,
+                     "task":  "build",
+                     "result":  "2/3",
+                     "detail":  "(10,-58,10)=air; status=blocked",
+                     "wall_s":  186.3,
+                     "tokens":  146677,
+                     "model_ms":  173808
+                 },
+                 {
+                     "steps":  30,
+                     "trial":  3,
+                     "calls":  32,
+                     "task":  "build",
+                     "result":  "2/3",
+                     "detail":  "(10,-58,10)=air",
+                     "wall_s":  137.2,
+                     "tokens":  205191,
+                     "model_ms":  132823
+                 },
+                 {
+                     "steps":  29,
+                     "trial":  1,
+                     "calls":  32,
+                     "task":  "smelt",
+                     "result":  "ok",
+                     "detail":  "cooked_beef x1",
+                     "wall_s":  186.9,
+                     "tokens":  174257,
+                     "model_ms":  168815
+                 },
+                 {
+                     "steps":  32,
+                     "trial":  2,
+                     "calls":  32,
+                     "task":  "smelt",
+                     "result":  "ok",
+                     "detail":  "cooked_beef x1",
+                     "wall_s":  79.2,
+                     "tokens":  229617,
+                     "model_ms":  65028
+                 },
+                 {
+                     "steps":  32,
+                     "trial":  3,
+                     "calls":  32,
+                     "task":  "smelt",
+                     "result":  "fail",
+                     "detail":  "furnace not placed",
+                     "wall_s":  72.4,
+                     "tokens":  206547,
+                     "model_ms":  67787
+                 },
+                 {
+                     "steps":  24,
+                     "trial":  1,
+                     "calls":  24,
+                     "task":  "escape",
+                     "result":  "ok",
+                     "detail":  "x=18.5",
+                     "wall_s":  48.3,
+                     "tokens":  109662,
+                     "model_ms":  41210
+                 },
+                 {
+                     "steps":  24,
+                     "trial":  2,
+                     "calls":  24,
+                     "task":  "escape",
+                     "result":  "ok",
+                     "detail":  "x=18.48",
+                     "wall_s":  52.6,
+                     "tokens":  131890,
+                     "model_ms":  46512
+                 },
+                 {
+                     "steps":  23,
+                     "trial":  3,
+                     "calls":  24,
+                     "task":  "escape",
+                     "result":  "ok",
+                     "detail":  "x=18.48",
+                     "wall_s":  58.3,
+                     "tokens":  144905,
+                     "model_ms":  51627
+                 }
+             ],
+    "mode":  "adapted-referee",
+    "date":  "2026-12-03",
+    "summary":  {
+                    "smelt":  "2/3",
+                    "escape":  "3/3",
+                    "build":  "0/3",
+                    "note":  "adapted referee (Node) used; official python judge importable but not comparable without scenario world"
+                },
+    "minecraft":  "1.19.2",
+    "official_judge":  {
+                           "shims":  [
+                                         "FlagEmbedding.LLMEmbedder",
+                                         "model.openai_models.OpenAILanguageModel"
+                                     ],
+                           "usable_for_this_run":  false,
+                           "reason":  "judge connects to a default remote server at import and needs its own scenario world; flat test world does not match blueprint coordinates",
+                           "importable":  true
+                       }
+}

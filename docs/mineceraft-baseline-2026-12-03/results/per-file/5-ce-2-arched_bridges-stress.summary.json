@@ -1,0 +1,158 @@
+{
+  "score": 25.284715177900114,
+  "total": 45,
+  "percentage": 56.18825595088914,
+  "full_turns": 0,
+  "turn_count": 9,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 9.0,
+      "total": 9
+    },
+    "shape": {
+      "score": 9.0,
+      "total": 27
+    },
+    "structural_stability": {
+      "score": 7.284715177900115,
+      "total": 9
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x2 area supports at both ends, and the highest point of the arch must reach a height of 3. The bridge must be walkable from both ends.",
+          "score": 3.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x2 area supports at both ends, and the highest point of the arch must reach a height of 3. The bridge must be walkable from both ends.",
+          "score": 2.555286374671674,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x2 area supports at both ends, and the highest point of the arch must reach a height of 3. The bridge must be walkable from both ends.",
+          "score": 2.954114635330697,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends.",
+          "score": 3.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends.",
+          "score": 1.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct an arch bridge with a width of 2 and capable of crossing a river 5 units wide. The bridge must be supported by 2x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends.",
+          "score": 3.775314167897745,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build an arch bridge with a width of 3 and capable of crossing a river 5 units wide. The bridge must be supported by 3x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends.",
+          "score": 3.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create an arch bridge with a width of 3 and capable of crossing a river 5 units wide. The bridge must be supported by 3x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends.",
+          "score": 3.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct an arch bridge with a width of 3 and capable of crossing a river 5 units wide. The bridge must be supported by 3x3 area supports at both ends, and the highest point of the arch must reach a height of 4. The bridge must be walkable from both ends.",
+          "score": 3.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

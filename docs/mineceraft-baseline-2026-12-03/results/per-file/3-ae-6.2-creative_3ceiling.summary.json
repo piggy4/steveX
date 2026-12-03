@@ -1,0 +1,297 @@
+{
+  "score": 64.0,
+  "total": 69,
+  "percentage": 92.7536231884058,
+  "full_turns": 13,
+  "turn_count": 18,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 17.0,
+      "total": 18
+    },
+    "size": {
+      "score": 18.0,
+      "total": 18
+    },
+    "shape": {
+      "score": 27.0,
+      "total": 27
+    },
+    "material": {
+      "score": 2.0,
+      "total": 6
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a building with at least three different ceiling heights.",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a building with at least three different ceiling heights.",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a building with at least three different ceiling heights.",
+          "score": 2.0,
+          "total": 2,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a two-room house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a two-room house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a two-room house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 0,
+          "prompt": "Build a three-room house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 1,
+          "prompt": "Create a three-room house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 2,
+          "variant": 2,
+          "prompt": "Construct a three-room house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 4,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 0,
+          "prompt": "Build a two-bed house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 1,
+          "prompt": "Create a two-bed house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 3,
+          "variant": 2,
+          "prompt": "Construct a two-bed house with at least three different ceiling heights.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 0,
+          "prompt": "Build a three-bed house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 1,
+          "prompt": "Create a three-bed house with at least three different ceiling heights.",
+          "score": 5.0,
+          "total": 5,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 4,
+          "variant": 2,
+          "prompt": "Construct a three-bed house with at least three different ceiling heights.",
+          "score": 4.0,
+          "total": 5,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 0,
+          "prompt": "Build a two-story building with at least three different ceiling heights. The second floor must be reachable by stairs.",
+          "score": 2.0,
+          "total": 3,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 1,
+          "prompt": "Create a two-story building with at least three different ceiling heights. The second floor must be reachable by stairs.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 5,
+          "variant": 2,
+          "prompt": "Construct a two-story building with at least three different ceiling heights. The second floor must be reachable by stairs.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "prompts": [
+      ["Build a wheelchair-accessible house for two elderly people and one caregiver: single level, 3 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide."],
+      ["Create a wheelchair-accessible house for two elderly people and one caregiver: single level, 3 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide."],
+      ["Construct a wheelchair-accessible house for two elderly people and one caregiver: single level, 3 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide."],
+      ["Build a single-level house for two elderly wheelchair users and one caregiver: 3 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide."],
+      ["Create a single-level house for two elderly wheelchair users and one caregiver: 3 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide."],
+      ["Construct a single-level house for two elderly wheelchair users and one caregiver: 3 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.has_rooms", "args": {"room_cnt": 3}},
+            {"fn": "shape.are_doors_passable", "args": {}},
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 2, "expected_material": "bed", "use_substring_match": true}},
+            {"fn": "shape.is_single_level", "args": {"start_material": "bed"}},
+            {"fn": "shape.has_exit", "args": {}},
+            {"fn": "shape.has_wide_exit", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build a wheelchair-accessible house for one elderly person and one caregiver: single level, 2 rooms, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide."],
+      ["Create a wheelchair-accessible house for one elderly person and one caregiver: single level, 2 rooms, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide."],
+      ["Construct a wheelchair-accessible house for one elderly person and one caregiver: single level, 2 rooms, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide."],
+      ["Build a single-level house for one elderly wheelchair user and one caregiver: 2 rooms, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide."],
+      ["Create a single-level house for one elderly wheelchair user and one caregiver: 2 rooms, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide."],
+      ["Construct a single-level house for one elderly wheelchair user and one caregiver: 2 rooms, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.has_rooms", "args": {"room_cnt": 2}},
+            {"fn": "shape.are_doors_passable", "args": {}},
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 1, "expected_material": "bed", "use_substring_match": true}},
+            {"fn": "shape.is_single_level", "args": {"start_material": "bed"}},
+            {"fn": "shape.has_exit", "args": {}},
+            {"fn": "shape.has_wide_exit", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build a wheelchair-accessible house for two elderly people: single level, 2 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide."],
+      ["Create a wheelchair-accessible house for two elderly people: single level, 2 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide."],
+      ["Construct a wheelchair-accessible house for two elderly people: single level, 2 rooms, 2 beds for the two elderly residents, no stairs, and doorways at least 2 blocks wide."],
+      ["Build a single-level house for two elderly wheelchair users: 2 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide."],
+      ["Create a single-level house for two elderly wheelchair users: 2 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide."],
+      ["Construct a single-level house for two elderly wheelchair users: 2 rooms, 2 beds for the two elderly residents, no stairs. All doorways must be at least 2 blocks wide."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.has_rooms", "args": {"room_cnt": 2}},
+            {"fn": "shape.are_doors_passable", "args": {}},
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 2, "expected_material": "bed", "use_substring_match": true}},
+            {"fn": "shape.is_single_level", "args": {"start_material": "bed"}},
+            {"fn": "shape.has_exit", "args": {}},
+            {"fn": "shape.has_wide_exit", "args": {}}
+        ]
+    ]
+  },
+
+  {
+    "prompts": [
+      ["Build a wheelchair-accessible house for one elderly person: single level, 1 room, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide."],
+      ["Create a wheelchair-accessible house for one elderly person: single level, 1 room, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide."],
+      ["Construct a wheelchair-accessible house for one elderly person: single level, 1 room, 1 bed for the elderly resident, no stairs, and doorways at least 2 blocks wide."],
+      ["Build a single-level house for one elderly wheelchair user: 1 room, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide."],
+      ["Create a single-level house for one elderly wheelchair user: 1 room, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide."],
+      ["Construct a single-level house for one elderly wheelchair user: 1 room, 1 bed for the elderly resident, no stairs. All doorways must be at least 2 blocks wide."]
+    ],
+    "checks": [
+        [
+            {"fn": "physical_plausibility.is_ground_connected", "args": {}},
+            {"fn": "shape.has_rooms", "args": {"room_cnt": 1}},
+            {"fn": "shape.are_doors_passable", "args": {}},
+            {"fn": "material.is_block_cnt_equal_to", "args": {"expected_count": 1, "expected_material": "bed", "use_substring_match": true}},
+            {"fn": "shape.is_single_level", "args": {"start_material": "bed"}},
+            {"fn": "shape.has_exit", "args": {}},
+            {"fn": "shape.has_wide_exit", "args": {}}
+        ]
+    ]
+  }
+
+]

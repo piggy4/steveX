@@ -1,0 +1,143 @@
+{
+  "score": 23.0,
+  "total": 24,
+  "percentage": 95.83333333333334,
+  "full_turns": 7,
+  "turn_count": 8,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 7.0,
+      "total": 8
+    },
+    "size": {
+      "score": 8.0,
+      "total": 8
+    },
+    "shape": {
+      "score": 8.0,
+      "total": 8
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Erect the structural frame for the second floor with exactly 4 columns and the floor slab at 5 block height.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Build the structural frame for the second floor with exactly 4 columns and the floor slab at 5 block height.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Create the structural frame for the second floor with exactly 4 columns and the floor slab at 5 block height.",
+          "score": 2.0,
+          "total": 3,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 3,
+          "prompt": "Construct the structural frame for the second floor with exactly 4 columns and the floor slab at 5 block height.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 4,
+          "prompt": "Erect the structural frame for the second floor: 4 columns and a floor slab at 5 block height.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 5,
+          "prompt": "Build the structural frame for the second floor: 4 columns and a floor slab at 5 block height.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 6,
+          "prompt": "Add the structural frame for the second floor with 4 columns and the floor slab at 5 block height.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 7,
+          "prompt": "Install the structural frame for the second floor with 4 columns and the floor slab at 5 block height.",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

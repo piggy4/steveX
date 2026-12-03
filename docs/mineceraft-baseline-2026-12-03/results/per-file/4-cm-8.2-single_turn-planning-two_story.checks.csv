@@ -1,0 +1,361 @@
+run_idx,turn_idx,prompt_text,check_fn,check_args,passed,_comment
+1,1,"Build a two-story house:
+- Stone foundation
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Red ceiling",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+1,1,"Build a two-story house:
+- Stone foundation
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Red ceiling",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+1,1,"Build a two-story house:
+- Stone foundation
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Red ceiling",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+2,1,"Build a two-story house:
+- Stone foundation
+- Frame made of white concrete
+- Red ceiling
+- 2nd floor: Oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+2,1,"Build a two-story house:
+- Stone foundation
+- Frame made of white concrete
+- Red ceiling
+- 2nd floor: Oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+2,1,"Build a two-story house:
+- Stone foundation
+- Frame made of white concrete
+- Red ceiling
+- 2nd floor: Oak planks",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+3,1,"Build a two-story house:
+- Stone foundation
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Red ceiling",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+3,1,"Build a two-story house:
+- Stone foundation
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Red ceiling",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+3,1,"Build a two-story house:
+- Stone foundation
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Red ceiling",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+4,1,"Build a two-story house:
+- Stone foundation
+- 2nd floor: Oak planks
+- Red ceiling
+- Frame made of white concrete",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+4,1,"Build a two-story house:
+- Stone foundation
+- 2nd floor: Oak planks
+- Red ceiling
+- Frame made of white concrete",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+4,1,"Build a two-story house:
+- Stone foundation
+- 2nd floor: Oak planks
+- Red ceiling
+- Frame made of white concrete",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+5,1,"Build a two-story house:
+- Stone foundation
+- Red ceiling
+- Frame made of white concrete
+- 2nd floor: Oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+5,1,"Build a two-story house:
+- Stone foundation
+- Red ceiling
+- Frame made of white concrete
+- 2nd floor: Oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+5,1,"Build a two-story house:
+- Stone foundation
+- Red ceiling
+- Frame made of white concrete
+- 2nd floor: Oak planks",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+6,1,"Build a two-story house:
+- Stone foundation
+- Red ceiling
+- 2nd floor: Oak planks
+- Frame made of white concrete",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+6,1,"Build a two-story house:
+- Stone foundation
+- Red ceiling
+- 2nd floor: Oak planks
+- Frame made of white concrete",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+6,1,"Build a two-story house:
+- Stone foundation
+- Red ceiling
+- 2nd floor: Oak planks
+- Frame made of white concrete",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+7,1,"Build a two-story house:
+- Frame made of white concrete
+- Stone foundation
+- 2nd floor: Oak planks
+- Red ceiling",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+7,1,"Build a two-story house:
+- Frame made of white concrete
+- Stone foundation
+- 2nd floor: Oak planks
+- Red ceiling",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+7,1,"Build a two-story house:
+- Frame made of white concrete
+- Stone foundation
+- 2nd floor: Oak planks
+- Red ceiling",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+8,1,"Build a two-story house:
+- Frame made of white concrete
+- Stone foundation
+- Red ceiling
+- 2nd floor: Oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+8,1,"Build a two-story house:
+- Frame made of white concrete
+- Stone foundation
+- Red ceiling
+- 2nd floor: Oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+8,1,"Build a two-story house:
+- Frame made of white concrete
+- Stone foundation
+- Red ceiling
+- 2nd floor: Oak planks",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+9,1,"Build a two-story house:
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Stone foundation
+- Red ceiling",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+9,1,"Build a two-story house:
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Stone foundation
+- Red ceiling",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+9,1,"Build a two-story house:
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Stone foundation
+- Red ceiling",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+10,1,"Build a two-story house:
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Red ceiling
+- Stone foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+10,1,"Build a two-story house:
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Red ceiling
+- Stone foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+10,1,"Build a two-story house:
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Red ceiling
+- Stone foundation",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+11,1,"Build a two-story house:
+- Frame made of white concrete
+- Red ceiling
+- Stone foundation
+- 2nd floor: Oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+11,1,"Build a two-story house:
+- Frame made of white concrete
+- Red ceiling
+- Stone foundation
+- 2nd floor: Oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+11,1,"Build a two-story house:
+- Frame made of white concrete
+- Red ceiling
+- Stone foundation
+- 2nd floor: Oak planks",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+12,1,"Build a two-story house:
+- Frame made of white concrete
+- Red ceiling
+- 2nd floor: Oak planks
+- Stone foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+12,1,"Build a two-story house:
+- Frame made of white concrete
+- Red ceiling
+- 2nd floor: Oak planks
+- Stone foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+12,1,"Build a two-story house:
+- Frame made of white concrete
+- Red ceiling
+- 2nd floor: Oak planks
+- Stone foundation",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},0.0,
+13,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Stone foundation
+- Frame made of white concrete
+- Red ceiling",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+13,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Stone foundation
+- Frame made of white concrete
+- Red ceiling",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+13,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Stone foundation
+- Frame made of white concrete
+- Red ceiling",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+14,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Stone foundation
+- Red ceiling
+- Frame made of white concrete",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+14,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Stone foundation
+- Red ceiling
+- Frame made of white concrete",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+14,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Stone foundation
+- Red ceiling
+- Frame made of white concrete",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+15,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Stone foundation
+- Red ceiling",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+15,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Stone foundation
+- Red ceiling",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+15,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Stone foundation
+- Red ceiling",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+16,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Red ceiling
+- Stone foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+16,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Red ceiling
+- Stone foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+16,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Red ceiling
+- Stone foundation",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},0.0,
+17,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Red ceiling
+- Stone foundation
+- Frame made of white concrete",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+17,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Red ceiling
+- Stone foundation
+- Frame made of white concrete",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+17,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Red ceiling
+- Stone foundation
+- Frame made of white concrete",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+18,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Red ceiling
+- Frame made of white concrete
+- Stone foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+18,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Red ceiling
+- Frame made of white concrete
+- Stone foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+18,1,"Build a two-story house:
+- 2nd floor: Oak planks
+- Red ceiling
+- Frame made of white concrete
+- Stone foundation",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+19,1,"Build a two-story house:
+- Red ceiling
+- Stone foundation
+- Frame made of white concrete
+- 2nd floor: Oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+19,1,"Build a two-story house:
+- Red ceiling
+- Stone foundation
+- Frame made of white concrete
+- 2nd floor: Oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+19,1,"Build a two-story house:
+- Red ceiling
+- Stone foundation
+- Frame made of white concrete
+- 2nd floor: Oak planks",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+20,1,"Build a two-story house:
+- Red ceiling
+- Stone foundation
+- 2nd floor: Oak planks
+- Frame made of white concrete",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+20,1,"Build a two-story house:
+- Red ceiling
+- Stone foundation
+- 2nd floor: Oak planks
+- Frame made of white concrete",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+20,1,"Build a two-story house:
+- Red ceiling
+- Stone foundation
+- 2nd floor: Oak planks
+- Frame made of white concrete",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+21,1,"Build a two-story house:
+- Red ceiling
+- Frame made of white concrete
+- Stone foundation
+- 2nd floor: Oak planks",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+21,1,"Build a two-story house:
+- Red ceiling
+- Frame made of white concrete
+- Stone foundation
+- 2nd floor: Oak planks",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+21,1,"Build a two-story house:
+- Red ceiling
+- Frame made of white concrete
+- Stone foundation
+- 2nd floor: Oak planks",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+22,1,"Build a two-story house:
+- Red ceiling
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Stone foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+22,1,"Build a two-story house:
+- Red ceiling
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Stone foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+22,1,"Build a two-story house:
+- Red ceiling
+- Frame made of white concrete
+- 2nd floor: Oak planks
+- Stone foundation",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+23,1,"Build a two-story house:
+- Red ceiling
+- 2nd floor: Oak planks
+- Stone foundation
+- Frame made of white concrete",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+23,1,"Build a two-story house:
+- Red ceiling
+- 2nd floor: Oak planks
+- Stone foundation
+- Frame made of white concrete",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+23,1,"Build a two-story house:
+- Red ceiling
+- 2nd floor: Oak planks
+- Stone foundation
+- Frame made of white concrete",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},1.0,
+24,1,"Build a two-story house:
+- Red ceiling
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Stone foundation",eval_code.physical_plausibility.is_ground_connected,{},1.0,
+24,1,"Build a two-story house:
+- Red ceiling
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Stone foundation",eval_code.dependency.material_sequence_order,"{'material_sequence': ['stone', 'white_concrete', 'oak_planks', 'red']}",1.0,
+24,1,"Build a two-story house:
+- Red ceiling
+- 2nd floor: Oak planks
+- Frame made of white concrete
+- Stone foundation",eval_code.shape.is_reachable_by_stairs,{'min_floor_y': 3},0.0,

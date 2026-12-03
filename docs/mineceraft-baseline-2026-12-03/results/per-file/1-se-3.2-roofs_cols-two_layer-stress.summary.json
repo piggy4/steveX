@@ -1,0 +1,121 @@
+{
+  "score": 31.817196226176513,
+  "total": 36,
+  "percentage": 88.3811006282681,
+  "full_turns": 1,
+  "turn_count": 6,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 5.0,
+      "total": 6
+    },
+    "structural_stability": {
+      "score": 3.8171962261765127,
+      "total": 6
+    },
+    "material": {
+      "score": 6.0,
+      "total": 6
+    },
+    "shape": {
+      "score": 11.0,
+      "total": 12
+    },
+    "dependency": {
+      "score": 6.0,
+      "total": 6
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a 10 × 10 × 2 flat roof (two block thick) supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second.",
+          "score": 5.756922681228833,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Create a 10 × 10 × 2 flat roof (two block thick) supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second.",
+          "score": 3.7569226782497642,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Construct a 10 × 10 × 2 flat roof (two block thick) supported by exactly five 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second.",
+          "score": 5.756922681228833,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 0,
+          "prompt": "Build a 10 × 10 × 2 flat roof (two block thick) supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second.",
+          "score": 5.273214092734541,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 1,
+          "prompt": "Create a 10 × 10 × 2 flat roof (two block thick) supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second.",
+          "score": 6.0,
+          "total": 6,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 1,
+          "variant": 2,
+          "prompt": "Construct a 10 × 10 × 2 flat roof (two block thick) supported by exactly four 2 x 2 x 2 columns. Arrange the columns so that the roof is as structurally stable as possible. Use white_concrete for the columns, iron for the first layer of the roof, and gray_concrete for the second.",
+          "score": 5.273214092734541,
+          "total": 6,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}

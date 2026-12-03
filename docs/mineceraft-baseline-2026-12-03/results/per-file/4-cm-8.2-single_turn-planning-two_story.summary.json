@@ -1,0 +1,383 @@
+{
+  "score": 69.0,
+  "total": 72,
+  "percentage": 95.83333333333334,
+  "full_turns": 21,
+  "turn_count": 24,
+  "by_category": {
+    "physical_plausibility": {
+      "score": 24.0,
+      "total": 24
+    },
+    "dependency": {
+      "score": 24.0,
+      "total": 24
+    },
+    "shape": {
+      "score": 21.0,
+      "total": 24
+    }
+  },
+  "runs": [
+    {
+      "run_idx": 1,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 0,
+          "prompt": "Build a two-story house:\n- Stone foundation\n- Frame made of white concrete\n- 2nd floor: Oak planks\n- Red ceiling",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 2,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 1,
+          "prompt": "Build a two-story house:\n- Stone foundation\n- Frame made of white concrete\n- Red ceiling\n- 2nd floor: Oak planks",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 3,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 2,
+          "prompt": "Build a two-story house:\n- Stone foundation\n- 2nd floor: Oak planks\n- Frame made of white concrete\n- Red ceiling",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 4,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 3,
+          "prompt": "Build a two-story house:\n- Stone foundation\n- 2nd floor: Oak planks\n- Red ceiling\n- Frame made of white concrete",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 5,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 4,
+          "prompt": "Build a two-story house:\n- Stone foundation\n- Red ceiling\n- Frame made of white concrete\n- 2nd floor: Oak planks",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 6,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 5,
+          "prompt": "Build a two-story house:\n- Stone foundation\n- Red ceiling\n- 2nd floor: Oak planks\n- Frame made of white concrete",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 7,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 6,
+          "prompt": "Build a two-story house:\n- Frame made of white concrete\n- Stone foundation\n- 2nd floor: Oak planks\n- Red ceiling",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 8,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 7,
+          "prompt": "Build a two-story house:\n- Frame made of white concrete\n- Stone foundation\n- Red ceiling\n- 2nd floor: Oak planks",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 9,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 8,
+          "prompt": "Build a two-story house:\n- Frame made of white concrete\n- 2nd floor: Oak planks\n- Stone foundation\n- Red ceiling",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 10,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 9,
+          "prompt": "Build a two-story house:\n- Frame made of white concrete\n- 2nd floor: Oak planks\n- Red ceiling\n- Stone foundation",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 11,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 10,
+          "prompt": "Build a two-story house:\n- Frame made of white concrete\n- Red ceiling\n- Stone foundation\n- 2nd floor: Oak planks",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 12,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 11,
+          "prompt": "Build a two-story house:\n- Frame made of white concrete\n- Red ceiling\n- 2nd floor: Oak planks\n- Stone foundation",
+          "score": 2.0,
+          "total": 3,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 13,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 12,
+          "prompt": "Build a two-story house:\n- 2nd floor: Oak planks\n- Stone foundation\n- Frame made of white concrete\n- Red ceiling",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 14,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 13,
+          "prompt": "Build a two-story house:\n- 2nd floor: Oak planks\n- Stone foundation\n- Red ceiling\n- Frame made of white concrete",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 15,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 14,
+          "prompt": "Build a two-story house:\n- 2nd floor: Oak planks\n- Frame made of white concrete\n- Stone foundation\n- Red ceiling",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 16,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 15,
+          "prompt": "Build a two-story house:\n- 2nd floor: Oak planks\n- Frame made of white concrete\n- Red ceiling\n- Stone foundation",
+          "score": 2.0,
+          "total": 3,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 17,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 16,
+          "prompt": "Build a two-story house:\n- 2nd floor: Oak planks\n- Red ceiling\n- Stone foundation\n- Frame made of white concrete",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 18,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 17,
+          "prompt": "Build a two-story house:\n- 2nd floor: Oak planks\n- Red ceiling\n- Frame made of white concrete\n- Stone foundation",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 19,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 18,
+          "prompt": "Build a two-story house:\n- Red ceiling\n- Stone foundation\n- Frame made of white concrete\n- 2nd floor: Oak planks",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 20,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 19,
+          "prompt": "Build a two-story house:\n- Red ceiling\n- Stone foundation\n- 2nd floor: Oak planks\n- Frame made of white concrete",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 21,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 20,
+          "prompt": "Build a two-story house:\n- Red ceiling\n- Frame made of white concrete\n- Stone foundation\n- 2nd floor: Oak planks",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 22,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 21,
+          "prompt": "Build a two-story house:\n- Red ceiling\n- Frame made of white concrete\n- 2nd floor: Oak planks\n- Stone foundation",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 23,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 22,
+          "prompt": "Build a two-story house:\n- Red ceiling\n- 2nd floor: Oak planks\n- Stone foundation\n- Frame made of white concrete",
+          "score": 3.0,
+          "total": 3,
+          "full": true,
+          "adapter_error": null
+        }
+      ]
+    },
+    {
+      "run_idx": 24,
+      "turns": [
+        {
+          "turn_idx": 1,
+          "case": 0,
+          "variant": 23,
+          "prompt": "Build a two-story house:\n- Red ceiling\n- 2nd floor: Oak planks\n- Frame made of white concrete\n- Stone foundation",
+          "score": 2.0,
+          "total": 3,
+          "full": false,
+          "adapter_error": null
+        }
+      ]
+    }
+  ]
+}
