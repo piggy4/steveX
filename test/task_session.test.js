@@ -56,7 +56,7 @@ test('continue keeps task ID, history and budgets; repeated queries are metrics,
   assert.equal(first.task.status, 'paused')
   const second = await f.brain.controlTask('continue', { taskId: first.task.id })
   assert.equal(second.task.id, first.task.id)
-  assert.match(f.calls[1][1].content, /inventory slots ->/)
+  assert.match(f.calls[1][1].content, /"command":"inventory slots"/)
   assert.equal(second.task.calls, 2)
   assert.equal(second.task.metrics.repeatedQueries, 1)
   assert.equal(second.task.status, 'budget_exhausted')

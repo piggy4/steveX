@@ -28,7 +28,7 @@ test('goto rejects nonfinite coordinates before accessing the pathfinder', async
   }
   let goal
   const agent = { movements: {}, bot: { entity: { position: { x: -0.001, y: -59.5, z: 12.999 } },
-    pathfinder: { setMovements(){}, setGoal(){}, goto: async value => { goal = value } } } }
+    pathfinder: { setMovements(){}, setGoal(){}, goto: async value => { goal = value; agent.bot.entity.position.y = value.y } } } }
   const result = await goto.handler(agent.bot, ['-0.001', '-59.5', '12.999'], agent)
   assert.equal(result.ok, true)
   assert.deepEqual([goal.x, goal.y, goal.z], [-1, -60, 12])
@@ -81,18 +81,50 @@ test('goto disables digging by default and scopes allow-dig to one path, includi
   assert.deepEqual(movements,original)
 })
 
-test('goto collision preflight only applies to allow-dig and defers a bottom slab', async()=>{
-  let calls=0,height=1
+test('goto reports blocked goals in every mode but leaves ambiguous shapes and no-path failures to the pathfinder', async()=>{
+  let calls=0,height=1,noPath=false
   const bot={entity:{position:{x:1,y:64,z:1}},
     blockAt:({y})=>({shapes:y===64?[[0,0,0,1,height,1]]:[]}),
-    pathfinder:{setGoal(){},setMovements(){},async goto(){calls++}}}
+    pathfinder:{setGoal(){},setMovements(){},async goto(){
+      calls++
+      if(noPath)throw Object.assign(new Error('No path'),{name:'NoPath'})
+    }}}
   const agent={bot,movements:{}}
-  assert.equal((await goto.handler(bot,['1','64','1','allow-dig'],agent)).errorCode,'DESTINATION_BLOCKED')
+  for(const flags of [[],['allow-dig'],['allow-place'],['allow-dig','allow-place']]){
+    const result=await goto.handler(bot,['1.2','64.3','1.2',...flags],agent)
+    assert.equal(result.errorCode,'DESTINATION_BLOCKED')
+    assert.deepEqual(result.target,{x:1,y:64,z:1})
+  }
   assert.equal(calls,0)
-  assert.equal((await goto.handler(bot,['1','64','1'],agent)).ok,true)
   height=.5
+  assert.equal((await goto.handler(bot,['1','64','1'],agent)).ok,true)
   assert.equal((await goto.handler(bot,['1','64','1','allow-dig'],agent)).ok,true)
-  assert.equal(calls,2)
+  noPath=true
+  assert.equal((await goto.handler(bot,['1','64','1'],agent)).errorCode,'PATH_NOT_FOUND')
+  assert.equal(calls,3)
+})
+
+test('goto distinguishes exact arrival from partial support and reports the last position on path failure', async () => {
+  for(const [blockY,top,onGround,arrival] of [
+    [-61,1,true,'exact'],[-61,1/16,true,'partial_support'],[-60,15/16,true,'partial_support'],
+    [-62,1,true,undefined],[-60,1,true,undefined],[-61,1/16,false,undefined],[-61,1,false,undefined]
+  ]){
+    const bot={entity:{position:{x:0,y:-60,z:0},onGround},
+      blockAt:({y})=>({shapes:y===blockY?[[0,0,0,1,top,1]]:[]}),
+      pathfinder:{setGoal(){},setMovements(){},async goto(){bot.entity.position={x:1.5,y:blockY+top,z:1.5}}}}
+    const result=await goto.handler(bot,['1','-60','1'],{bot,movements:{}})
+    assert.equal(result.arrival,arrival)
+    assert.equal(result.ok,!!arrival)
+  }
+  const bot={entity:{position:{x:0,y:-60,z:0}},
+    pathfinder:{setGoal(){},setMovements(){},async goto(){
+      bot.entity.position={x:0.7,y:-60,z:0.5}
+      throw Object.assign(new Error('No path'),{name:'NoPath'})
+    }}}
+  const result=await goto.handler(bot,['1','-60','1'],{bot,movements:{}})
+  assert.equal(result.errorCode,'PATH_NOT_FOUND')
+  assert.deepEqual(result.position,{x:0.7,y:-60,z:0.5})
+  assert.deepEqual(result.target,{x:1,y:-60,z:1})
 })
 
 test('attack requires an explicit target before game access', async () => {

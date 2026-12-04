@@ -16,7 +16,7 @@ Object.assign(contracts, {
   slotinfo:{usage:'slotinfo <ref>',min:1,fields:[field('slot',slotReference,'a typed slot reference')]},
   fish: {usage:'fish',min:0,fields:[]},
   attack: {usage:'attack <entityName|id>',min:1,fields:[field('target',()=>true,'entity name fragment or exact numeric id')]},
-  collect: {usage:'collect [entityId]',min:0,fields:[field('entityId',integer(0),'nonnegative entity id')]},
+  collect: {usage:'collect [item <itemName>]',min:0,fields:[enumField('mode',['item']),field('itemName',registryName,'exact item name')]},
   slotclick: {usage:'slotclick <ref> [left|right|shift-left]',min:1,fields:[field('slot',slotReference,'a typed slot reference'),enumField('button',['left','right','shift-left'])]},
   moveslot: {usage:'moveslot <sourceRef> <destRef> [count]',min:2,fields:[field('source',slotReference,'a typed slot reference'),field('destination',slotReference,'a typed slot reference'),field('count',integer(1,64),'item count 1..64')]},
   putaway: {usage:'putaway <ref>',min:1,fields:[field('slot',slotReference,'a typed slot reference')]},
@@ -66,6 +66,7 @@ function invalid(name, message, argument) {
     ...(name === 'craft' ? { phase:'preflight', effect:'none', completedExecutions:0, producedCount:0 } : {}) })
 }
 function validateArguments(name, args) {
+  if(name==='collect' && args?.length===1) return invalid(name,'Use collect or collect item <itemName>')
   if(name==='drop'){
     const parsed = require('./drop_input').splitDrop(args)
     if (!parsed) return invalid(name,'Expected item or slot, optional count, and optional to <player>')

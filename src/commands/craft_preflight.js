@@ -24,10 +24,10 @@ function diagnoseCraft(bot, item, times, mode, table, hasRoom, recipeIndex) {
   const chosen = recipeIndex === undefined ? indexed : indexed.filter(c => c.index === recipeIndex)
   const supported = chosen.filter(({ recipe: r }) => r.delta.filter(d => d.id === item.id).reduce((n, d) => n + d.count, 0) === r.result.count)
   const target = { item: item.name, requestedExecutions: times, station: mode, ...(recipeIndex === undefined ? {} : { recipeIndex }) }
-  const failure = (code, message) => {
+  const failure = (code, message, suggestCatalog = true) => {
     const nextQuery = `recipes ${item.name}`
-    const output = `Cannot craft ${item.name} (${times} executions): ${message}. Nothing crafted. Catalog query: ${nextQuery}. Only current backpack and workstation execution conditions were checked, not resources elsewhere.`
-    return { ok: false, errorCode: code, error: output, output, nextQuery, target, phase: 'preflight', effect: 'none', completedExecutions: 0, producedCount: 0, changes: [], evidence: ['server-inventory-snapshot', 'recipe-catalog'],
+    const output = `Cannot craft ${item.name} (${times} executions): ${message}. Nothing crafted.${suggestCatalog ? ` Catalog query: ${nextQuery}.` : ''} Only current backpack and workstation execution conditions were checked, not resources elsewhere.`
+    return { ok: false, errorCode: code, error: output, output, ...(suggestCatalog ? {nextQuery} : {}), target, phase: 'preflight', effect: 'none', completedExecutions: 0, producedCount: 0, changes: [], evidence: ['server-inventory-snapshot', 'recipe-catalog'],
       workbench: { checked: mode !== 'hand', available: mode === 'hand' ? null : !!table } }
   }
   if (!all.length) return { failure: failure('NO_CRAFTING_RECIPE', 'no crafting recipe in this client catalog') }
@@ -49,6 +49,9 @@ function diagnoseCraft(bot, item, times, mode, table, hasRoom, recipeIndex) {
   const selected = fitting[0]
   if (selected) return { recipe: selected.recipe, recipeIndex: selected.index, table: mode === 'table' || selected.recipe.requiresTable ? table : null }
   if (ready.length) return { failure: failure('INVENTORY_FULL', 'applicable recipes have insufficient backpack capacity') }
+  if (mode !== 'hand' && !table && eligible.some(c => c.recipe.requiresTable && c.missing.length === 0)) {
+    return { failure: failure('WORKBENCH_UNREACHABLE', 'backpack has enough ingredients for a table recipe, but no crafting table is within reach', false) }
+  }
   return { failure: { ...failure('RECIPE_QUERY_REQUIRED', 'no applicable recipe is currently executable from the backpack and requested workstation mode'),
     ...(recipeIndex === undefined ? { availableRecipes: [], availabilitySource: 'current-backpack-workstation-and-capacity', quantitiesPerExecution: true } : {}) } }
 }
