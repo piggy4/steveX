@@ -1,6 +1,9 @@
 const { Vec3 } = require('vec3')
 
-const supportedVersion = '1.19.4'
+// Versions whose throw and item physics match the model below (same Player.drop velocity, 40-tick pickup delay,
+// gravity, drag and ground friction in the 1.19.4 and 1.21.11 sources) and that passed the live pickup check
+// in scripts/drop-assist-live.js.
+const supportedVersions = new Set(['1.19.4', '1.21.1'])
 const floors = new Set(['stone', 'smooth_stone', 'andesite', 'polished_andesite', 'cobblestone', 'dirt', 'grass_block'])
 const air = new Set(['air', 'cave_air', 'void_air'])
 const radius = 0.125
@@ -10,7 +13,7 @@ const standingWidth = 0.6
 const pickupWidth = standingWidth / 2 + radius + 1
 const pickupMargin = 0.04
 
-// Player.drop and ItemEntity.tick, Java 1.19.4. Only the dry, flat-floor
+// Player.drop and ItemEntity.tick, Java 1.19.4 (unchanged through 1.21.11). Only the dry, flat-floor
 // branch is modeled; unsupported cells invalidate a candidate.
 function simulateThrow(origin, target, yaw, pitch, sample, cellSupported) {
   const [jx, jy, jz] = sample
@@ -56,7 +59,7 @@ for (let direction = 0; direction < 8; direction++) {
 
 function findThrowAim(bot, sender, target) {
   const origin = sender.position, destination = target.position
-  if (bot.version !== supportedVersion || !sender.onGround || bot.getControlState?.('sneak') ||
+  if (!supportedVersions.has(bot.version) || !sender.onGround || bot.getControlState?.('sneak') ||
       (sender.eyeHeight !== undefined && Math.abs(sender.eyeHeight - 1.62) > 0.01) || !Number.isInteger(origin.y) ||
       Math.abs(destination.y - origin.y) > 0.05 || origin.distanceTo(destination) > 6) return null
   const cache = new Map()
@@ -84,4 +87,4 @@ function findThrowAim(bot, sender, target) {
   return best
 }
 
-module.exports = { supportedVersion, simulateThrow, findThrowAim }
+module.exports = { supportedVersions, simulateThrow, findThrowAim }

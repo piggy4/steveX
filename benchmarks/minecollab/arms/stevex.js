@@ -33,7 +33,8 @@ function agentConfig(config, name) {
     llm: { provider: 'OpenCode Go', apiKeyEnv: API_KEY_ENV, model: config.llm.model, baseUrl: config.llm.chatCompletionsUrl,
       sessionHeader: config.llm.sessionHeader, headers: { 'User-Agent': config.llm.userAgent }, timeoutMs: config.stevex.llmTimeoutMs },
     // Assisted `drop ... to <player>` is on, following upstream's default (dc196036); stated explicitly so a
-    // future upstream default flip cannot silently change the arm.
+    // future upstream default flip cannot silently change the arm. Upstream validated it on 1.19.4 only; the
+    // version gate was widened to 1.21.1 after scripts/drop-assist-live.js passed on MineCollab's server.jar.
     brain: { allowAssistedDrop: true },
   }
 }
