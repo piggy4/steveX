@@ -46,8 +46,8 @@ function dropAction(name) {
     let throwAim
     if (recipient) {
       if (requested > item.count) return failure('DROP_ASSIST_SINGLE_STACK_REQUIRED', 'Assisted throw must use one stack')
-      const { supportedVersion, findThrowAim } = require('./drop_trajectory')
-      if (bot.version !== supportedVersion) return failure('DROP_ASSIST_UNSUPPORTED_VERSION', `Assisted throw requires Minecraft ${supportedVersion}`)
+      const { supportedVersions, findThrowAim } = require('./drop_trajectory')
+      if (!supportedVersions.has(bot.version)) return failure('DROP_ASSIST_UNSUPPORTED_VERSION', `Assisted throw requires Minecraft ${[...supportedVersions].join(' or ')}`)
       const player = Object.values(bot.players ?? {}).find(p => p.username?.toLowerCase() === recipient.toLowerCase())
       const target = player?.entity
       if (!target?.position || target.id === bot.entity?.id) return failure('DROP_RECIPIENT_UNAVAILABLE', 'Recipient must be a different loaded player')

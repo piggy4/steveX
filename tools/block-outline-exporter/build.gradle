@@ -1,0 +1,70 @@
+// Offline exporter of vanilla block outlines (BlockState.getShape) for obfuscated Java Edition versions.
+// Inputs (nothing is downloaded from Mojang):
+//   - the official bundler server.jar of the version (holds the server classes and every library);
+//   - Mojang's server mappings, saved as mappings/<version>_server_mappings.txt (not redistributable: git-ignored).
+// Run from vendor/stevex-test-template-1.21.11 (its wrapper; gradlew.bat cannot handle "(" in the path, use sh):
+//   sh ./gradlew -p ../../tools/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.21.1
+//   sh ./gradlew -p ../../tools/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.19.4 -Pserver_jar=<path to 1.19.4 server.jar>
+// The exporter source is shared with the 1.21.11 workspace (vendor/stevex-test-template-1.21.11/src/outlineExport).
+plugins { id 'java' }
+
+def mc = project.minecraft_version
+def defaultServerJars = [
+	'1.21.1': '../../benchmarks/minecollab/server/server.jar',
+]
+def serverJar = file(project.findProperty('server_jar') ?: defaultServerJars[mc] ?: "server_jar not set for ${mc}")
+def mappingsFile = file(project.findProperty('mappings') ?: "mappings/${mc}_server_mappings.txt")
+layout.buildDirectory = file("build/${mc}")
+def bundleDir = layout.buildDirectory.dir('bundle').get().asFile
+def remappedJar = layout.buildDirectory.file("server-${mc}-mojmap.jar").get().asFile
+
+repositories {
+	maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+	maven { url = 'https://maven.aliyun.com/repository/public' }
+	mavenCentral()
+}
+
+sourceSets {
+	remap {}
+	main { java.srcDirs = ['../../vendor/stevex-test-template-1.21.11/src/outlineExport/java'] }
+}
+
+dependencies {
+	remapImplementation 'net.fabricmc:tiny-remapper:0.11.1'
+	remapImplementation 'net.fabricmc:mapping-io:0.7.1'
+	implementation files(remappedJar).builtBy('remapServer')
+	implementation fileTree(dir: new File(bundleDir, 'META-INF/libraries'), include: '**/*.jar')
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 17 }
+
+tasks.register('extractServer', Copy) {
+	doFirst {
+		if (!serverJar.isFile()) throw new GradleException("Missing bundler server jar: ${serverJar}")
+		if (!mappingsFile.isFile()) throw new GradleException("Missing Mojang server mappings: ${mappingsFile}")
+	}
+	from(zipTree(serverJar)) { include 'META-INF/versions/**', 'META-INF/libraries/**', 'version.json' }
+	into bundleDir
+}
+
+tasks.register('remapServer', JavaExec) {
+	dependsOn extractServer
+	inputs.file(mappingsFile)
+	outputs.file(remappedJar)
+	classpath = sourceSets.remap.runtimeClasspath
+	mainClass = 'com.example.tools.RemapServer'
+	doFirst {
+		args new File(bundleDir, "META-INF/versions/${mc}/server-${mc}.jar").absolutePath, mappingsFile.absolutePath,
+			remappedJar.absolutePath, new File(bundleDir, 'META-INF/libraries').absolutePath
+	}
+}
+compileJava.dependsOn remapServer
+
+tasks.register('exportBlockOutlines', JavaExec) {
+	dependsOn classes
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'com.example.tools.ExportBlockOutlines'
+	workingDir = layout.buildDirectory.dir('run').get().asFile
+	doFirst { workingDir.mkdirs() }
+	args file("../../src/data/block-outlines-${mc}.json").absolutePath
+}

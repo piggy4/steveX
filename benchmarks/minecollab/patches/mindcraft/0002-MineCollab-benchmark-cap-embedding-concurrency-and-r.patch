@@ -1,0 +1,81 @@
+From 4a4ed633b27a18b2c5dbe1a19a9b1e31fe9fef1d Mon Sep 17 00:00:00 2001
+From: benchmark <benchmark@local>
+Date: Wed, 2 Dec 2026 19:32:56 -0800
+Subject: [PATCH 2/4] MineCollab benchmark: cap embedding concurrency and retry
+ transient failures
+
+---
+ src/models/gpt.js | 48 +++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 36 insertions(+), 12 deletions(-)
+
+diff --git a/src/models/gpt.js b/src/models/gpt.js
+index 184dc2d..90071a0 100644
+--- a/src/models/gpt.js
++++ b/src/models/gpt.js
+@@ -19,6 +19,13 @@ function logUsage(extra, record) {
+     catch (err) { console.error('Usage log failed:', err.message); }
+ }
+ 
++// Process-wide limit on concurrent embedding requests (benchmark mode only).
++const embedSlots = {
++    free: 4, waiting: [],
++    acquire() { if (this.free > 0) { this.free--; return Promise.resolve(); } return new Promise(r => this.waiting.push(r)); },
++    release() { const next = this.waiting.shift(); if (next) next(); else this.free++; },
++};
++
+ export class GPT {
+     static prefix = 'openai';
+     constructor(model_name, url, params) {
+@@ -138,20 +145,37 @@ export class GPT {
+     async embed(text) {
+         if (text.length > 8191)
+             text = text.slice(0, 8191);
++        const request = () => this.openai.embeddings.create({
++            model: this.model_name || "text-embedding-3-small",
++            input: text,
++            encoding_format: "float",
++        });
++        if (!this.benchmark) return (await request()).data[0].embedding;
++
++        // [MineCollab benchmark patch] Examples.load() embeds ~130 examples at once and drops the whole
++        // agent to word-overlap retrieval if a single request fails. Bursts of that size get connection
++        // resets from the provider, so in benchmark mode cap concurrency and retry transient failures;
++        // retrieval semantics are unchanged.
+         const started = Date.now();
+-        let embedding;
+-        try {
+-            embedding = await this.openai.embeddings.create({
+-                model: this.model_name || "text-embedding-3-small",
+-                input: text,
+-                encoding_format: "float",
+-            });
+-        } catch (err) {
+-            logUsage(this.benchmark, { kind: 'embed', model: this.model_name, ok: false, ms: Date.now() - started, status: err.status ?? null, error: String(err.message).slice(0, 300) });
+-            throw err;
++        let attempts = 0;
++        for (;;) {
++            attempts++;
++            await embedSlots.acquire();
++            try {
++                const embedding = await request();
++                logUsage(this.benchmark, { kind: 'embed', model: this.model_name, ok: true, ms: Date.now() - started, attempts, usage: embedding.usage ?? null });
++                return embedding.data[0].embedding;
++            } catch (err) {
++                const transient = err.status == null || err.status === 429 || err.status >= 500;
++                if (!transient || attempts >= 6) {
++                    logUsage(this.benchmark, { kind: 'embed', model: this.model_name, ok: false, ms: Date.now() - started, attempts, status: err.status ?? null, error: String(err.message).slice(0, 300) });
++                    throw err;
++                }
++            } finally {
++                embedSlots.release();
++            }
++            await new Promise(resolve => setTimeout(resolve, 500 * 2 ** (attempts - 1)));
+         }
+-        logUsage(this.benchmark, { kind: 'embed', model: this.model_name, ok: true, ms: Date.now() - started, usage: embedding.usage ?? null });
+-        return embedding.data[0].embedding;
+     }
+ 
+ }
+-- 
+2.50.1.windows.1
+

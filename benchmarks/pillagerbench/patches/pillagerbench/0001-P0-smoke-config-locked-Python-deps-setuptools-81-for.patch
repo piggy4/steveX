@@ -1,0 +1,210 @@
+From 270f821d60c612728efc1684ea311299982bb968 Mon Sep 17 00:00:00 2001
+From: zzq216 <zzq216@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 23:18:20 -0800
+Subject: [PATCH 1/3] P0: smoke config, locked Python deps (setuptools<81 for
+ pkg_resources)
+
+---
+ .gitignore            |   1 +
+ configs/p0_smoke.yaml |  28 ++++++++
+ requirements.lock     | 144 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 173 insertions(+)
+ create mode 100644 configs/p0_smoke.yaml
+ create mode 100644 requirements.lock
+
+diff --git a/.gitignore b/.gitignore
+index 0362d16..4a907ed 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -8,3 +8,4 @@ logs/
+ ckpt*/
+ bench/mc_server/server/
+ voyager/env/mineflayer/mineflayer-collectblock/lib/
++api_keys.py
+diff --git a/configs/p0_smoke.yaml b/configs/p0_smoke.yaml
+new file mode 100644
+index 0000000..943b268
+--- /dev/null
++++ b/configs/p0_smoke.yaml
+@@ -0,0 +1,28 @@
++defaults:
++  - _self_
++  - agents:
++    - tacticrafter
++
++mc_port: 49172
++server_port: 3000
++env_wait_ticks: 80
++
++scenarios:
++  - name: Mushroom War
++    agent: do_nothing
++    opponents: [mushroom_war_balanced]
++    num_episodes: 1
++    kwargs:
++      episode_timeout: 120
++  - name: Dash and Dine
++    agent: do_nothing
++    opponents: [dash_and_dine_berries]
++    num_episodes: 1
++    kwargs:
++      episode_timeout: 120
++
++hydra:
++  job:
++    chdir: True
++  run:
++    dir: ./logs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+diff --git a/requirements.lock b/requirements.lock
+new file mode 100644
+index 0000000..052fb07
+--- /dev/null
++++ b/requirements.lock
+@@ -0,0 +1,144 @@
++aiohappyeyeballs==2.7.1
++aiohttp==3.14.5
++aiohttp-retry==2.9.1
++aiosignal==1.4.0
++annotated-doc==0.0.6
++annotated-types==0.8.0
++antlr4-python3-runtime==4.9.3
++anyio==4.16.0
++async-timeout==4.0.3
++attrs==26.1.0
++bcrypt==5.1.0
++build==1.6.1
++cchardet==2.1.7
++certifi==2026.11.20
++chardet==7.7.0
++charset-normalizer==3.5.3
++chromadb==1.5.9
++click==8.5.1
++cloudpickle==3.1.3
++colorama==0.4.6
++coloredlogs==15.0.1
++contourpy==1.3.2
++cycler==0.12.1
++dataclasses-json==0.6.7
++distro==1.9.0
++durationpy==0.12
++exceptiongroup==1.3.2
++farama-notifications==0.0.6
++filelock==4.1.0
++flatbuffers==25.12.19
++fonttools==4.65.0
++frozenlist==1.8.0
++fsspec==2026.9.0
++googleapis-common-protos==1.76.0
++greenlet==3.5.6
++grpcio==1.86.0
++gymnasium==1.4.0
++h11==0.16.0
++hf-xet==1.8.0
++httpcore==1.0.9
++httpcore2==2.14.0
++httptools==0.9.0
++httpx==0.29.0
++httpx-sse==0.4.3
++httpx2==2.14.0
++huggingface-hub==2.5.0
++humanfriendly==10.0
++hydra-core==1.3.8
++idna==3.20
++importlib-resources==7.1.0
++javascript==1!1.2.6
++jiter==0.18.0
++jsonpatch==1.46
++jsonpointer==3.12
++jsonschema==4.26.0
++jsonschema-specifications==2025.9.1
++kiwisolver==1.5.1
++kubernetes==37.0.3
++langchain==0.3.30
++langchain-chroma==0.2.6
++langchain-community==0.3.31
++langchain-core==0.3.86
++langchain-deepseek-official==0.1.0.post1
++langchain-ollama==0.3.10
++langchain-openai==0.3.35
++langchain-text-splitters==0.3.11
++langsmith==0.14.17
++markdown-it-py==4.3.0
++marshmallow==3.26.2
++matplotlib==3.10.9
++mdurl==0.1.2
++minecraft-launcher-lib==8.0
++mmh3==5.3.1
++mpmath==1.3.0
++multidict==7.1.0
++mypy-extensions==1.2.0
++numpy==2.2.6
++oauthlib==4.0.1
++ollama==0.6.4
++omegaconf==2.3.1
++onnxruntime==1.23.2
++openai==2.54.0
++opentelemetry-api==1.45.3
++opentelemetry-exporter-otlp-common==0.66b3
++opentelemetry-exporter-otlp-proto-common==1.45.3
++opentelemetry-exporter-otlp-proto-grpc==1.45.3
++opentelemetry-proto==1.45.3
++opentelemetry-sdk==1.45.3
++opentelemetry-semantic-conventions==0.66b3
++orjson==3.13.0
++overrides==7.7.0
++packaging==25.0
++pandas==2.3.3
++pillow==12.3.0
++propcache==0.5.4
++protobuf==7.36.2
++psutil==7.2.2
++pybase64==1.5.2
++pydantic==2.14.4
++pydantic-core==2.50.5
++pydantic-settings==2.15.0
++pygments==2.21.0
++pyparsing==3.3.3
++pypika==0.51.1
++pyproject-hooks==1.3.3
++pyreadline3==3.5.6
++python-dateutil==3.0.0
++python-dotenv==1.2.4
++pytz==2026.6
++pyyaml==6.0.4
++referencing==0.37.0
++regex==2026.9.29
++requests==2.34.2
++requests-oauthlib==2.0.0
++requests-toolbelt==1.0.0
++rich==15.0.0
++rpds-py==0.30.0
++scipy==1.15.3
++setuptools==80.10.2
++shellingham==1.5.4
++six==1.17.0
++sniffio==1.3.1
++sqlalchemy==2.0.58
++sympy==1.14.0
++tenacity==9.2.1
++tiktoken==0.14.0
++tokenizers==0.23.3
++tomli==2.5.0
++tqdm==4.70.1
++truststore==0.10.5
++typer==0.29.1
++typing-extensions==4.16.0
++typing-inspect==0.9.0
++typing-inspection==0.4.5
++tzdata==2026.6
++urllib3==2.8.0
++uuid-utils==0.20.0
++uvicorn==0.54.0
++watchfiles==1.3.0
++websocket-client==1.9.2
++websockets==16.1.1
++xxhash==4.1.0
++yarl==1.25.1
++zstandard==0.25.0
+-- 
+2.50.1.windows.1
+

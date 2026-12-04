@@ -14,7 +14,7 @@
         "apiKey": "",
         "model": "deepseek-v4-flash",
         "baseUrl": "https://api.deepseek.com/v1/chat/completions",
-        "timeoutMs": 20000
+        "timeoutMs": 1200000
       }
     }
   ],

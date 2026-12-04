@@ -1,0 +1,29 @@
+From a5469d479592a1718942effe42327471e68d7ec6 Mon Sep 17 00:00:00 2001
+From: local <local@localhost>
+Date: Wed, 2 Dec 2026 21:32:40 -0800
+Subject: [PATCH 4/4] MineCollab benchmark: deliver the opening conversation
+ (agent names), label usage records by agent
+
+---
+ src/agent/tasks/tasks.js | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/agent/tasks/tasks.js b/src/agent/tasks/tasks.js
+index c5e4889..201f904 100644
+--- a/src/agent/tasks/tasks.js
++++ b/src/agent/tasks/tasks.js
+@@ -311,7 +311,10 @@ export class Task {
+     }
+ 
+     updateAvailableAgents(agents) {
+-        this.available_agents = agents
++        // mindserver's 'agents-status' now sends agent objects ({ name, in_game, ... }) while every user of
++        // available_agents compares names; without this, agent 0 starts its opening conversation with
++        // "[object Object]" and the task's conversation line is never delivered.
++        this.available_agents = (agents || []).map(a => typeof a === 'string' ? a : a?.name).filter(Boolean)
+     }
+ 
+     // Add this method if you want to manually reset the hells_kitchen progress
+-- 
+2.50.1.windows.1
+

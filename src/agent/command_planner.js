@@ -40,7 +40,9 @@ class CommandPlanner {
     handle.result = Promise.resolve().then(async () => {
       controller.signal.throwIfAborted()
       emit('input', { input: context.at(-1)?.content || '', prompt: context.at(-1)?.content || '', messages: context })
-      const output = await this.llm.chat(context, { signal: controller.signal, onUsage: value => { usage = modelUsage(value) } })
+      // One provider session per task; untasked decisions share the agent connection's session.
+      const sessionId = taskId || this.identity.sessionId || null
+      const output = await this.llm.chat(context, { signal: controller.signal, sessionId, onUsage: value => { usage = modelUsage(value) } })
       controller.signal.throwIfAborted()
       const command = this.pickCommand(output)
       record.status = command ? 'proposed' : 'invalid'

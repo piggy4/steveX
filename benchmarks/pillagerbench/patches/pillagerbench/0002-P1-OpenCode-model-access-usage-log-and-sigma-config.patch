@@ -1,0 +1,215 @@
+From 8789585a8a9280703919db59f97eb98dfc2ad70e Mon Sep 17 00:00:00 2001
+From: zzq216 <zzq216@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 07:35:30 -0800
+Subject: [PATCH 2/3] P1: OpenCode model access, usage log and sigma config
+
+- voyager/llm.py: 'opencode-' model prefix for an OpenAI-compatible endpoint
+  configured only via PILLAGER_LLM_EXTRA (base URL, headers, per-model
+  session id) and PILLAGER_LLM_API_KEY; every call appends raw provider
+  usage, latency and HTTP status to the usage log (MineCollab format).
+- configs/agents/tacticrafter_opencode.yaml: the paper's TactiCrafter
+  configuration with every model name pointed at the experiment model.
+- configs/p1_sigma.yaml: do_nothing vs each built-in opponent, 10 episodes.
+---
+ configs/agents/tacticrafter_opencode.yaml | 19 +++++++
+ configs/p1_sigma.yaml                     | 65 +++++++++++++++++++++++
+ voyager/llm.py                            | 61 ++++++++++++++++++++-
+ 3 files changed, 144 insertions(+), 1 deletion(-)
+ create mode 100644 configs/agents/tacticrafter_opencode.yaml
+ create mode 100644 configs/p1_sigma.yaml
+
+diff --git a/configs/agents/tacticrafter_opencode.yaml b/configs/agents/tacticrafter_opencode.yaml
+new file mode 100644
+index 0000000..f53a6d6
+--- /dev/null
++++ b/configs/agents/tacticrafter_opencode.yaml
+@@ -0,0 +1,19 @@
++# Paper TactiCrafter configuration with only the model swapped (OpenCode Go, see voyager/llm.py).
++# Every model name, including the ones TactiCrafter should never call, points at the experiment model.
++tacticrafter:
++  critic_mode: auto
++  negotiator_model_name: opencode-deepseek-v4.1-flash
++  negotiator_temperature: 0.3
++  causal_model_name: opencode-deepseek-v4.1-flash
++  causal_temperature: 0.3
++  opponent_model_name: opencode-deepseek-v4.1-flash
++  opponent_temperature: 0.3
++  voyager_options:
++    action_agent_task_max_retries: 10
++    action_agent_show_chat_log: true
++    action_agent_temperature: 0.3
++    action_agent_model_name: opencode-deepseek-v4.1-flash
++    critic_agent_model_name: opencode-deepseek-v4.1-flash
++    curriculum_agent_model_name: opencode-deepseek-v4.1-flash
++    curriculum_agent_qa_model_name: opencode-deepseek-v4.1-flash
++    skill_manager_model_name: opencode-deepseek-v4.1-flash
+diff --git a/configs/p1_sigma.yaml b/configs/p1_sigma.yaml
+new file mode 100644
+index 0000000..2c5c7e5
+--- /dev/null
++++ b/configs/p1_sigma.yaml
+@@ -0,0 +1,65 @@
++# P1: local sigma_blue. Red = do_nothing vs each built-in opponent, 10 episodes each (no model calls).
++defaults:
++  - _self_
++  - agents:
++    - tacticrafter
++
++mc_port: 49172
++server_port: 3000
++env_wait_ticks: 80
++
++scenarios:
++  - name: Mushroom War
++    agent: do_nothing
++    opponents: [mushroom_war_aggressive]
++    num_episodes: 10
++    kwargs:
++      episode_timeout: 120
++  - name: Mushroom War
++    agent: do_nothing
++    opponents: [mushroom_war_balanced]
++    num_episodes: 10
++    kwargs:
++      episode_timeout: 120
++  - name: Mushroom War
++    agent: do_nothing
++    opponents: [mushroom_war_passive]
++    num_episodes: 10
++    kwargs:
++      episode_timeout: 120
++  - name: Mushroom War
++    agent: do_nothing
++    opponents: [mushroom_war_slimy]
++    num_episodes: 10
++    kwargs:
++      episode_timeout: 120
++  - name: Dash and Dine
++    agent: do_nothing
++    opponents: [dash_and_dine_berries]
++    num_episodes: 10
++    kwargs:
++      episode_timeout: 120
++  - name: Dash and Dine
++    agent: do_nothing
++    opponents: [dash_and_dine_cake_beetroot]
++    num_episodes: 10
++    kwargs:
++      episode_timeout: 120
++  - name: Dash and Dine
++    agent: do_nothing
++    opponents: [dash_and_dine_melon_pumpkin]
++    num_episodes: 10
++    kwargs:
++      episode_timeout: 120
++  - name: Dash and Dine
++    agent: do_nothing
++    opponents: [dash_and_dine_potato_cookie]
++    num_episodes: 10
++    kwargs:
++      episode_timeout: 120
++
++hydra:
++  job:
++    chdir: True
++  run:
++    dir: ./logs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+diff --git a/voyager/llm.py b/voyager/llm.py
+index a559906..786f146 100644
+--- a/voyager/llm.py
++++ b/voyager/llm.py
+@@ -1,6 +1,9 @@
++import json
++from datetime import datetime, timezone
+ import logging
+ import os
+ import time
++import uuid
+ from typing import Optional
+ 
+ from langchain_core.language_models import BaseChatModel
+@@ -28,6 +31,34 @@ class ChatOpenRouter(ChatOpenAI):
+                          model_name=model_name, **kwargs)
+ 
+ 
++# [steveX benchmark patch] OpenAI-compatible provider for the "opencode-" prefix, configured only via env:
++#   PILLAGER_LLM_API_KEY   API key (never written to disk)
++#   PILLAGER_LLM_EXTRA     JSON {"baseUrl": ..., "headers": {...}, "sessionHeader": "x-opencode-session",
++#                                "usageLog": "path.jsonl", "label": "Ryn"}
++# Prompts, temperatures and retries are unchanged; this only routes the request and logs usage.
++def _benchmark_extra():
++    raw = os.getenv("PILLAGER_LLM_EXTRA")
++    if not raw:
++        return {}
++    try:
++        return json.loads(raw)
++    except ValueError as err:
++        logger.error(f"Invalid PILLAGER_LLM_EXTRA: {err}")
++        return {}
++
++
++def _log_usage(record):
++    path = _benchmark_extra().get("usageLog")
++    if not path:
++        return
++    try:
++        with open(path, "a", encoding="utf-8") as f:
++            f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="milliseconds"), "pid": os.getpid(),
++                                "label": _benchmark_extra().get("label"), **record}, default=str) + "\n")
++    except OSError as err:
++        logger.error(f"Usage log failed: {err}")
++
++
+ def create_llm(
+         model_name,
+         temperature,
+@@ -62,6 +93,22 @@ def create_llm(
+             max_retries=10,
+             num_ctx=16382,
+         )
++    elif model_name.startswith("opencode-"):
++        extra = _benchmark_extra()
++        if not extra.get("baseUrl") or not os.getenv("PILLAGER_LLM_API_KEY"):
++            raise ValueError("opencode- models need PILLAGER_LLM_EXTRA.baseUrl and PILLAGER_LLM_API_KEY")
++        headers = dict(extra.get("headers") or {})
++        if extra.get("sessionHeader"):
++            headers[extra["sessionHeader"]] = str(uuid.uuid4())
++        model = ChatOpenAI(
++            model_name=model_name[9:],
++            temperature=temperature,
++            request_timeout=request_timeout,
++            max_retries=10,
++            api_key=os.getenv("PILLAGER_LLM_API_KEY"),
++            base_url=extra["baseUrl"],
++            default_headers=headers,
++        )
+     elif model_name.startswith("openrouter-"):
+         model = ChatOpenAI(
+             model_name=model_name[11:],
+@@ -91,10 +138,22 @@ def invoke_with_log(model: BaseChatModel, messages, *args, prefix="", **kwargs):
+     start_time = time.time()
+ 
+     # Call the original invoke method
+-    response = model.invoke(messages, *args, **kwargs)
++    try:
++        response = model.invoke(messages, *args, **kwargs)
++    except Exception as err:
++        _log_usage({"kind": "chat", "module": prefix.strip() or None, "model": model_name, "ok": False,
++                    "ms": round((time.time() - start_time) * 1000), "status": getattr(err, "status_code", None),
++                    "error": str(err)[:300]})
++        raise
+ 
+     # Calculate elapsed time
+     elapsed_time = time.time() - start_time
++    _log_usage({"kind": "chat", "module": prefix.strip() or None, "model": model_name, "ok": True,
++                "ms": round(elapsed_time * 1000),
++                # raw provider usage (prompt_tokens, completion_tokens, provider extras such as opencode.list_cost),
++                # same shape as the MineCollab usage logs; LangChain's normalised metadata as fallback
++                "usage": (response.response_metadata or {}).get("token_usage") or response.usage_metadata,
++                "finish": (response.response_metadata or {}).get("finish_reason")})
+ 
+     # Log the time taken and token usage (assuming 'usage' key contains token info)
+     logger.info(f"{prefix}AI invoke: response time: {elapsed_time:.2f}s, usage metadata: {response.usage_metadata}")
+-- 
+2.50.1.windows.1
+

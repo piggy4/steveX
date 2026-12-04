@@ -20,6 +20,8 @@ class Brain {
       model: llmCfg.model,
       baseUrl: llmCfg.baseUrl,
       timeoutMs: llmCfg.timeoutMs || 60000,
+      headers: llmCfg.headers,
+      sessionHeader: llmCfg.sessionHeader,
     })
     this.goal = opts.goal || 'reach the Endgame (Endportal)'
     this.intervalMs = opts.intervalMs || 5000

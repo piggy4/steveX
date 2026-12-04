@@ -1,0 +1,4 @@
+build/
+.gradle/
+# Mojang mappings may not be redistributed.
+mappings/

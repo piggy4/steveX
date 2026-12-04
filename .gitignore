@@ -28,6 +28,44 @@ vendor/**/run-renderer/
 # IDE specific files
 steveX.code-workspace
 
+# Logs
+logs/
+*.log
+
+# Runtime data
+runs/
+
+# Environment
+.env
+.env.*
+
+# User-specific environment config (API keys, credentials)
+configs/environments/
+
+# Fabric development output
+vendor/**/.gradle/
+vendor/**/build/
+vendor/**/run/
+vendor/**/run-renderer/
+
+# IDE specific files
+steveX.code-workspace
+
+# Local Minecraft server (jar, world, logs)
+server/
+
+# MineCollab benchmark: local server instance, pristine worlds and secrets
+benchmarks/minecollab/server/
+benchmarks/minecollab/worlds/
+benchmarks/minecollab/.secrets/
+benchmarks/minecollab/config.local.json
+benchmarks/minecollab/server_data.zip
+benchmarks/minecollab/server-slots/
+benchmarks/minecollab/mindcraft-slots/
+
+# PillagerBench benchmark: local work dirs (servers, logs)
+benchmarks/pillagerbench/work/
+
 # Python
 __pycache__/
 *.py[cod]
