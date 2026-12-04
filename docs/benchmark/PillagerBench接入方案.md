@@ -283,6 +283,7 @@ D&D 的原始分 338 与表中 34.73 相差约 10 倍，印证 σ 表是 ÷10 �
      **选择框问题在 D&D 里已解决**，D&D 的全部作物都能作为目标。
      - 掉落物要另外拾取：`dig` 只保证挖掉，不保证入包，与原版行为一致。
      - **新发现一个导航卡点**：从甜菜田 (-12.5, 5.5) 向北 `goto`（去甘蔗田或红队一侧），两次都在 (-10.3, -60, 2.3) 卡住，30 秒超时。旁边 (-11,-60,1) 是一张工作台，路径斜着贴过它的角。从红队出生点到五块田都正常（1–4.4 秒），从土豆田、浆果田出发的路线也正常。这是 steveX goto 的问题，与选择框无关，记为已知失败类型，不在基准侧处理。
+       **更新（2026-12-04 上游 03b25dce）**：上游定位到这是 npm 版 mineflayer-pathfinder 2.4.5 的局部路径执行问题（首个路点斜跨耕地边缘），改为固定官方提交 `0eb15c1` 后，同一起点的普通 `goto` 约 0.75 秒到达、无 `stuck`。已随合并装上新依赖；实跑时再观察这一路段。
 2. **goto 的寻路会挖穿障碍物。** 实测挖穿了牛圈的栅栏，同时切换了手持栏位，导致随后的 interactentity 用小麦喂了牛。这本身是 steveX 的既有行为，记录在案，不处理。
 
 **§3.3 需要修订：OP 不只裁判在用。** Voyager 的环境本身对所有 Voyager bot（A 臂和内置对手）用 OP 命令：
@@ -348,7 +349,7 @@ D&D 的原始分 338 与表中 34.73 相差约 10 倍，印证 σ 表是 ÷10 �
 | 外部队伍开关 | `Agent.external`。外部队伍不建 PillagerEnv（没有 Voyager bot），队员自动加入不给 OP 的名单；新增三个钩子，原有 agent 不受影响：`episode_connect`（在出生点 `/tp`、`/gamemode`、`/team` 命令之前让队员入服）、`episode_disconnect`（停服前下线）、`close`（比赛结束） | `bench/agent.py`、`bench/pillager_bench.py` |
 | Python 薄壳 | `stevex_team`：比赛第一局启动控制器，之后每局重连。开局时给两人各发目标，到 120 秒取消。每局写 `stevex_team.json`（入服耗时、目标送达延迟、取消结果、任务状态） | `agents/stevex_team.py` |
 | 目标文本 | 逐字拼接 TactiCrafter 提示词里的对应段落：`Your team name is …`、`Your Task: …`、`Scenario: …`、`Username: You are …`，不加别的内容。MW 1208 字，D&D 2590 字，都在 steveX 的 4000 字上限内 | 同上 |
-| Node 控制器 | 每场比赛一个 steveX 进程，通过 stdin/stdout 按行收发 JSON。启动方式复用 MineCollab B 臂的 `stevex-entry.js`（用量日志、事件日志、优雅关闭），模型、接口、请求头沿用 MineCollab 配置，key 只经环境变量传。任务预算与 MineCollab 相同（`taskLimits`）。辅助投递 `allowAssistedDrop` 不开 | `benchmarks/pillagerbench/arms/stevex-team.js` |
+| Node 控制器 | 每场比赛一个 steveX 进程，通过 stdin/stdout 按行收发 JSON。启动方式复用 MineCollab B 臂的 `stevex-entry.js`（用量日志、事件日志、优雅关闭），模型、接口、请求头沿用 MineCollab 配置，key 只经环境变量传。任务预算与 MineCollab 相同（`taskLimits`）。辅助投递开启，跟随上游默认（dc196036 起）；两个 B 臂的 agent 配置都显式写 `brain.allowAssistedDrop: true`，防止上游默认值再变时悄悄改变 B 臂 | `benchmarks/pillagerbench/arms/stevex-team.js` |
 | 日志 | steveX 的 `events.jsonl`、`llm-usage.jsonl`、`stevex.log` 放在 `logs/scenario<i>/stevex/`，按局的时间窗切分；B 臂的 `say /…` 尝试写进 `trial.json` 的 `audit.external_say_commands` | `bench/trial.py` |
 | 验收配置 | B 臂在 MW 上对 do_nothing 和 balanced 各打 1 场（5 局） | `configs/p3_stevex_mw.yaml` |
 

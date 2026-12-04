@@ -32,6 +32,9 @@ function agentConfig(config, name) {
     minecraft: { host: config.server.host, port: config.server.port, username: name, auth: 'offline', version: config.server.version },
     llm: { provider: 'OpenCode Go', apiKeyEnv: API_KEY_ENV, model: config.llm.model, baseUrl: config.llm.chatCompletionsUrl,
       sessionHeader: config.llm.sessionHeader, headers: { 'User-Agent': config.llm.userAgent }, timeoutMs: config.stevex.llmTimeoutMs },
+    // Assisted `drop ... to <player>` is on, following upstream's default (dc196036); stated explicitly so a
+    // future upstream default flip cannot silently change the arm.
+    brain: { allowAssistedDrop: true },
   }
 }
 
