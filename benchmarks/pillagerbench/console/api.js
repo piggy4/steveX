@@ -5,7 +5,8 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { apiKey } = require('../../minecollab/harness/config')
 const { parseSequence } = require('../../minecollab/console/public/sequence')
-const { stevexEvents } = require('../../minecollab/console/adapter')
+const { stevexEvents, trialInput } = require('../../minecollab/console/adapter')
+const { matchLiveEvents } = require('./live_log')
 const store = require('../harness/store')
 const { Runner } = require('../harness/runner')
 const { CASES, ARMS, caseOf, MATCH_DIR } = require('../harness/catalog')
@@ -118,6 +119,21 @@ function createPbConsole({ otherBusy = () => false } = {}) {
     'GET /api/pb/summary': () => store.summarize(config, need().exp),
     'GET /api/pb/match': q => matchDetail(q.get('dir')),
     'GET /api/pb/events': q => episodeEvents(q.get('dir'), Number(q.get('episode') || 0)),
+    // Live log of a match (the running one when dir is omitted): run.log of both arms plus steveX events of arm B,
+    // incremental by cursor. running = keep polling.
+    'GET /api/pb/live': q => {
+      const r = need()
+      const current = r.current
+      const dir = q.get('dir') || current?.dir
+      if (!dir) return { dir: null, running: false, events: [], cursor: {} }
+      const root = matchPath(dir)
+      const record = store.readJson(path.join(root, 'match.json'))
+      const running = current?.dir === dir
+      const startedAt = running ? current.startedAt : record?.startedAt || fs.statSync(root).birthtime.toISOString()
+      const { events, cursor } = matchLiveEvents(root, startedAt, { log: q.get('log'), sx: q.get('sx') }, redact)
+      return { dir, running, startedAt, arm: MATCH_DIR.exec(dir)[2], outcome: record?.outcome ?? null, events, cursor }
+    },
+    'GET /api/pb/input': q => ({ text: redact(trialInput(path.join(matchPath(q.get('dir')), 'logs', 'scenario0', 'stevex'), q.get('ref')) ?? '（找不到这次调用的输入）') }),
   }
 
   return {

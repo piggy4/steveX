@@ -121,6 +121,126 @@ function renderNotices() {
     `[${new Date(n.at).toLocaleTimeString()}] ${n.text}`)))
 }
 
+// ── live log panel (run page: the running match; records page: any match attempt) ──
+// Same look as the MineCollab event panel. Sources: run.log of the match (both arms: bench status, TactiCrafter's
+// model messages and calls, server chat, warnings) and, for arm B, steveX events. Polls by cursor while running.
+const KIND_LABEL = { llm_output: '模型回复', call: '模型调用', result: '命令结果', chat: '对话', verdict: '裁判', status: '状态', warn: '告警', info: '其他输出', server: '服务器' }
+const KIND_ICON = { llm_output: '💬', call: '⏱', chat: '🗨', verdict: '⚖', warn: '⚠', status: '●', info: '·', server: '▫' }
+const AGENT_COLORS = ['#2f6fd1', '#b5562b', '#1f8a4c', '#8a3fb5', '#a07800', '#00838f', '#6d4c41']
+class LogPanel {
+  constructor() {
+    this.el = h('div', { class: 'panel' })
+    this.kinds = { llm_output: true, call: true, result: true, chat: true, verdict: true, status: true, warn: true, info: false, server: false }
+    this.reset()
+  }
+  reset(placeholder = '当前没有正在运行的比赛') {
+    clearTimeout(this.timer); this.timer = null
+    this.dir = null; this.events = []; this.cursor = {}; this.agent = 'all'; this.follow = true; this.fresh = 0; this.meta = null; this.colors = new Map()
+    this.el.className = 'panel'
+    this.el.replaceChildren(h('div', { class: 'phead' }, h('b', {}, '实时日志')), h('div', { class: 'empty muted small', style: 'padding:10px' }, placeholder))
+  }
+  /** Show a match directory; with no dir, keep the last match on screen (or the placeholder if there was none). */
+  show(dir, placeholder) {
+    if (!dir) { if (!this.dir && placeholder) this.reset(placeholder); return }
+    if (dir === this.dir) return
+    this.reset('加载中…'); this.dir = dir; this.build(); this.poll()
+  }
+  build() {
+    this.head = h('div', { class: 'phead' })
+    this.tabs = h('div', { class: 'atabs' })
+    this.kindBar = h('div', { class: 'kinds' }, Object.entries(KIND_LABEL).map(([k, label]) =>
+      h('label', {}, h('input', { type: 'checkbox', checked: this.kinds[k], onchange: e => { this.kinds[k] = e.target.checked; this.rerender() } }), label)))
+    this.list = h('div', { class: 'events' })
+    this.list.addEventListener('scroll', () => {
+      const atBottom = this.list.scrollHeight - this.list.scrollTop - this.list.clientHeight < 30
+      this.follow = atBottom
+      if (atBottom) { this.fresh = 0; this.newBtn.hidden = true }
+    })
+    this.newBtn = h('button', { class: 'newbtn', hidden: true, onclick: () => { this.follow = true; this.list.scrollTop = this.list.scrollHeight; this.newBtn.hidden = true; this.fresh = 0 } }, '')
+    this.el.replaceChildren(this.head, this.tabs, this.kindBar, this.list)
+  }
+  async poll() {
+    const dir = this.dir
+    this.timer = null
+    let data
+    try { data = await api(`/api/pb/live?dir=${encodeURIComponent(dir)}&log=${this.cursor.log || 0}&sx=${this.cursor.sx || 0}`) } catch (e) {
+      if (dir === this.dir) this.timer = setTimeout(() => this.poll(), 3000)
+      return
+    }
+    if (dir !== this.dir) return
+    if ((data.cursor.log || 0) < (this.cursor.log || 0)) { this.events = []; this.list.replaceChildren() } // log rewritten
+    this.cursor = data.cursor; this.meta = data
+    this.el.className = `panel ${data.arm}`
+    const before = this.agentsSeen()
+    this.events.push(...data.events)
+    if (this.agentsSeen() !== before || !this.tabs.firstChild) this.renderTabs()
+    this.renderHead()
+    this.append(data.events)
+    // keep polling while the match runs; one extra poll after it ends picks up the tail of the log
+    if (data.running || data.events.length) this.timer = setTimeout(() => this.poll(), 1500)
+  }
+  agentsSeen() { return [...new Set(this.events.map(e => e.agent).filter(Boolean))].join('|') }
+  color(agent) {
+    if (!this.colors.has(agent)) this.colors.set(agent, AGENT_COLORS[this.colors.size % AGENT_COLORS.length])
+    return this.colors.get(agent)
+  }
+  renderHead() {
+    const m = this.meta
+    this.head.replaceChildren(
+      h('b', { class: m.arm }, S.state?.arms?.[m.arm]?.label || `${m.arm} 臂`),
+      h('span', { class: 'muted small' }, this.dir),
+      m.running ? h('span', { class: 'st running pill' }, '运行中') : h('span', { class: 'small' }, OUTCOME[m.outcome] || m.outcome || '已结束'),
+      h('span', { class: 'spacer' }),
+      h('span', { class: 'muted small' }, `${this.events.length} 条`))
+  }
+  renderTabs() {
+    const agents = this.agentsSeen().split('|').filter(Boolean)
+    const tab = (id, label) => h('button', { class: this.agent === id ? 'active' : '', onclick: () => { this.agent = id; this.renderTabs(); this.rerender() } }, label)
+    this.tabs.replaceChildren(tab('all', '全部'), agents.map(a => tab(a, a)))
+  }
+  visible(e) { return this.kinds[e.kind] !== false && (this.agent === 'all' || e.agent === this.agent) }
+  row(e) {
+    const icon = KIND_ICON[e.kind] || (e.ok === false ? '✘' : e.ok === true ? '✔' : 'ℹ')
+    const long = e.text && (e.text.length > 220 || e.text.split('\n').length > 2)
+    const tx = h('div', { class: 'tx' + (long ? ' clip' : '') })
+    if (e.cmd) tx.append(h('span', { class: 'cmd' }, e.cmd), e.kind === 'llm_output' ? '\n' : ' → ')
+    tx.append(e.text || '')
+    const tools = []
+    if (long) tools.push(h('button', { class: 'link more', onclick: ev => { tx.classList.toggle('clip'); ev.target.textContent = tx.classList.contains('clip') ? '展开' : '收起' } }, '展开'))
+    if (e.ref) tools.push(h('button', { class: 'link more', onclick: () => this.showInput(e) }, '看输入'))
+    if (e.meta) tools.push(h('span', { class: 'muted more' }, ` ${e.meta}`))
+    return h('div', { class: `ev k-${e.kind} ok${e.ok}` },
+      h('span', { class: 't' }, e.t == null ? '' : `${fmt(e.t, 1)}s`), h('span', { class: 'ag', style: `color:${this.color(e.agent)}`, title: e.agent }, e.agent),
+      h('span', {}, icon), h('div', {}, tx, tools.length ? h('div', {}, tools) : null))
+  }
+  append(list) {
+    const show = list.filter(e => this.visible(e))
+    if (!show.length) return
+    const frag = document.createDocumentFragment()
+    for (const e of show) frag.append(this.row(e))
+    this.list.append(frag)
+    if (this.follow) this.list.scrollTop = this.list.scrollHeight
+    else { this.fresh += show.length; this.newBtn.textContent = `↓ 有 ${this.fresh} 条新日志`; this.newBtn.hidden = false; this.list.append(this.newBtn) }
+  }
+  rerender() {
+    this.list.replaceChildren()
+    const frag = document.createDocumentFragment()
+    for (const e of this.events) if (this.visible(e)) frag.append(this.row(e))
+    this.list.append(frag)
+    if (this.follow) this.list.scrollTop = this.list.scrollHeight
+  }
+  async showInput(e) {
+    const pre = h('pre', {}, '加载中…')
+    const modal = h('div', { id: 'modal' }, h('div', { class: 'modal-box' }, h('div', { class: 'modal-head' }, h('h3', {}, `${e.agent} 在 ${fmt(e.t, 1)}s 的模型输入`),
+      h('button', { class: 'link', onclick: () => modal.remove() }, '关闭')), h('div', { id: 'modalBody' }, pre)))
+    modal.onclick = ev => { if (ev.target === modal) modal.remove() }
+    document.body.append(modal)
+    try { pre.textContent = (await api(`/api/pb/input?dir=${encodeURIComponent(this.dir)}&ref=${encodeURIComponent(e.ref)}`)).text } catch (err) { pre.textContent = err.message }
+  }
+}
+const livePanel = new LogPanel()
+$('#liveLog').append(livePanel.el)
+
 // ── records page ──
 function resultCell(arm) {
   if (arm.running && !arm.result) return h('td', { class: 'muted' }, '运行中…')
@@ -180,6 +300,11 @@ async function showDetail(row, { keep = false } = {}) {
     const r = row[arm].result
     box.append(h('h4', { style: `color:${ARM_COLOR[arm]}` }, arms[arm].label, r ? h('span', { class: 'muted small' }, ` · ${r.dir} · ${OUTCOME[r.outcome] || r.outcome} · ${fmtSec(r.elapsedSec)} · ${r.calls ?? '—'} 次调用 · ${fmtCost(r.cost)}`) : null))
     if (!r) { box.append(h('div', { class: 'muted small' }, row[arm].attempts ? '没有计入的尝试（见 ⚠）' : '未执行')); continue }
+    const logBox = h('div', {})
+    box.append(h('div', {}, h('button', { class: 'link', onclick: ev => {
+      if (logBox.firstChild) { logBox.replaceChildren(); ev.target.textContent = '查看完整日志'; return }
+      const p = new LogPanel(); logBox.replaceChildren(p.el); p.show(r.dir); ev.target.textContent = '收起日志'
+    } }, '查看完整日志'), logBox))
     const d = await api(`/api/pb/match?dir=${encodeURIComponent(r.dir)}`)
     if (d.record?.tripwireTainted) box.append(h('div', { class: 'err' }, `⚠ 有 ${d.record.tripwire.length} 次请求打到 OpenAI 绊线：${d.record.tripwire.map(t => `${t.method} ${t.path} ${t.model || ''}`).join('；')}`))
     box.append(h('div', { class: 'tablewrap' }, h('table', {},
@@ -231,7 +356,7 @@ window.addEventListener('hashchange', showPage)
 async function refreshState() {
   try { S.state = await api('/api/pb/state') } catch (e) { $('#progress').textContent = '无法连接控制台：' + e.message; return }
   renderTop(); renderSide()
-  if (S.page === 'run') { renderRun(); renderQueue(); renderNotices() }
+  if (S.page === 'run') { renderRun(); renderQueue(); renderNotices(); livePanel.show(S.state.current?.dir || null, '当前没有正在运行的比赛') }
 }
 setInterval(refreshState, 1500)
 setInterval(() => { if (S.page === 'records' && !document.hidden) loadRecords().catch(() => {}) }, 15000)
