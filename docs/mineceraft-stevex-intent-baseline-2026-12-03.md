@@ -6,7 +6,7 @@
 - 测试模型：`deepseek-v4-flash`
 - 被测模型接口：SteveX 当前配置的 LLM
 - 官方 evaluator：MineCEraft `eval_from_raw.py`
-- 数据快照：[mineceraft-baseline-2026-12-03](./mineceraft-baseline-2026-12-03/)
+- 数据快照：[mineceraft](../benchmarks/mineceraft/)
 
 ## 结论
 
@@ -123,8 +123,8 @@ benchmark prompt
 
 完整数值见：
 
-- [baseline-summary.json](./mineceraft-baseline-2026-12-03/results/baseline-summary.json)
-- [baseline-summary.csv](./mineceraft-baseline-2026-12-03/results/baseline-summary.csv)
+- [baseline-summary.json](../benchmarks/mineceraft/results/baseline-summary.json)
+- [baseline-summary.csv](../benchmarks/mineceraft/results/baseline-summary.csv)
 
 ## 结果分析
 
@@ -167,7 +167,7 @@ benchmark prompt
 
 ## 数据附件
 
-数据目录：[mineceraft-baseline-2026-12-03](./mineceraft-baseline-2026-12-03/)
+数据目录：[mineceraft](../benchmarks/mineceraft/)
 
 - `benchmark-inputs/`：25 个 MineCEraft benchmark JSON 输入。
 - `results/baseline-summary.json`：最终跨文件汇总。

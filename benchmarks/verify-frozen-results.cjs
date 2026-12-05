@@ -4,8 +4,10 @@ const assert = require('node:assert/strict')
 const { readFileSync } = require('node:fs')
 const { join } = require('node:path')
 
-const file = process.argv[2] ?? join(__dirname, 'data', 'frozen-2026-12-04.json')
-const { marble, evo, evo_per_stage_profiles: perStageProfiles } = JSON.parse(readFileSync(file, 'utf8'))
+const read = file => JSON.parse(readFileSync(file, 'utf8'))
+const legacy = process.argv[2] && read(process.argv[2])
+const { marble } = legacy || read(join(__dirname, 'marble', 'frozen-2026-12-04.json'))
+const { evo, evo_per_stage_profiles: perStageProfiles } = legacy || read(join(__dirname, 'mc-evobench', 'frozen-2026-12-04.json'))
 const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0)
 const meanPercent = key => Number((100 * sum(marble, key) / marble.length).toFixed(2))
 const positiveInt = n => Number.isSafeInteger(n) && n > 0

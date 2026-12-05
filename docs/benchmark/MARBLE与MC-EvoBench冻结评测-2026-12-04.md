@@ -18,10 +18,10 @@
 
 ## 离线核对
 
-[逐题／逐链数据](../../benchmarks/external/data/frozen-2026-12-04.json) 包含两套评测的全部有效终态、Evo 实际到达阶段与步数、请求计数及运行时例外。从仓库根执行，使用 Node 内置模块，无需安装依赖、启动游戏或调用模型：
+[MARBLE 逐题数据](../../benchmarks/marble/frozen-2026-12-04.json)和 [MC-EvoBench 逐链数据](../../benchmarks/mc-evobench/frozen-2026-12-04.json)记录有效终态、Evo 实际到达阶段与步数及请求计数。从仓库根执行，使用 Node 内置模块，无需安装依赖、启动游戏或调用模型：
 
 ```sh
-node benchmarks/external/verify-results.cjs
+node benchmarks/verify-frozen-results.cjs
 ```
 
 该命令检查覆盖、终态结构并重算上表；它不替代原始裁判重放。归档时另从原始裁判和日志重算 100 题与 19 条链，并核对 ZIP 内 587 个索引文件的 SHA-256。原始 ZIP 保留在本地，不随公开 PR 发布：`stevex-external-full-2026-12-04T02-17-09-535Z.zip`，SHA-256 `30a108b1a8d36903b580e4da45bfac88d45e389b5d1d587abf458c4ce5502a7e`。公开数据不含请求正文、截图、世界、配置或凭据。

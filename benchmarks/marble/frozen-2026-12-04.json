@@ -1,0 +1,738 @@
+{
+  "date": "2026-12-04",
+  "stevex_commit": "cdd35da8dc4f58e230fbf81837b6602f2df1450e",
+  "model": "deepseek-flash",
+  "evidence_archive": {
+    "name": "stevex-external-full-2026-12-04T02-17-09-535Z.zip",
+    "sha256": "30a108b1a8d36903b580e4da45bfac88d45e389b5d1d587abf458c4ce5502a7e",
+    "manifest_sha256": "bea3bf348de05d3c19c1b0675d7ffa1ec7c1dcb70a64deff663bf126fd5fac8b",
+    "indexed_files": 587
+  },
+  "marble_commit": "eae9f15e5b9f1e808f8ff61800b129d5538c1b47",
+  "marble": [
+    {
+      "id": 0,
+      "block_hit_rate": 0.6666666666666666,
+      "view_hit_rate": 0.5333333333333333,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 1,
+      "block_hit_rate": 0.5,
+      "view_hit_rate": 0.6333333333333333,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 2,
+      "block_hit_rate": 0.4,
+      "view_hit_rate": 0.42000000000000004,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 3,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 64,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 4,
+      "block_hit_rate": 0.6666666666666666,
+      "view_hit_rate": 0.5999999999999999,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 5,
+      "block_hit_rate": 0.3333333333333333,
+      "view_hit_rate": 0.36,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 6,
+      "block_hit_rate": 1,
+      "view_hit_rate": 1,
+      "end_reason": "complete task",
+      "requests": 60
+    },
+    {
+      "id": 7,
+      "block_hit_rate": 0.16666666666666666,
+      "view_hit_rate": 0.3,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 8,
+      "block_hit_rate": 0.5714285714285714,
+      "view_hit_rate": 0.5285714285714286,
+      "end_reason": "adapter_round_limit",
+      "requests": 62
+    },
+    {
+      "id": 9,
+      "block_hit_rate": 0.2857142857142857,
+      "view_hit_rate": 0.3242857142857143,
+      "end_reason": "adapter_round_limit",
+      "requests": 62
+    },
+    {
+      "id": 10,
+      "block_hit_rate": 1,
+      "view_hit_rate": 1,
+      "end_reason": "complete task",
+      "requests": 40
+    },
+    {
+      "id": 11,
+      "block_hit_rate": 0.14285714285714285,
+      "view_hit_rate": 0.16,
+      "end_reason": "adapter_round_limit",
+      "requests": 62
+    },
+    {
+      "id": 12,
+      "block_hit_rate": 0.42857142857142855,
+      "view_hit_rate": 0.48571428571428565,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 13,
+      "block_hit_rate": 0.25,
+      "view_hit_rate": 0.3476190476190476,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 14,
+      "block_hit_rate": 0.2,
+      "view_hit_rate": 0.2442857142857143,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 15,
+      "block_hit_rate": 0.2,
+      "view_hit_rate": 0.38,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 16,
+      "block_hit_rate": 0.2,
+      "view_hit_rate": 0.21333333333333332,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 17,
+      "block_hit_rate": 0.09090909090909091,
+      "view_hit_rate": 0.13611111111111113,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 18,
+      "block_hit_rate": 0.36363636363636365,
+      "view_hit_rate": 0.5227272727272727,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 19,
+      "block_hit_rate": 0.16666666666666666,
+      "view_hit_rate": 0.21428571428571427,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 20,
+      "block_hit_rate": 0.25,
+      "view_hit_rate": 0.55,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 21,
+      "block_hit_rate": 0.08333333333333333,
+      "view_hit_rate": 0.21666666666666665,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 22,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0.15,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 23,
+      "block_hit_rate": 0.6666666666666666,
+      "view_hit_rate": 0.8333333333333334,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 24,
+      "block_hit_rate": 0.42857142857142855,
+      "view_hit_rate": 0.30454545454545456,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 25,
+      "block_hit_rate": 0.06666666666666667,
+      "view_hit_rate": 0.21777777777777776,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 26,
+      "block_hit_rate": 0.13333333333333333,
+      "view_hit_rate": 0.21333333333333332,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 27,
+      "block_hit_rate": 0.1111111111111111,
+      "view_hit_rate": 0.13547619047619047,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 28,
+      "block_hit_rate": 0.2777777777777778,
+      "view_hit_rate": 0.43555555555555553,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 29,
+      "block_hit_rate": 0.2777777777777778,
+      "view_hit_rate": 0.6155555555555555,
+      "end_reason": "adapter_round_limit",
+      "requests": 64
+    },
+    {
+      "id": 30,
+      "block_hit_rate": 0.35,
+      "view_hit_rate": 0.47000000000000003,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 31,
+      "block_hit_rate": 0.1,
+      "view_hit_rate": 0.22000000000000003,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 32,
+      "block_hit_rate": 0.14285714285714285,
+      "view_hit_rate": 0.1911111111111111,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 33,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0.2833333333333333,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 34,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 35,
+      "block_hit_rate": 0.047619047619047616,
+      "view_hit_rate": 0.24952380952380956,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 36,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 61,
+      "zero_hit_placement": "unconfirmed"
+    },
+    {
+      "id": 37,
+      "block_hit_rate": 0.18181818181818182,
+      "view_hit_rate": 0.3268398268398268,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 38,
+      "block_hit_rate": 0.20833333333333334,
+      "view_hit_rate": 0.4416666666666667,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 39,
+      "block_hit_rate": 0.3333333333333333,
+      "view_hit_rate": 0.3416666666666667,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 40,
+      "block_hit_rate": 0.25925925925925924,
+      "view_hit_rate": 0.5185185185185185,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 41,
+      "block_hit_rate": 0.25925925925925924,
+      "view_hit_rate": 0.5185185185185184,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 42,
+      "block_hit_rate": 0.14814814814814814,
+      "view_hit_rate": 0.3407407407407407,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 43,
+      "block_hit_rate": 0.17857142857142858,
+      "view_hit_rate": 0.3872294372294372,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 44,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0.049523809523809526,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 45,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 61,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 46,
+      "block_hit_rate": 0.09375,
+      "view_hit_rate": 0.18928571428571425,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 47,
+      "block_hit_rate": 0.24242424242424243,
+      "view_hit_rate": 0.3454545454545454,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 48,
+      "block_hit_rate": 0.12121212121212122,
+      "view_hit_rate": 0.3,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 49,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0.13999999999999999,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 50,
+      "block_hit_rate": 0.08571428571428572,
+      "view_hit_rate": 0.06826923076923078,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 51,
+      "block_hit_rate": 0.20689655172413793,
+      "view_hit_rate": 0.2345238095238095,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 52,
+      "block_hit_rate": 0.24324324324324326,
+      "view_hit_rate": 0.328,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 53,
+      "block_hit_rate": 0.05405405405405406,
+      "view_hit_rate": 0.128,
+      "end_reason": "adapter_round_limit",
+      "requests": 62
+    },
+    {
+      "id": 54,
+      "block_hit_rate": 0.16216216216216217,
+      "view_hit_rate": 0.28957528957528955,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 55,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 62,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 56,
+      "block_hit_rate": 0.14634146341463414,
+      "view_hit_rate": 0.3781571815718157,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 57,
+      "block_hit_rate": 0.11904761904761904,
+      "view_hit_rate": 0.04069565217391304,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 58,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "unconfirmed"
+    },
+    {
+      "id": 59,
+      "block_hit_rate": 0.045454545454545456,
+      "view_hit_rate": 0.14547619047619048,
+      "end_reason": "adapter_round_limit",
+      "requests": 62
+    },
+    {
+      "id": 60,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "unconfirmed"
+    },
+    {
+      "id": 61,
+      "block_hit_rate": 0.1111111111111111,
+      "view_hit_rate": 0.3022222222222222,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 62,
+      "block_hit_rate": 0.17777777777777778,
+      "view_hit_rate": 0.3466666666666667,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 63,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 61,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 64,
+      "block_hit_rate": 0.10416666666666667,
+      "view_hit_rate": 0.15,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 65,
+      "block_hit_rate": 0.0625,
+      "view_hit_rate": 0.125,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 66,
+      "block_hit_rate": 0.0625,
+      "view_hit_rate": 0.1129032258064516,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 67,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "unconfirmed"
+    },
+    {
+      "id": 68,
+      "block_hit_rate": 0.1875,
+      "view_hit_rate": 0.32916666666666666,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 69,
+      "block_hit_rate": 0.125,
+      "view_hit_rate": 0.175,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 70,
+      "block_hit_rate": 0.125,
+      "view_hit_rate": 0.21666666666666665,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 71,
+      "block_hit_rate": 0.0851063829787234,
+      "view_hit_rate": 0.16487179487179487,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 72,
+      "block_hit_rate": 0.11764705882352941,
+      "view_hit_rate": 0.1647058823529412,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 73,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 74,
+      "block_hit_rate": 0.038461538461538464,
+      "view_hit_rate": 0.05,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 75,
+      "block_hit_rate": 0.11320754716981132,
+      "view_hit_rate": 0.2426190476190476,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 76,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 77,
+      "block_hit_rate": 0.03571428571428571,
+      "view_hit_rate": 0.07272727272727272,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 78,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 61,
+      "zero_hit_placement": "unconfirmed"
+    },
+    {
+      "id": 79,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0.2242105263157895,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 80,
+      "block_hit_rate": 0.034482758620689655,
+      "view_hit_rate": 0.10715789473684209,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 81,
+      "block_hit_rate": 0.03389830508474576,
+      "view_hit_rate": 0.07761437908496731,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 82,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 83,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0.15429623171558654,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 84,
+      "block_hit_rate": 0.04918032786885246,
+      "view_hit_rate": 0.09937033808001551,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 85,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "unconfirmed"
+    },
+    {
+      "id": 86,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 87,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 88,
+      "block_hit_rate": 0.08928571428571429,
+      "view_hit_rate": 0.038181818181818185,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 89,
+      "block_hit_rate": 0.09230769230769231,
+      "view_hit_rate": 0.17275862068965514,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 90,
+      "block_hit_rate": 0.046875,
+      "view_hit_rate": 0.12438789280894547,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 91,
+      "block_hit_rate": 0.06060606060606061,
+      "view_hit_rate": 0.09684343434343434,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 92,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    },
+    {
+      "id": 93,
+      "block_hit_rate": 0.04411764705882353,
+      "view_hit_rate": 0.19064171122994653,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 94,
+      "block_hit_rate": 0.014492753623188406,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 95,
+      "block_hit_rate": 0.14285714285714285,
+      "view_hit_rate": 0.18095238095238092,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 96,
+      "block_hit_rate": 0.02857142857142857,
+      "view_hit_rate": 0.05076923076923077,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 97,
+      "block_hit_rate": 0.0410958904109589,
+      "view_hit_rate": 0.09153899240855763,
+      "end_reason": "adapter_round_limit",
+      "requests": 61
+    },
+    {
+      "id": 98,
+      "block_hit_rate": 0.02702702702702703,
+      "view_hit_rate": 0.005405405405405406,
+      "end_reason": "adapter_round_limit",
+      "requests": 60
+    },
+    {
+      "id": 99,
+      "block_hit_rate": 0,
+      "view_hit_rate": 0,
+      "end_reason": "adapter_round_limit",
+      "requests": 60,
+      "zero_hit_placement": "confirmed"
+    }
+  ]
+}

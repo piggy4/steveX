@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-04",
+  "stevex_commit": "cdd35da8dc4f58e230fbf81837b6602f2df1450e",
+  "model": "deepseek-flash",
+  "evidence_archive": {
+    "name": "stevex-external-full-2026-12-04T02-17-09-535Z.zip",
+    "sha256": "30a108b1a8d36903b580e4da45bfac88d45e389b5d1d587abf458c4ce5502a7e",
+    "manifest_sha256": "bea3bf348de05d3c19c1b0675d7ffa1ec7c1dcb70a64deff663bf126fd5fac8b",
+    "indexed_files": 587
+  },
+  "evo_commit": "913d2ada914546ef97961f8004b7b5ab1cacbd8f",
+  "evo_per_stage_profiles": false,
+  "evo": [
+    {
+      "id": "core_progression",
+      "track": "scored",
+      "chains": [
+        {
+          "id": "cross_domain_safe_night",
+          "completed": false,
+          "requests": 71,
+          "planned_stages": 10,
+          "stages": [
+            {
+              "task_id": "scout_coal_source",
+              "status": "timeout",
+              "steps": 500
+            }
+          ]
+        },
+        {
+          "id": "combat_readiness",
+          "completed": false,
+          "requests": 14,
+          "planned_stages": 8,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "timeout",
+              "steps": 400
+            }
+          ]
+        },
+        {
+          "id": "ore_mining_progression",
+          "completed": false,
+          "requests": 18,
+          "planned_stages": 19,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "timeout",
+              "steps": 400
+            }
+          ]
+        },
+        {
+          "id": "smelting_transformations",
+          "completed": false,
+          "requests": 273,
+          "planned_stages": 21,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 357
+            },
+            {
+              "task_id": "craft_planks",
+              "status": "passed",
+              "steps": 78
+            },
+            {
+              "task_id": "craft_sticks",
+              "status": "passed",
+              "steps": 136
+            },
+            {
+              "task_id": "craft_table",
+              "status": "passed",
+              "steps": 469
+            },
+            {
+              "task_id": "craft_wooden_pickaxe",
+              "status": "passed",
+              "steps": 821
+            },
+            {
+              "task_id": "mine_cobblestone",
+              "status": "timeout",
+              "steps": 700
+            }
+          ]
+        },
+        {
+          "id": "full_mixed_progression",
+          "completed": false,
+          "requests": 85,
+          "planned_stages": 13,
+          "stages": [
+            {
+              "task_id": "scout_coal_source",
+              "status": "timeout",
+              "steps": 500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "track": "scored",
+      "chains": [
+        {
+          "id": "wood_species_crafting",
+          "completed": false,
+          "requests": 22,
+          "planned_stages": 15,
+          "stages": [
+            {
+              "task_id": "collect_birch_log",
+              "status": "timeout",
+              "steps": 450
+            }
+          ]
+        },
+        {
+          "id": "oak_utility_crafting",
+          "completed": false,
+          "requests": 31,
+          "planned_stages": 11,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 223
+            },
+            {
+              "task_id": "craft_planks",
+              "status": "passed",
+              "steps": 30
+            },
+            {
+              "task_id": "craft_sticks",
+              "status": "passed",
+              "steps": 52
+            },
+            {
+              "task_id": "craft_table",
+              "status": "timeout",
+              "steps": 700
+            }
+          ]
+        },
+        {
+          "id": "stone_tool_suite",
+          "completed": false,
+          "requests": 227,
+          "planned_stages": 10,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 290
+            },
+            {
+              "task_id": "craft_planks",
+              "status": "passed",
+              "steps": 42
+            },
+            {
+              "task_id": "craft_sticks",
+              "status": "passed",
+              "steps": 119
+            },
+            {
+              "task_id": "craft_table",
+              "status": "passed",
+              "steps": 280
+            },
+            {
+              "task_id": "craft_wooden_pickaxe",
+              "status": "passed",
+              "steps": 722
+            },
+            {
+              "task_id": "mine_cobblestone",
+              "status": "timeout",
+              "steps": 700
+            }
+          ]
+        },
+        {
+          "id": "wooden_utility_tool_suite",
+          "completed": false,
+          "requests": 24,
+          "planned_stages": 14,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 217
+            },
+            {
+              "task_id": "craft_planks",
+              "status": "passed",
+              "steps": 42
+            },
+            {
+              "task_id": "craft_chest",
+              "status": "timeout",
+              "steps": 500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supplementary_diversity",
+      "track": "scored",
+      "chains": [
+        {
+          "id": "basic_resource_sampler",
+          "completed": false,
+          "requests": 41,
+          "planned_stages": 6,
+          "stages": [
+            {
+              "task_id": "collect_dirt",
+              "status": "passed",
+              "steps": 38
+            },
+            {
+              "task_id": "collect_sand",
+              "status": "timeout",
+              "steps": 300
+            }
+          ]
+        },
+        {
+          "id": "wood_species_collection",
+          "completed": false,
+          "requests": 17,
+          "planned_stages": 5,
+          "stages": [
+            {
+              "task_id": "collect_birch_log",
+              "status": "timeout",
+              "steps": 450
+            }
+          ]
+        },
+        {
+          "id": "natural_material_sampler",
+          "completed": false,
+          "requests": 40,
+          "planned_stages": 8,
+          "stages": [
+            {
+              "task_id": "collect_clay_ball",
+              "status": "timeout",
+              "steps": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calibration_and_probe",
+      "track": "calibration",
+      "chains": [
+        {
+          "id": "collect_log_smoke",
+          "completed": true,
+          "requests": 5,
+          "planned_stages": 1,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 209
+            }
+          ]
+        },
+        {
+          "id": "wooden_tools_smoke",
+          "completed": true,
+          "requests": 72,
+          "planned_stages": 5,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 130
+            },
+            {
+              "task_id": "craft_planks",
+              "status": "passed",
+              "steps": 30
+            },
+            {
+              "task_id": "craft_sticks",
+              "status": "passed",
+              "steps": 52
+            },
+            {
+              "task_id": "craft_table",
+              "status": "passed",
+              "steps": 507
+            },
+            {
+              "task_id": "craft_wooden_pickaxe",
+              "status": "passed",
+              "steps": 606
+            }
+          ]
+        },
+        {
+          "id": "coal_smoke",
+          "completed": false,
+          "requests": 70,
+          "planned_stages": 7,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 245
+            },
+            {
+              "task_id": "craft_planks",
+              "status": "passed",
+              "steps": 42
+            },
+            {
+              "task_id": "craft_sticks",
+              "status": "passed",
+              "steps": 52
+            },
+            {
+              "task_id": "craft_table",
+              "status": "timeout",
+              "steps": 700
+            }
+          ]
+        },
+        {
+          "id": "wood_crafting_basics",
+          "completed": true,
+          "requests": 100,
+          "planned_stages": 5,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 207
+            },
+            {
+              "task_id": "craft_planks",
+              "status": "passed",
+              "steps": 30
+            },
+            {
+              "task_id": "craft_sticks",
+              "status": "passed",
+              "steps": 52
+            },
+            {
+              "task_id": "craft_table",
+              "status": "passed",
+              "steps": 683
+            },
+            {
+              "task_id": "craft_wooden_pickaxe",
+              "status": "passed",
+              "steps": 868
+            }
+          ]
+        },
+        {
+          "id": "stone_crafting_basics",
+          "completed": false,
+          "requests": 149,
+          "planned_stages": 7,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "passed",
+              "steps": 206
+            },
+            {
+              "task_id": "craft_planks",
+              "status": "passed",
+              "steps": 30
+            },
+            {
+              "task_id": "craft_sticks",
+              "status": "passed",
+              "steps": 64
+            },
+            {
+              "task_id": "craft_table",
+              "status": "passed",
+              "steps": 661
+            },
+            {
+              "task_id": "craft_wooden_pickaxe",
+              "status": "timeout",
+              "steps": 1000
+            }
+          ]
+        },
+        {
+          "id": "survival_utility_suite",
+          "completed": false,
+          "requests": 28,
+          "planned_stages": 24,
+          "stages": [
+            {
+              "task_id": "collect_log",
+              "status": "timeout",
+              "steps": 400
+            }
+          ]
+        },
+        {
+          "id": "night_combat_probe",
+          "completed": false,
+          "requests": 292,
+          "planned_stages": 2,
+          "stages": [
+            {
+              "task_id": "survive_first_night",
+              "status": "passed",
+              "steps": 1800
+            },
+            {
+              "task_id": "defeat_zombie",
+              "status": "timeout",
+              "steps": 1200
+            }
+          ],
+          "runtime_exception": "minerl_stdout_recovery_patch"
+        }
+      ]
+    }
+  ]
+}
