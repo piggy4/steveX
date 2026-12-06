@@ -1,7 +1,7 @@
 // Experiment storage: the numbered task catalog, experiment folders, the code-freeze manifest, trial records
 // and the summary. Pure bookkeeping — running trials is runner.js's job.
 //
-// Layout of runs/benchmark/experiments/<name>/
+// Layout of runs/benchmark/minecollab/<name>/
 //   manifest.json            code/data hashes at creation (+ recorded changes), sanitised config, versions
 //   queue.json               the persistent run queue (runner.js)
 //   trials/<NNN>-<arm>-a<k>/ one attempt of task #NNN by one arm: trial.json + every log of that run
@@ -77,7 +77,7 @@ function codeHashes(config) {
 }
 
 // ── Experiments ──
-const experimentsRoot = config => path.resolve(config.root, '../../runs/benchmark/experiments')
+const experimentsRoot = config => path.resolve(config.root, '../../runs/benchmark/minecollab')
 const VALID_NAME = /^[A-Za-z0-9_.-]{1,40}$/
 function experimentDir(config, name) {
   if (!VALID_NAME.test(name)) throw new Error(`实验名只能用字母、数字、_ . -（1–40 个字符）：${name}`)

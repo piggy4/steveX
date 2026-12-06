@@ -15,8 +15,8 @@
   },
   "arms": {
     "A": { "agent": "tacticrafter", "agentConfig": "tacticrafter_opencode", "label": "A 臂 TactiCrafter" },
-    "B": { "agent": "stevex_team", "webPort": 3120, "label": "B 臂 steveX" }
+    "B": { "agent": "stevex_team", "webPort": 3200, "label": "B 臂 steveX" }
   },
-  "tripwirePort": 3130,
+  "tripwirePort": 3201,
   "seed": 20261204
 }
