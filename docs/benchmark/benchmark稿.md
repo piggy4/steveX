@@ -1,41 +1,34 @@
-结合 **steveX** 的技术画像，先做三个关键工程判断，这直接决定了哪些 Benchmark 能“低改造成本直接跑通并公平对比”：
+# Minecraft Benchmark 适配进度与 Baseline
 
-1. **版本兼容性是你的优势**：`Mineflayer 4.39.0` 原生支持 MC 1.8 ～ 1.21.11；这意味着除了 1.21.x 的基准外，那些依赖 **1.19.2 / 1.20.1 / 1.20.4** 预设世界存档的 Benchmark，你只需用 Docker 另起一个对应版本的离线服务端，**`steveX` 的 Bot 与 79 个命令层几乎不用改就能连上去**。
-2. **纯文本 LLM + 固定命令集的接口对齐**：`steveX` 当前接的是 **DeepSeek 纯文本模型 + 79 个封装命令**（无 RGB 视觉、无任意 JS `eval`）。因此，**不强制依赖屏幕截图（RGB/VLM）**、以结构化查询/自然语言指令驱动的 Benchmark 可行性最高。
-3. **多 Bot 原生能力是最大差异化卖点**：`steveX` 支持同时管理多个独立连接与 LLM 配置的 Bot，并且有统一 HTTP 入口（`POST /api/agents/:name/planner/message`）和预算控制，这使得 **多智能体协作/对抗类 Benchmark** 既好接入，又最容易跑出比传统单代理更亮眼的对比结果。
+更新：2026-12-07。范围：[仓库内 8 项评测](../../benchmarks/README.md)。分数来自历史版本和各自协议，不代表当前 main 的重跑结果。“可公平对比”指同协议重跑后可比，不等于已取得对照结果。
 
----
+| Benchmark | 适配进度与已跑结果 | 哪个 baseline 能公平对比 |
+| --- | --- | --- |
+| MineCollab | **有两臂实机入口**。MC 1.21.1；同 5 个双 Agent 合成任务，SteveX P3 **3/5**，Mindcraft P2 **5/5**。这是接入验收，旧 Mindcraft 多人记录存在开场对话未送达问题。[接入记录](MineCollab接入方案.md) · [运行指南](MineCollab使用流程.md) | 固定补丁版 Mindcraft，重新跑同任务、同模型、同预算、同裁判，并核对开场信息实际送达。可以比较整套系统；工具和通信机制不同，不能把差异单独归因于 planner。 |
+| PillagerBench | **有运行器与规则对手接入**。MC 1.19.4；#6 两名 DeepSeek 红队复用赛前战术，对被动蓝队，120 秒、原裁判 **83:0**。这是本地采集局，脚本与原始轨迹不在 Git；另有单 Agent、300 秒交餐调试，不能混算。[接入](PillagerBench接入方案.md) · [交餐复跑](PillagerBench作物采集复跑.md) | 优先固定同一个原版脚本对手、地图、红蓝角色、计时和裁判，比较不同策略。赛前调用单独记账，辅助投递权限一致。83:0 不能对比论文 TactiCrafter / CoT 胜率。 |
+| MARBLE Minecraft | **有冻结结果和复算脚本，无仓内实机运行器**。MC 1.19.2，三 Bot，100/100 有效终态；平均方块命中 **15.71%**、视图命中 **23.07%**，2 题满分。[冻结报告](MARBLE与MC-EvoBench冻结评测-2026-12-04.md) | 原生 MARBLE Engine 要在同题、同裁判和相同输出指标上重跑；公开协作总分不是几何命中率。若比较 planner，必须匹配蓝图可见性、建造脚本权限和动作预算。 |
+| VillagerBench | **有运行适配器与两种裁判记录**。Paper 1.19.2，官方建造裁判 idx 0–3、720 秒：平均方块 **0.292**、视图 **0.338**。自建 referee 的 24 题：**4/24** 整题成功，方块准确率 **12.0%**；历史预算和当前入口不一致。另有熔炼与逃脱冒烟。[报告](VillagerBench评测报告.md) · [入口](../../benchmarks/villagerbench/README.md) | VillagerAgent 用相同任务 ID、初态、人数、预算和官方裁判重跑。不要把 24 题 referee 批次与官方四题合并，也不能直接与论文整套协作指标比较。 |
+| Odyssey | **有资源子集适配**。用 1.19.2 专服和上游存档，自建 RCON 场景及库存判定；固定预算四次 **2/4**，另有一个预算不同的成功先导，混合描述 **3/5**。[报告](Odyssey评测报告.md) · [入口](../../benchmarks/odyssey/README.md) | 让 Odyssey / Voyager 在相同自建场景、资源初态与 RCON 判定下重跑，可比较系统表现。现有试次没有运行官方任务判定器，不对照原论文分数。 |
+| MC-EvoBench | **有冻结结果和复算脚本，无仓内实机运行器**。MineRL / MC 1.16.5，官方 external 接口，画面与键鼠，关闭分阶段 profile；正式 **0/12**，校准/探针 **3/7**，正式实际到达 28 阶段、通过 16。[冻结报告](MARBLE与MC-EvoBench冻结评测-2026-12-04.md) | 论文 Controller-backed / Planner-backed 仅作参考，除非对齐版本、初态、profile、观测、动作预算和计分。SteveX 1.21.11 无 RGB 木镐短链是衍生任务，不继承官方分数；可在同接口下做 JEPA 开/关与 MiniCPM 对照。 |
+| MineCEraft | **有离线意图基线、脚本和快照**。DeepSeek V4 Flash，723 题、747 轮、3530 项检查，加权 **83.92%**；评估生成建造计划，不是 Minecraft 实机建造。[报告](../mineceraft-stevex-intent-baseline-2026-12-03.md) · [快照](../../benchmarks/mineceraft/README.md) | 其他模型或提示词在同输入、同多轮协议、同计划解析器和同评估器下复跑。未核对论文各模型表是否同一口径，不直接排名；不与 MARBLE 几何命中率比较。 |
+| EviCraft | **有接口差距分析，未接入、无本地跑分**。现有 Mineflayer Agent 不能直接接管 EviCraft Runtime 的受控 Bot，也没有对齐它的知识存储与 tick budget。[差距分析](../mineceraft-stevex-intent-baseline-2026-12-03.md#附录evicraft-与-stevex-的结构性阻塞) | 先接通受控 Bot、动作桥、知识门控与原裁判，再在同条件比较 Tool / Voyager 等基线。不能用 SteveX 当前的区块查询充当受限感知条件。 |
 
-### 最值得做的 8 个 Mineflayer Benchmark 精选榜
+## 12 月 6 日补充：两套 DeepSeek 双臂阶段评测
 
-按 **「接入可行性 × 论文对标价值」** 从高到低排序：
+来源为组内 ZIP（SHA-256：`ddce3589366dc1c4693cb025aa15c31704ffb1229f27c7d2629f25f08c961239`）。按任务或配置、重复和臂，取首次有有效终态的尝试；PillagerBench 的每个计入局另以逐局 trial 的中立记分板终值与 match 记录交叉核对，不是重新运行裁判。两套均用 `deepseek-v4.1-flash`，不属于 [Unified JEPA v1](https://github.com/swallow-cell/steveX/releases/tag/jepa-unified-v1) 的实验。
 
-|  优先级  | Benchmark（出处）                                             | 开源仓库                            | 测试能力与任务规模                                                 | 与 `steveX` 的接口契合度                                                                                             | 建议接入时的适配要点（含 MC 版本）                                                                                                               | 可直接对比的论文/基线                                                                        |
-| :---: | --------------------------------------------------------- | ------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| **1** | **MineCollab**<br>（*Mindcraft*, 2025）                     | `mindcraft-bots/mindcraft`      | **多智能体具身协作**：烹饪、合成、蓝图建造（单/多 Bot 均可）                       | **极高**：Mindcraft 本身就是 Node.js + Mineflayer + **47 个参数化工具**，与 `steveX` 的 79 命令、现有 `craft/query` 及“采集-建造”契约天然同构 | MC 推荐 **1.21.1**（支持至 1.21.6，与你的 1.21.11 最接近）；只需把任务 JSON（`initial_inventory`、`target`、`timeout`）转成 `POST .../planner/message` 请求即可 | Mindcraft 官方基线（GPT-4o / Claude / DeepSeek 等多模型对比）                                  |
-| **2** | **MultiAgentBench (MARBLE)**<br>（ACL 2025 Main）           | `ulab-uiuc/MARBLE`              | **多智能体建筑建造**：`minecraft_main.jsonl` 共 **100 个标准化建筑任务**    | **极高**：纯文本状态与工具调用（原框架封装 11 个建造工具），Offline 服务端，多 Bot 分工直接复用 `steveX` 多 Agent 管理                                | 默认搭配 MC **1.19.2** 离线端（`localhost:25565`，可改端口）；用 `steveX` 的建造/查询命令替换其 11 个工具，按其里程碑 KPI 脚本算分                                       | **ACL 2025 主会基线**：含 **DeepSeek-R1**、GPT-4o 及不同协作拓扑的公开分数                            |
-| **3** | **VillagerBench**<br>（*VillagerAgent*, ACL 2024 Findings） | `cnsdqd-dyb/VillagerAgent`      | **复杂依赖协同**：建造、烹饪、密室逃脱（含空间/因果/时序依赖）                        | **极高**：纯文本环境状态 + 多 Bot 协调，无需视觉；几乎是 Mineflayer 多智能体领域的“必测基准”                                                   | 需启一个 **MC 1.19.2** 离线端加载其任务场景；把你的 `steveX` 多 Bot 控制接入其评估器（Completion / Efficiency / Balance）                                      | **VillagerAgent**、AgentVerse、**CausalMACE (EMNLP 2025)**、Gated Coordination (2026) |
-| **4** | **MineCEraft**<br>（ACL Anthology 2026）                    | `SewoongLee/mineCEraft`         | **单智能体建筑工程**：**723 条**专家手写自然语言建造指令（17 类，另有 25 题 `Lite` 版） | **极高**：纯文本输入、零 VLM 依赖；直接考察 `steveX` 的建造动作与 6 个创造命令在结构准确性与物理稳定性上的表现                                            | 无需手动裁判：跑完指令后，直接运行仓库的规则与物理计算脚本，自动评测方块准确率、工程安全性（Safety）与规划质量                                                                        | 2026 ACL 最新基线：Claude-4.5-Sonnet、GPT-5-mini、Gemini-3-Pro、Llama-4                    |
-| **5** | **PillagerBench**<br>（IEEE CoG 2025）                      | `aialt/PillagerBench`           | **实时团队对抗**：*Mushroom War*（抢占破坏）与 *Dash & Dine*（种植交付竞赛）    | **极高**：JSON/文本观察 + 仓库原生内置 **DeepSeek API** 支持；非常考验 `steveX` 的并发调度与 HTTP 调用/时长预算控制                             | 官方提供 Docker 环境与确定的**规则对手（Rule-based Opponents）**，可让 `steveX` 小队直接与论文同款对手打比赛，计算 Points、Sabotage 与胜率                                | **CoG 2025 基线**：LLM 团队 vs RL 基线（含 Token 消耗对比）                                      |
-| **6** | **MC-EvoBench**<br>（arXiv 2026.10 / ICLR 2027 投稿）         | `xzw-ustc/mc-bench-open-source` | **生存/合成能力链与经验迁移**：**80 个任务、19 条能力链**（木/石工具链等）             | **高**：自带 **Mineflayer bridge runner**（重置背包与位置 → 执行 → 校验目标物/方块），与你现有的 `task-crafting` 验收脚本高度重合                 | 把 `steveX` 封装为一个受测执行器接入其 bridge，即可直接把本地验收升级为标准的 **TSR / WGP / VMP** 指标（若 `steveX` 后续加入记忆/技能沉淀，还能直接测跨任务迁移）                         | 论文对比了 Controller-backed 与 Planner-backed 两大家族基线                                    |
-| **7** | **Odyssey Benchmark**<br>（IJCAI 2025）                     | `zju-vipa/Odyssey`              | **开放世界单智能体通用能力**：长程规划、动态即时规划、自主探索                         | **高**：纯 Mineflayer + 文本状态。注意 Odyssey 原生用“生成式 JS 组合技能”，而 `steveX` 用“79 个固定命令”，跑同一个任务集正好构成极佳的**控制架构对比**         | 需启 **MC 1.19** 离线服务端；将 Odyssey 三类任务的初始条件与完成判定接入 `src/benchmarks/`，直接比对各场景成功率                                                      | **Odyssey (IJCAI 2025)**、**Voyager** 及多款开源 LLM 基线                                  |
-| **8** | **EviCraft**<br>（arXiv 2026.11）                           | `AllenReder/EviCraft`           | **受限感知下的生存与探索审计**：Survival 与 Discovery 任务                 | **高**：Mineflayer 纯状态任务，专门对比“标准 `findBlock` 全加载区块查询（L）”与“仅视线/动作证据（G）”的差距                                       | `steveX` 拥有 **15 个查询命令**，跑 EviCraft 一方面可与 Voyager/Tool 基线比生存探索分，另一方面能定量证明 `steveX` 的查询接口在多大程度上遵循了真实感知边界                           | EviCraft 复现的 **Voyager**、Tool-based 与 Perception-grounded 基线                       |
+- [MineCollab 逐臂结果](../../benchmarks/minecollab/data/paired-2026-12-06.csv)：213 条 trial 记录，计入 194 条。A = Mindcraft，B = SteveX；MC 1.21.1；归档最终代码指纹 benchmark `ed73cf72d3130665`、SteveX `e9c975dbe9ae585e`，不视为 Git 提交。
+- [PillagerBench 逐局结果](../../benchmarks/pillagerbench/data/paired-2026-12-06.csv)：29 个 match 记录，计入 20 场共 100 局。A = TactiCrafter，B = SteveX；MC 1.19.4；SteveX 提交 `2808fe6b`。CSV 保留未除以 10 的原始分，复算分差时先按 `score_divisor` 换算。
+- [未计入的记录](paired-2026-12-06-excluded.csv)：含中止、基础设施异常、无终态或未被首次有效规则选中的档案条目。未计入不等于判零分。
 
----
+- **MineCollab**：352 题中有 **97 个配对任务**，Mindcraft **47/97**，SteveX **20/97**；两臂都成功 12，只有 Mindcraft 成功 35，只有 SteveX 成功 8，都失败 42。合成 23/40 vs 16/40，烹饪 19/42 vs 3/42，Hell's Kitchen 5/10 vs 1/10；建造 5 题两臂均未整题完成，平均蓝图完成度 40.7% vs 0.1%。这是历史整套系统对比：并行工位、共享 API 配额，汇总中限流次数为 A 15、B 1749，且 manifest 记录了代码哈希变更。不能把差距单独归因于规划器。
+- **PillagerBench**：**10 个配对配置**，每配置仅首个有效重复，每臂 50 有效局（每场 5 局，每局 120 秒）。TactiCrafter vs SteveX：平均分差 **4.99 vs -13.79**，平均配对差（SteveX 减 TactiCrafter）**-18.79**。SteveX 的 Dash & Dine 得分为 0，D&D 分数已除以 10。两臂同对手、种子及赛内计时，但 TactiCrafter 有赛外思考和跨局更新；这不是等总推理预算对照。另一次带赛前战术的 83:0 采集局不并入。
+- **JEPA release**：发布页标明源码 `c11e5940df11217af651aa9d4edd27b899594687`，为 MC 1.21.11 合成与橡木资源链提供离线预测与候选选择。现有 ZIP 没有给出该 release 在 MineCollab 或 PillagerBench 上的成绩；不要把这两个 DeepSeek 批次登记成 JEPA 验收。
 
-### 为什么另外几个热门 Benchmark 没进前 8？
+## 下一步优先级
 
-为了避免你在调研中走弯路，这里简要说明被排除的原因：
-- **MineAnyBuild**（NeurIPS 2025 D&B，开源）：虽然底层用了 Mineflayer 1.20.4，但核心评测对象是 **MLLM 多模态大模型**（包含约 2,000 道图片 VQA 和视觉刺激建图）。如果 `steveX` 一直保持 DeepSeek 纯文本链路，无法测全套；*(备选方案：若你后续接入 VLM，或者只取它无需图片的“文本指令生成蓝图”子集，可排在第 9 位。)*
-- **TeamCraft** / **MineLand**：强依赖 **RGB 图像流**或特定生理需求 Mod/插件，和 `steveX` 轻量级纯协议+命令接口的路线不匹配。
-- **TickingCollabBench** / **MirrorCraft** / **MineNPC-Task**：设计理念都非常契合（尤其是 `TickingCollabBench` 已在 HuggingFace 放出 634 个 YAML 配置），但目前检索到的公开信息中，完整的可一键复现的服务端编排/评测执行仓库尚未全部公开或文档尚不完备，现阶段开箱即用的工程确定性不如前 8 个。
+1. **先补 MineCollab 同题双臂对照。** 用同一批小样本确认目标和开场消息送达、日志可审计，再决定是否扩大；旧 **3/5 vs 5/5** 不作正式结论。
+2. **PillagerBench 单独整理对抗与采集两条协议。** #6 冻结为教师轨迹；若测活跃对手，先验证脚本正常运行，再开始计分。
+3. **JEPA / MiniCPM 单独做模型实验。** 固定环境、目标编码协议、观测、候选来源、执行器、终止条件和预算；若只想验证预测模块的作用，用同一提议器、同一候选集做 JEPA 开/关。DeepSeek 负责采集不等于它已是同输入 baseline。
 
----
-
-### 给 `steveX` 的分阶段落地建议（基于 `src/benchmarks/`）
-
-建议利用你空置的 `src/benchmarks/` 目录，做一个统一的 **Adapter（评测适配器）**，直接复用 `POST /api/agents/:name/planner/message` 驱动，分三步走：
-
-1. **第一阶段（零环境切换，最快出数）**：先接 **MineCollab**（1.21.x 兼容度最好）和 **MineCEraft-Lite**（25 题极速跑通）。这一步能在几天内同时拿到**多智能体协作**与**单智能体工程建造**两组顶会级基线对比。
-2. **第二阶段（Docker 起一个 MC 1.19.2 离线镜像，收割高引对比）**：跑通 **MultiAgentBench (MARBLE)**（直接比对 DeepSeek-R1 官方分）和 **VillagerBench**（对标 CausalMACE / VillagerAgent），再加上 **PillagerBench** 补全对抗维度。
-3. **第三阶段（深化单智能体技术栈验证）**：把你现有的 `craft/query/task-crafting` 验收脚本重构进 **MC-EvoBench** 与 **Odyssey / EviCraft** 的评测体系中，用“固定 79 命令层 vs 代码生成技能库（Odyssey/Voyager）”以及“15 个查询命令的感知边界（EviCraft）”讲出一个完整的系统工程故事。
+每批记录任务 ID、环境/代码版本、地图/种子、模型、观测和动作权限、队友/对手、预算、裁判、终态及证据位置。无裁判终态的基础设施异常单列，不算零分。
