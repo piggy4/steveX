@@ -10,7 +10,7 @@ const registryName = value => /^(?:minecraft:)?[a-z0-9_]+$/i.test(value)
 const slotReference=require('./slot_scope').isSlotRef
 const field = (name, check, expected, values) => ({ name, check, expected, values })
 const enumField = (name, values) => field(name, value => values.includes(value.toLowerCase()), values.join(' | '), values)
-const contracts = Object.fromEntries('pos hp hunger oxygen inventory gamemode xp time weather window jump stop collect'.split(' ').map(name => [name, { usage:name, min:0, fields:[] }]))
+const contracts = Object.fromEntries('pos hp hunger oxygen inventory gamemode xp time weather window jump stop collect observe'.split(' ').map(name => [name, { usage:name, min:0, fields:[] }]))
 Object.assign(contracts, {
   inventory:{usage:'inventory [slots]',min:0,fields:[enumField('mode',['slots'])]},
   slotinfo:{usage:'slotinfo <ref>',min:1,fields:[field('slot',slotReference,'a typed slot reference')]},

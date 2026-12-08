@@ -3,7 +3,7 @@ const { Vec3 } = require('vec3')
 // Versions whose throw and item physics match the model below (same Player.drop velocity, 40-tick pickup delay,
 // gravity, drag and ground friction in the 1.19.4 and 1.21.11 sources) and that passed the live pickup check
 // in scripts/drop-assist-live.js.
-const supportedVersions = new Set(['1.19.4', '1.21.1'])
+const supportedVersions = new Set(['1.19.4', '1.21.1', '1.21.11'])
 const floors = new Set(['stone', 'smooth_stone', 'andesite', 'polished_andesite', 'cobblestone', 'dirt', 'grass_block'])
 const air = new Set(['air', 'cave_air', 'void_air'])
 const radius = 0.125
@@ -15,7 +15,7 @@ const pickupMargin = 0.04
 
 // Player.drop and ItemEntity.tick, Java 1.19.4 (unchanged through 1.21.11). Only the dry, flat-floor
 // branch is modeled; unsupported cells invalidate a candidate.
-function simulateThrow(origin, target, yaw, pitch, sample, cellSupported) {
+function simulateThrow(origin, target, yaw, pitch, sample, cellSupported, allowSelfPickup = false) {
   const [jx, jy, jz] = sample
   let x = origin.x, y = origin.y + 1.62 - 0.3, z = origin.z
   let vx = -Math.sin(yaw) * Math.cos(pitch) * 0.3 + jx
@@ -43,7 +43,7 @@ function simulateThrow(origin, target, yaw, pitch, sample, cellSupported) {
     // If the sender can collect first or at the same time, server tick order
     // or an early pickup can invalidate the delivery.
     const senderClearance = Math.max(Math.abs(x - origin.x), Math.abs(z - origin.z)) - pickupWidth
-    if (y < origin.y + 2.3 && senderClearance < pickupMargin) return null
+    if (!allowSelfPickup && y < origin.y + 2.3 && senderClearance < pickupMargin) return null
     const recipientClearance = Math.min(target.y + 2.3 - y,
       pickupWidth - Math.abs(x - target.x), pickupWidth - Math.abs(z - target.z))
     if (recipientClearance >= pickupMargin) return {tick, margin:Math.min(senderClearance,recipientClearance)}
@@ -57,26 +57,31 @@ for (let direction = 0; direction < 8; direction++) {
   for (const vertical of [-0.1, 0, 0.1]) samples.push([Math.cos(angle) * 0.02, vertical, Math.sin(angle) * 0.02])
 }
 
-function findThrowAim(bot, sender, target) {
+function assessThrow(bot, sender, target) {
   const origin = sender.position, destination = target.position
+  const distance = origin.distanceTo(destination)
+  if (distance > 6) return { reason: 'out_of_range', distance }
   if (!supportedVersions.has(bot.version) || !sender.onGround || bot.getControlState?.('sneak') ||
       (sender.eyeHeight !== undefined && Math.abs(sender.eyeHeight - 1.62) > 0.01) || !Number.isInteger(origin.y) ||
-      Math.abs(destination.y - origin.y) > 0.05 || origin.distanceTo(destination) > 6) return null
+      Math.abs(destination.y - origin.y) > 0.05) return { reason: 'unavailable', distance }
   const cache = new Map()
-  const cellSupported = (x, y, z) => {
+  const cell = (x, y, z) => {
     const key = [x, y, z].join(',')
     if (!cache.has(key)) {
-      const name = bot.blockAt(new Vec3(x, y, z))?.name
+      const block = bot.blockAt(new Vec3(x, y, z))
       const floor = bot.blockAt(new Vec3(x, origin.y - 1, z))?.name
-      cache.set(key, air.has(name) && (floors.has(floor) || floor?.endsWith('_planks') === true))
+      const flat = floors.has(floor) || floor?.endsWith('_planks') === true
+      cache.set(key, !flat ? 'unsupported' : air.has(block?.name) ? 'clear' :
+        block?.boundingBox === 'block' ? 'blocked' : 'unsupported')
     }
     return cache.get(key)
   }
+  const clear = (...pos) => cell(...pos) === 'clear'
   const yaw = Math.atan2(origin.x - destination.x, destination.z - origin.z)
   let best = null
   for (let degrees = -55; degrees <= 45; degrees += 5) {
     const pitch = degrees * Math.PI / 180
-    const hits = samples.map(sample => simulateThrow(origin, destination, yaw, pitch, sample, cellSupported))
+    const hits = samples.map(sample => simulateThrow(origin, destination, yaw, pitch, sample, clear))
     if (hits.some(tick => tick === null)) continue
     const latest = Math.max(...hits.map(hit => hit.tick))
     const margin = Math.min(...hits.map(hit => hit.margin))
@@ -84,7 +89,20 @@ function findThrowAim(bot, sender, target) {
       best = { yaw, pitch, latest, margin }
     }
   }
-  return best
+  if (best) return { aim: best, distance }
+  // Counterfactual checks explain a rejection; they never authorize a throw.
+  const admits = (check, maxPitch, allowSelfPickup) => {
+    for (let degrees = -55; degrees <= maxPitch; degrees += 5) {
+      const pitch = degrees * Math.PI / 180
+      if (samples.every(sample => simulateThrow(origin, destination, yaw, pitch, sample, check, allowSelfPickup))) return true
+    }
+    return false
+  }
+  if (admits((...pos) => cell(...pos) !== 'unsupported', 45, false)) return { reason: 'blocked', distance }
+  if (Math.max(Math.abs(origin.x - destination.x), Math.abs(origin.z - destination.z)) < pickupWidth &&
+      admits(clear, 90, true)) return { reason: 'too_close', distance }
+  return { reason: 'unavailable', distance }
 }
 
-module.exports = { supportedVersions, simulateThrow, findThrowAim }
+const findThrowAim = (bot, sender, target) => assessThrow(bot, sender, target).aim ?? null
+module.exports = { supportedVersions, simulateThrow, findThrowAim, assessThrow }

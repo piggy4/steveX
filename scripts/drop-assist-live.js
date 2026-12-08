@@ -79,8 +79,10 @@ async function main() {
   const results = []
   try {
     await wait(() => log.includes('Done ('), 'server start', 180000)
-    send('gamerule doDaylightCycle false', 'gamerule doWeatherCycle false', 'gamerule randomTickSpeed 0',
-      'scoreboard objectives add dropcheck dummy', 'fill 6 -61 -2 11 -61 3 stone')
+    const rules = version === '1.21.11'
+      ? ['gamerule advance_time false', 'gamerule advance_weather false', 'gamerule random_tick_speed 0']
+      : ['gamerule doDaylightCycle false', 'gamerule doWeatherCycle false', 'gamerule randomTickSpeed 0']
+    send(...rules, 'scoreboard objectives add dropcheck dummy')
     const {commands, queryNames} = loadCommands()
     agent = new SteveXAgent({minecraft: {host: '127.0.0.1', port, username: 'Sender', version, auth: 'offline'}}, 'Sender', commands, {queryNames})
     agent.start()
@@ -99,8 +101,13 @@ async function main() {
           receiver.entity.position.distanceTo(new Vec3(tx, Y, tz)) < 0.01 &&
           bot.players.Receiver?.entity?.position.distanceTo(new Vec3(tx, Y, tz)) < 0.01 &&
           bot.inventory.items().some(i => i.name === 'bread'), `${c.name} setup`, 15000)
+        if (c.floor === 'stone') {
+          send('fill 6 -61 -2 11 -61 3 stone')
+          await wait(() => bot.blockAt(new Vec3(Math.floor(fx), Y - 1, Math.floor(fz)))?.name === 'stone', 'stone floor fixture', 5000)
+        }
         await sleep(500)
         const floor = bot.blockAt(new Vec3(Math.floor(fx), Y - 1, Math.floor(fz)))?.name
+        if (floor !== c.floor) throw Error(`Unexpected floor in ${c.name}: ${floor}`)
         const res = await agent.executeCommand('drop bread 1 to Receiver', {signal: AbortSignal.timeout(15000)})
         await sleep(res.ok ? 5000 : 1000) // pickup delay is 40 ticks; the model accepts pickup by tick 80
         const got = await count('Receiver'), kept = await count('Sender'), left = await items()

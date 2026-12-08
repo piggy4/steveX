@@ -26,7 +26,7 @@ test('system stays English and identical across tasks, histories and window chan
   assert.match(user, /WINDOW: minecraft:furnace/)
   assert.match(user, /COMMANDS:/)
   assert.match(user, /背包观测/)
-  const catalog = user.split('COMMANDS:\n')[1].split('\n\nWINDOW:')[0]
+  const catalog = user.split('COMMANDS:\n')[1].split('\n\nGOAL:')[0]
   assert.doesNotMatch(catalog, /[\u3400-\u9fff]/)
   assert.match(catalog, /\[State and environment\]/)
 })
@@ -43,8 +43,20 @@ test('English catalogs preserve multilingual task and follow-up input verbatim',
   assert.ok(f.calls[1][1].content.includes(JSON.stringify([note])))
   for (const messages of f.calls) {
     assert.equal(messages[0].content, system)
-    assert.doesNotMatch(messages[1].content.split('\n\nWINDOW:')[0], /[\u3400-\u9fff]/)
+    assert.doesNotMatch(messages[1].content.split('\n\nGOAL:')[0], /[\u3400-\u9fff]/)
   }
+})
+test('window commands and timeline changes leave the default catalog and goal prefix intact', async () => {
+  const f = fixture()
+  const brain = new Brain(f.agent, {}, f.bus, { allowedCommands: ['pos', 'furnace', 'window'] })
+  const before = await brain.gatherState()
+  assert.equal(brain.pickCommand('window'), null)
+  f.agent.bot.currentWindow = { type: 'minecraft:furnace' }
+  brain.remember('pos', 'position')
+  const after = await brain.gatherState()
+  assert.equal(after.split('\n\nWINDOW:')[0], before.split('\n\nWINDOW:')[0])
+  assert.match(after, /ADDITIONAL AVAILABLE COMMANDS:[\s\S]*^furnace /m)
+  assert.equal(brain.pickCommand('window'), 'window')
 })
 test('one-step task changes goal, clears old history and performs exactly one command', async () => {
   const f = fixture(); f.brain.remember('old', 'old task')

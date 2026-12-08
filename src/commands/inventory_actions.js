@@ -46,15 +46,21 @@ function dropAction(name) {
     let throwAim
     if (recipient) {
       if (requested > item.count) return failure('DROP_ASSIST_SINGLE_STACK_REQUIRED', 'Assisted throw must use one stack')
-      const { supportedVersions, findThrowAim } = require('./drop_trajectory')
+      const { supportedVersions, assessThrow } = require('./drop_trajectory')
       if (!supportedVersions.has(bot.version)) return failure('DROP_ASSIST_UNSUPPORTED_VERSION', `Assisted throw requires Minecraft ${[...supportedVersions].join(' or ')}`)
       const player = Object.values(bot.players ?? {}).find(p => p.username?.toLowerCase() === recipient.toLowerCase())
       const target = player?.entity
       if (!target?.position || target.id === bot.entity?.id) return failure('DROP_RECIPIENT_UNAVAILABLE', 'Recipient must be a different loaded player')
       const sender = bot.entity
       const origin = sender.position.clone(), destination = target.position.clone()
-      const aim = findThrowAim(bot,sender,target)
-      if (!aim) return failure('DROP_TRAJECTORY_UNAVAILABLE', 'No viable assisted throw from the current standing position; nothing was dropped. Move to a different position before retrying. A plain drop does not confirm delivery')
+      const { aim, reason, distance } = assessThrow(bot,sender,target)
+      if (!aim) {
+        const range = `${distance.toFixed(2)} blocks`
+        if (reason === 'out_of_range') return failure('DROP_TARGET_OUT_OF_RANGE', `Recipient is ${range} away; assisted throws require at most 6 blocks. Move closer; nothing was dropped`)
+        if (reason === 'too_close') return failure('DROP_TARGET_TOO_CLOSE', `Recipient is ${range} away and nearby landings may be picked up by you. Move a little farther away; nothing was dropped`)
+        if (reason === 'blocked') return failure('DROP_TRAJECTORY_BLOCKED', `A block obstructs the assisted throw at ${range}. Find a clear throwing position; nothing was dropped`)
+        return failure('DROP_TRAJECTORY_UNAVAILABLE', `No viable assisted throw at ${range} from the current standing position; nothing was dropped. Check terrain or change position. A plain drop does not confirm delivery`)
+      }
       await require('../agent/sent_rotation').lookAndWaitForSentRotation(bot, Math.PI - aim.yaw, -aim.pitch, signal)
       signal?.throwIfAborted()
       if (bot.entity !== sender || !sender.onGround || player.entity !== target || sender.position.distanceTo(origin) > 0.05 ||

@@ -1,0 +1,15 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const { loadCommands } = require('../src/commands')
+const { buildAgentGrammar } = require('../scripts/generate-agent-gbnf')
+
+test('fixed grammar covers the entire standard Agent catalog without management commands', () => {
+  const grammar = buildAgentGrammar()
+  const names = loadCommands().list.filter(c => c.llmDefaultVisible || c.name === 'observe').map(c => c.name).sort()
+  assert.equal(grammar.split('\n')[0], 'root ::= ' + names.map(name => `cmd-${name}`).join(' | '))
+  assert.deepEqual([...grammar.matchAll(/^cmd-([a-z]+) ::=/gm)].map(match => match[1]), names)
+  assert.equal(buildAgentGrammar(), grammar)
+  assert.match(grammar, /^cmd-station ::=.*"crafter".*"beacon"/m)
+  assert.match(grammar, /^cmd-drop ::=.*"to" sp player/m)
+  assert.match(grammar, /^cmd-right ::= "right" sp \("up" \| \("click" \| "down"\) \(sp hand\)\?\)$/m)
+})

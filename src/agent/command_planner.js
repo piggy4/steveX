@@ -39,7 +39,13 @@ class CommandPlanner {
     this.pending = handle
     handle.result = Promise.resolve().then(async () => {
       controller.signal.throwIfAborted()
-      emit('input', { input: context.at(-1)?.content || '', prompt: context.at(-1)?.content || '', messages: context })
+      const traceMessages = context.map(message => Array.isArray(message.content) ? {
+        ...message, content: message.content.map(part => part.type === 'image_url'
+          ? { type: 'image_url', image_url: { url: '[image omitted]' } } : part),
+      } : message)
+      const last = traceMessages.at(-1)?.content
+      const input = Array.isArray(last) ? last.map(part => part.type === 'text' ? part.text : '[image omitted]').join('\n') : last || ''
+      emit('input', { input, prompt: input, messages: traceMessages })
       // One provider session per task; untasked decisions share the agent connection's session.
       const sessionId = taskId || this.identity.sessionId || null
       const output = await this.llm.chat(context, { signal: controller.signal, sessionId, onUsage: value => { usage = modelUsage(value) } })

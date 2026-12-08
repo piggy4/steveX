@@ -25,7 +25,8 @@ class SteveXAgent {
     this.eventBus = options.eventBus || null
     this.bot = null
     this.movements = null
-    this.commands = commands
+    this.plannerVisionEnabled = config.brain?.vision === true && Boolean(options.renderService)
+    this.commands = this.plannerVisionEnabled ? commands : Object.fromEntries(Object.entries(commands).filter(([name]) => name !== 'observe'))
     this.connected = false
     this.connecting = false
     this.queryNames = options.queryNames || new Set()
@@ -306,6 +307,35 @@ class SteveXAgent {
       return { ok: true, observation: { agentId: frame.agentId, agentName: this.name, sessionId: this.sessionId, revision: ++this.observationRevision,
         observedAt: new Date(frame.timestamp).toISOString(), sources: frame.previewOnly ? ['rgb', 'depth'] : ['rgb', 'depth', 'client-nbt'], frame } }
     } catch (error) { return { ok: false, cancelled: error.name === 'AbortError', error: error.message } }
+  }
+
+  async observeForPlanner(options = {}) {
+    if (!this.plannerVisionEnabled) return { ok: false, errorCode: 'OBSERVE_DISABLED', error: 'Observation is unavailable' }
+    const task = this.brainLoop?.task
+    const revision = task?.revision
+    const sessionId = this.sessionId
+    const request = {}
+    this.plannerCapture = request
+    this.plannerFrame = null
+    const result = await this.captureObservation({ ...options, perspective: 'first-person' })
+    if (!result.ok) return result
+    const { frame, observedAt } = result.observation
+    const png = await this.renderService.readRgb(this, frame)
+    options.signal?.throwIfAborted()
+    if (this.plannerCapture !== request || !this.isOnline() || this.sessionId !== sessionId ||
+      this.brainLoop?.task !== task || task?.revision !== revision) {
+      return { ok: false, errorCode: 'OBSERVATION_SUPERSEDED', error: 'Observation no longer belongs to the current context' }
+    }
+    this.plannerFrame = { task, revision, sessionId, observedAt, url: 'data:image/png;base64,' + png.toString('base64') }
+    return { ok: true, observedAt, output: `First-person image captured at ${observedAt}` }
+  }
+
+  takePlannerImage(task) {
+    const frame = this.plannerFrame
+    if (!this.plannerVisionEnabled || !frame || frame.sessionId !== this.sessionId ||
+      frame.task !== task || frame.revision !== task?.revision) return null
+    this.plannerFrame = null
+    return frame
   }
 
   /** Whether the bot is connected and spawned. */

@@ -12,7 +12,7 @@ test('every command has exactly one category, with no stale category entries', (
   const names = categories.flatMap(c => c.names.split(' '))
   assert.equal(new Set(names).size, names.length)
   assert.deepEqual([...names].sort(), list.map(c => c.name).sort())
-  assert.equal(groupCommands(list).flatMap(c => c.commands).length, 60)
+  assert.equal(groupCommands(list).flatMap(c => c.commands).length, 61)
   assert.equal(groupCommands(list)[0].commands.length, 15)
   assert.throws(() => categoryFor('unregistered'), /Missing/)
 })
@@ -45,7 +45,7 @@ test('move stop replaces stand without duration or immediate global cancellation
   const { commands, list } = loadCommands()
   assert.equal(commands.stand, undefined)
   assert.equal(new Brain({}, {}, {}).pickCommand('stand'), null)
-  assert.equal(list.length, 60)
+  assert.equal(list.length, 61)
   let clears = 0
   const bot = { clearControlStates() { clears++ } }
   assert.equal((await commands.move(bot, ['stop'])).ok, true)
@@ -107,7 +107,7 @@ test('acceptance checklist sections follow the shared catalog without duplicate 
   const groups = groupCommands(loadCommands().list)
   const allNames = []
   for (const [index, group] of groups.entries()) {
-    const kind = group.id === 'query' ? 'query' : group.id === 'creative' ? '入口' : 'action'
+    const kind = ['query', 'vision'].includes(group.id) ? 'query' : group.id === 'creative' ? '入口' : 'action'
     // The retained Chinese acceptance checklist is independent of English catalog titles.
     const heading = doc.split('\n').map(line => line.trim()).find(line => line.startsWith(`## ${index + 3}. `))
     assert.ok(heading)

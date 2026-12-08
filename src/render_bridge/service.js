@@ -53,6 +53,14 @@ class SharedRenderService {
       memoryNamespace: this.config.memoryNamespace, state: result?.ok ? result.data : null, error: result && !result.ok ? result.error : null }
   }
 
+  async readRgb(agent, frame) {
+    const bridge = this.bridges.get(agent)
+    if (!bridge || frame.agentId !== bridge.agentId || !/^[a-f0-9-]{36}$/i.test(frame.frameId)) {
+      throw new Error('Invalid RGB frame for agent')
+    }
+    return require('node:fs/promises').readFile(path.join(bridge.outputDir, frame.frameId + '.png'))
+  }
+
   async queryNbt(name, params) {
     if (this.closed) throw new Error('Renderer service is closed')
     const agentId = this.ids.get(name)
