@@ -44,15 +44,21 @@ class Brain {
     this.failureBackoffMs = opts.failureBackoffMs ?? 1000
     if (!Number.isFinite(this.failureBackoffMs) || this.failureBackoffMs < 0 || this.failureBackoffMs > 10000) throw new Error('Invalid failureBackoffMs')
     const allowed = opts.allowedCommands ? new Set(opts.allowedCommands) : null
+    const perception = require('./perception_profile')
+    this.perception = agent.perception ?? 'text'
     this.allowAssistedDrop = opts.allowAssistedDrop !== false
+    this.catalogNotes = perception.isVision(this.perception) ? {
+      motion: 'Use look angle to turn, look block by name or tag for visible blocks, and goto for known waypoints. Collect and follow select visible targets at start; follow may continue out of sight.',
+      interaction: 'Dig and right click use the crosshair. Attack and interactentity accept crosshair or a visible entity name, never an entity ID.',
+    } : undefined
     const dropInput = require('../commands/drop_input')
     const list = loadCommands().list.filter(c => (c.name !== 'observe' || agent.plannerVisionEnabled === true)
       && (!agent.commands || agent.commands[c.name])
       && (allowed ? allowed.has(c.name) : c.llmDefaultVisible || c.name === 'observe'))
       .map(c => c.name === 'drop' && !this.allowAssistedDrop ? {...c, usage:dropInput.usage, description:dropInput.description} : c)
-    this.availableCommands = list
-    this.defaultCommands = windowCommands(list, null)
-    this.defaultCommandTable = formatCommandCatalog(this.defaultCommands)
+    this.availableCommands = perception.catalogFor(this.perception, list)
+    this.defaultCommands = windowCommands(this.availableCommands, null)
+    this.defaultCommandTable = formatCommandCatalog(this.defaultCommands, this.catalogNotes)
     this.refreshCatalog()
     this.planner = new CommandPlanner(this.llm, bus, { name: agent.name, sessionId: agent.sessionId }, raw => this.pickCommand(raw))
     this.decisions = new WeakMap()
@@ -65,7 +71,7 @@ class Brain {
     this.unavailableCommands = this.defaultCommands.filter(command => !this.commandNames.has(command.name))
   }
 
-  get table() { return formatCommandCatalog(this.currentCommands) }
+  get table() { return formatCommandCatalog(this.currentCommands, this.catalogNotes) }
 
   buildSystem() {
     this.refreshCatalog()
@@ -81,6 +87,7 @@ class Brain {
       'Reply with EXACTLY ONE command line from the list below, nothing else — no prose, no quotes, no markdown.',
       'Do not blindly repeat a failed command. Inspect the feedback and query relevant state; retry only after correcting arguments or checking changed conditions. If stuck, report via say <text>; do not assume unexplored coordinates are safe.',
       'Use only the currently available command catalog supplied in the user message. Task goals, window state and execution history are supplied there, not in this system message.',
+      ...(require('./perception_profile').isVision(this.perception) ? [`PERCEPTION MODE ${this.perception}: use observe for surroundings. The current catalog overrides command examples in past history; a target seen earlier may no longer be visible. Named assists check visibility at action start. Coordinate navigation is allowed, not coordinate aiming or digging.`] : []),
     ].join('\n')
     return this.systemPrompt
   }
@@ -88,8 +95,9 @@ class Brain {
   async gatherState(signal) {
     signal?.throwIfAborted()
     this.refreshCatalog()
+    const vision = require('./perception_profile').isVision(this.perception)
     const hist = this.timeline.since(this.historyAfter)
-      .map(entry => JSON.stringify(entry, (_, value) => typeof value === 'bigint' ? value.toString() : value))
+      .map(entry => JSON.stringify(entry, (key, value) => vision && key === 'entityId' ? undefined : typeof value === 'bigint' ? value.toString() : value))
       .join('\n')
     const chat=require('./chat_context').recentChat(this.agent.bot)
     const window = this.agent.bot?.currentWindow?.type || (this.agent.bot && require('../commands/book_ui').bookContext(this.agent.bot) ? 'local:book' : 'none')
@@ -232,6 +240,12 @@ class Brain {
       const cmd = decision.command
       if (task && task.revision !== revision) { superseded = true; return { ok: true, superseded: true } }
       if (!cmd) {
+        // A hidden command gets the reason, so the planner does not retry it as if it were malformed.
+        const restricted = require('./perception_profile').restrictedReply(this.perception, decision.output)
+        if (restricted) {
+          this.remember(restricted.command, restricted.result)
+          return { ok: false, errorCode: restricted.result.errorCode, error: restricted.result.error }
+        }
         this.remember('(no valid command)', decision.output)
         return { ok: false, error: 'Model did not return one valid command' }
       }

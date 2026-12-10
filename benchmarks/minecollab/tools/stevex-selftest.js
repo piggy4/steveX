@@ -26,7 +26,7 @@ async function main() {
   restoreWorld(config, worldFor(task))
   const server = await startServer(config, { logFile: path.join(outDir, 'server.log') })
   const rcon = await connectRcon(config.server.rcon)
-  const agents = arm.launch(config, { task, names, outDir, timeoutSec: 60 })
+  const agents = await arm.launch(config, { task, names, outDir, timeoutSec: 60 })
   const base = `http://127.0.0.1:${config.stevex.webPort}`
   const command = async (name, text) => (await (await fetch(`${base}/api/agents/${name}/command`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ command: text }) })).json())

@@ -27,10 +27,22 @@ for(const [name,properties] of [['chest',{}],['stone_slab',{type:'bottom'}],['st
 test('look modes report first obstruction, including entities; turning is not target success',async()=>{
   const {bot,blocks}=fixture('chest'),wall=Block.fromStateId(data.blocksByName.stone.defaultState,0);wall.position=new Vec3(0,1,-1);blocks.push(wall)
   let r=await handler(bot,['block','0','1','0']);assert.equal(r.targetMatched,false);assert.equal(r.crosshair.name,'stone')
-  r=await handler(bot,['at','.5','1.5','.5']);assert.equal(r.crosshair.name,'stone')
   r=await handler(bot,['angle','0','0']);assert.equal(r.crosshair.name,'stone')
   bot.entities={2:{id:2,name:'cow',position:new Vec3(.5,0,-1.7),width:.6,height:1.8}}
   r=await handler(bot,['block','0','1','0']);assert.equal(r.crosshair.type,'entity');assert.equal(r.targetMatched,false)
+})
+test('vision named aim uses selection shapes and refuses a simulated wall before turning',async()=>{
+  const {bot,block,blocks}=fixture('stone_slab',{type:'top'})
+  bot.registry=data
+  bot.entity.yaw=Math.PI
+  bot.findBlock=({useExtraInfo})=>useExtraInfo(block)?block:null
+  const options={visibleTargetsOnly:true}
+  const r=await handler(bot,['block','stone_slab'],null,options)
+  assert.equal(r.ok,true);assert.equal(r.targetMatched,true)
+  const wall=Block.fromStateId(data.blocksByName.stone.defaultState,0);wall.position=new Vec3(0,1,-1);blocks.push(wall)
+  const yaw=bot.entity.yaw,pitch=bot.entity.pitch
+  assert.equal((await handler(bot,['block','stone_slab'],null,options)).errorCode,'BLOCK_NOT_FOUND')
+  assert.deepEqual([bot.entity.yaw,bot.entity.pitch],[yaw,pitch])
 })
 test('look block rejects missing shapes/decimal grids; relative offsets floor feet; far targets are not crosshair hits',async()=>{
   const {bot}=fixture('chest')

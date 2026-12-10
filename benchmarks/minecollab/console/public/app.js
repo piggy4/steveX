@@ -63,9 +63,11 @@ setInterval(refreshState, 1500)
 function renderTop() {
   const s = S.state, c = s.counts
   const pct = n => `${(100 * n / s.total).toFixed(2)}%`
+  const vision = s.perception && s.perception !== 'text'
   $('#progress').replaceChildren(
     h('b', {}, `实验 ${s.experiment}`),
-    h('span', {}, `都执行过 ${c.both}/${s.total}`),
+    ...(vision ? [h('span', { class: 'badge-vision', title: `steveX 感知档位 ${s.perception}；只跑 B 臂` }, '视觉')] : []),
+    h('span', {}, vision ? `steveX 执行过 ${c.both + c.stevex}/${s.total}` : `都执行过 ${c.both}/${s.total}`),
     h('div', { class: 'bar', title: `都执行过 ${c.both}，只有 mindcraft ${c.mindcraft}，只有 stevex ${c.stevex}` },
       h('i', { style: `width:${pct(c.both)};background:var(--ok)` }), h('i', { style: `width:${pct(c.mindcraft)};background:var(--a)` }), h('i', { style: `width:${pct(c.stevex)};background:var(--b)` })),
     h('span', {}, `队列 ${s.queue.length} 个任务`),
@@ -77,7 +79,8 @@ function renderSide() {
   const sel = $('#expSelect')
   const names = s.experiments.map(e => e.name)
   if (sel.dataset.v !== names.join('|') + s.experiment) {
-    sel.replaceChildren(...names.map(n => h('option', { value: n, selected: n === s.experiment }, n)))
+    sel.replaceChildren(...s.experiments.map(e => h('option', { value: e.name, selected: e.name === s.experiment },
+      e.perception && e.perception !== 'text' ? `${e.name}（视觉）` : e.name)))
     sel.dataset.v = names.join('|') + s.experiment
   }
   $('#sideLanes').replaceChildren(...s.lanes.map(l => h('div', {}, h('span', {}, `工位 ${l.id}`), h('span', {}, l.current ? `#${l.current.no}` : LANE_ST[l.status] || l.status))))
@@ -88,9 +91,10 @@ $('#expSelect').onchange = async e => {
   catch (err) { alert(err.message); refreshState() }
 }
 $('#newExp').onclick = async () => {
-  const name = prompt('新实验名（字母、数字、_ . -）：')
+  const vision = $('#newExpVision').checked
+  const name = prompt(`新实验名（字母、数字、_ . -）${vision ? '\n将开启视觉：steveX 用 vision-assisted 档，只跑 B 臂，只用一个串行工位' : ''}：`)
   if (!name) return
-  try { await api('/api/experiment', { name, create: true }); S.tasks = null; resetPanels(); await refreshState() } catch (err) { alert(err.message) }
+  try { await api('/api/experiment', { name, create: true, vision }); $('#newExpVision').checked = false; S.tasks = null; resetPanels(); await refreshState() } catch (err) { alert(err.message) }
 }
 
 // ── pages ──

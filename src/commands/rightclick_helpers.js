@@ -1,5 +1,4 @@
 const { counts } = require('./operation_result')
-const {RaycastIterator}=require('prismarine-world').iterators
 const {vanillaOutline}=require('./block_outlines')
 function placementCounts(bot) {
   const totals=counts(bot),offhand=bot.inventory?.slots?.[45]
@@ -58,22 +57,43 @@ function aimedBlock(bot) {
   if(!bot.world?.raycast)return bot.blockAtCursor(4.5)
   const self=bot.entity,eye=self.position.offset(0,self.eyeHeight??self.height,0),{Vec3}=require('vec3')
   const direction=new Vec3(-Math.sin(self.yaw)*Math.cos(self.pitch),Math.sin(self.pitch),-Math.cos(self.yaw)*Math.cos(self.pitch))
-  return bot.world.raycast(eye,direction,4.5,(block,ray)=>{
+  return raycastSelectableBlock(bot,eye,direction,4.5)
+}
+function raycastSelectableBlock(bot,eye,direction,distance) {
+  return bot.world.raycast(eye,direction,distance,(block,ray)=>{
     const hit=ray.intersect(controlBaseShapes(block,bot.version)||[],block.position)
     if(!hit)return false
     block.face=hit.face;block.intersect=hit.pos;return true
   })
 }
+// Forward-only ray/box distance like vanilla AABB.clip: null when the box is behind the eye or missed;
+// 0 when the eye is inside the box (vanilla then picks that entity at distance 0).
+function rayBoxDistance(origin,direction,box) {
+  let near=-Infinity,far=Infinity
+  for(const [axis,i] of [['x',0],['y',1],['z',2]]){
+    const o=origin[axis],d=direction[axis],lo=box[i],hi=box[i+3]
+    if(Math.abs(d)<1e-12){ if(o<lo||o>hi)return null; continue }
+    let t1=(lo-o)/d,t2=(hi-o)/d
+    if(t1>t2)[t1,t2]=[t2,t1]
+    near=Math.max(near,t1);far=Math.min(far,t2)
+    if(near>far)return null
+  }
+  if(far<0)return null
+  return Math.max(near,0)
+}
 function aimedEntity(bot,block) {
   const self=bot.entity,eye=self.position.offset(0,self.eyeHeight??self.height,0)
   const {Vec3}=require('vec3'),direction=new Vec3(-Math.sin(self.yaw)*Math.cos(self.pitch),Math.sin(self.pitch),-Math.cos(self.yaw)*Math.cos(self.pitch))
-  const limit=Math.min(4.5,block?.intersect?.distanceTo(eye)??4.5),ray=new RaycastIterator(eye,direction,limit)
+  const limit=Math.min(4.5,block?.intersect?.distanceTo(eye)??4.5)
   let selected=null,distance=limit
   for(const e of Object.values(bot.entities||{})){
     if(e.id===self.id||!e.position||!Number.isFinite(e.width)||!Number.isFinite(e.height)||['item','experience_orb','arrow','spectral_arrow','snowball','egg','potion','firework_rocket'].includes(e.name))continue
-    const half=e.width/2,hit=ray.intersect([[-half,0,-half,half,e.height,half]],e.position)
-    if(hit&&eye.distanceTo(hit.pos)<distance){distance=eye.distanceTo(hit.pos);selected={entity:e,point:hit.pos}}
+    // Vanilla picking never selects spectators, e.g. a renderer spectating this agent from its eye position.
+    if(e.type==='player'&&bot.players?.[e.username]?.gamemode===3)continue
+    const half=e.width/2,p=e.position
+    const t=rayBoxDistance(eye,direction,[p.x-half,p.y,p.z-half,p.x+half,p.y+e.height,p.z+half])
+    if(t!==null&&t<distance){distance=t;selected={entity:e,point:eye.plus(direction.scaled(t))}}
   }
   return selected
 }
-module.exports={placementCounts,opensWindow,interactive,airUse,blockClick,aimedEntity,aimedBlock,controlBaseShapes,cropSelectionShape}
+module.exports={placementCounts,opensWindow,interactive,airUse,blockClick,aimedEntity,aimedBlock,controlBaseShapes,cropSelectionShape,raycastSelectableBlock}

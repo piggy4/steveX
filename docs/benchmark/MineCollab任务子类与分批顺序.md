@@ -96,7 +96,7 @@
 
 ### 之后
 
-第 3 轮起的完整顺序，以及剩余 15 个 long_timeout 任务，保存在 `runs/benchmark/experiments/main/priority-order.txt`，按该文件顺序继续粘贴即可。
+第 3 轮起的完整顺序，以及剩余 15 个 long_timeout 任务，保存在 `runs/benchmark/minecollab/main/priority-order.txt`，按该文件顺序继续粘贴即可。
 
 ### 时间估算的假设
 

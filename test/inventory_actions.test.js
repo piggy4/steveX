@@ -155,7 +155,7 @@ test('Agent movement and turning preserve held use until an inventory action or 
   const f=fixture();f.put(45,'shield');let releases=0
   f.bot.deactivateItem=()=>{f.bot.usingHeldItem=false;releases++};f.bot.clearControlStates=()=>{};f.bot.stopDigging=()=>{}
   const loaded=loadCommands(),commands={...loaded.commands}
-  const motions=['move forward 1','jump','look angle 122.7042204869 0','look at 1 2 3','move stop','goto 1 2 3','follow Other','wait 1']
+  const motions=['move forward 1','jump','look angle 122.7042204869 0','look block 1 2 3','move stop','goto 1 2 3','follow Other','wait 1']
   for(const command of motions)commands[command.split(' ')[0]]=async()=>({ok:true})
   const agent=new SteveXAgent({},'shield-motion',commands,{queryNames:loaded.queryNames});agent.bot=f.bot;agent.connected=true
   await agent.executeCommand('right down off-hand')

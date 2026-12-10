@@ -47,7 +47,7 @@ function createConsole(config) {
   // ── views ──
   function laneInfo() {
     const lanes = [...runner.lanes.values()]
-    return lanes.map(l => ({ id: l.id, settings: l.pending && !l.pending.removed ? l.pending : l.settings, memoryGB: laneMemoryGB(l.settings),
+    return lanes.map(l => ({ id: l.id, settings: l.pending && !l.pending.removed ? l.pending : l.settings, memoryGB: laneMemoryGB(l.settings, store.perceptionOf(runner.exp)),
       slots: laneSlots(l.id, l.settings.mode).map(k => ({ slot: k, ports: slotPorts(config, k) })) }))
   }
   function state() {
@@ -62,6 +62,7 @@ function createConsole(config) {
     const mem = memoryInfo()
     return { ...s, counts, total: rows.length, cost, etaSec: avg ? avg * s.queue.length / active : null, avgItemSec: avg,
       memory: { totalGB: mem.totalGB, freeGB: mem.freeGB }, experiments: store.listExperiments(config), busy: runner.busy(),
+      perception: store.perceptionOf(runner.exp),
       catalog: undefined }
   }
   function taskDetail(no) {
@@ -114,7 +115,7 @@ function createConsole(config) {
   const actions = {
     'POST /api/experiment': body => {
       if (runner.busy()) throw new Error('还有工位在运行，先暂停或中止所有工位再切换实验')
-      const next = new Runner(loadConfig(), body.name, { create: Boolean(body.create) })
+      const next = new Runner(loadConfig(), body.name, { create: Boolean(body.create), perception: body.create ? (body.vision ? 'vision-assisted' : 'text') : undefined })
       runner.removeAllListeners(); runner = next; watch(runner); durations.length = 0; itemStart = new Map()
       return { ok: true }
     },
@@ -141,8 +142,8 @@ function createConsole(config) {
     'POST /api/run/abort': body => { runner.abort(body.lane ?? null); return { ok: true } },
     'POST /api/lanes': body => {
       const lanes = normalizeLanes(body.lanes)
-      const need = lanes.filter(l => l.enabled).reduce((a, l) => a + laneMemoryGB(l), 0)
-      const runningNow = [...runner.lanes.values()].filter(l => l.current).reduce((a, l) => a + laneMemoryGB(l.settings), 0)
+      const need = lanes.filter(l => l.enabled).reduce((a, l) => a + laneMemoryGB(l, store.perceptionOf(runner.exp)), 0)
+      const runningNow = [...runner.lanes.values()].filter(l => l.current).reduce((a, l) => a + laneMemoryGB(l.settings, store.perceptionOf(runner.exp)), 0)
       const available = memoryInfo().freeGB + runningNow
       const warning = need > available ? `所有启用工位估计需要 ${need.toFixed(1)} GB 内存，当前可用约 ${available.toFixed(1)} GB，可能内存不足` : null
       const local = loadConfig().console || {}

@@ -9,6 +9,7 @@ const { craftTimeoutMs } = require('../commands/craft_timing')
 const { clearUse, hasUse } = require('../commands/held_use')
 const { clearSneakHold } = require('./sneak_state')
 const { AgentTimeline, pickupObservation } = require('./timeline')
+const { resolvePerception, isVision, checkCall, sanitizeResult } = require('./perception_profile')
 const { trackSentRotation } = require('./sent_rotation')
 const itemUseCompatibleActions = new Set(['right', 'sneak', 'wait', 'move', 'jump', 'look', 'goto', 'follow'])
 const { effectCommands, validateArguments, normalizeFailure, exceptionFailure } = require('../commands/command_contract')
@@ -25,7 +26,10 @@ class SteveXAgent {
     this.eventBus = options.eventBus || null
     this.bot = null
     this.movements = null
+    this.perception = resolvePerception(config)
     this.plannerVisionEnabled = config.brain?.vision === true && Boolean(options.renderService)
+    // A vision mode without images would silently test text-only play with fewer tools.
+    if (isVision(this.perception) && !this.plannerVisionEnabled) throw new Error(`brain.perception=${this.perception} requires an enabled renderer`)
     this.commands = this.plannerVisionEnabled ? commands : Object.fromEntries(Object.entries(commands).filter(([name]) => name !== 'observe'))
     this.connected = false
     this.connecting = false
@@ -164,19 +168,22 @@ class SteveXAgent {
       source:options.source || 'manual',llmRequestId:options.llmRequestId || null,contextId:options.contextId || null,
       taskId:options.taskId || null,nodeId:options.nodeId || null,parentCallId:options.parentCallId || null}
     const emit=(phase,fields={})=>{try{this.eventBus?.emit('agent:api:'+phase,{...trace,...fields,timestamp:Date.now()})}catch{}}
-    let measured,result,error,running=false,operationStarted
+    let measured,result,delivered,error,running=false,operationStarted
     emit('start')
     try {
-      result=await this._executeCommand(input, { ...options, onTiming: timing => { measured = timing },
+      // Perception limits bind the planner only; manual and debug calls stay unrestricted.
+      const brain=trace.source==='brain',args=trace.arguments.positional
+      result=(brain?checkCall(this.perception,trace.apiName,args):null) ?? await this._executeCommand(input, { ...options, visibleTargetsOnly: brain && isVision(this.perception), onTiming: timing => { measured = timing },
         onCallStarted:()=>{if(!running){running=true;operationStarted=performance.now();options.onRuntimeStarted?.();emit('running')}} })
-      return result
+      delivered=brain?sanitizeResult(this.perception,trace.apiName,args,result):result
+      return delivered
     } catch(cause) {
       error=cause
       throw cause
     } finally {
       const commandMs = performance.now() - startedAt
       const timelineEntry=trace.source==='brain'
-        ? this.timeline.recordCommand(trace.arguments.raw,result ?? {ok:false,error:error?.message},trace.callId)
+        ? this.timeline.recordCommand(trace.arguments.raw,delivered ?? result ?? {ok:false,error:error?.message},trace.callId)
         : null
       emit('done',{result,error:error?.message,...(timelineEntry?{timelineSeq:timelineEntry.seq}:{}),cancelled:!!options.signal?.aborted || error?.name==='AbortError' || !!result?.cancelled,
         timings:{queueMs:measured?.queueMs ?? 0,executionMs:measured?.executionMs ?? (running?performance.now()-operationStarted:0),commandMs}})

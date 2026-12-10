@@ -6,6 +6,7 @@ const { sleep } = require('../../agent/action_executor')
 const { operation, position, counts, inventoryChanges, syncInventory } = require('../operation_result')
 const { runPathWithPolicy } = require('../protected_approach')
 const { exceptionFailure } = require('../command_contract')
+const { visibleTarget } = require('../entity_target')
 
 function pickupGoal(drop) {
   const {x,y,z} = drop
@@ -27,13 +28,14 @@ module.exports = {
   name: 'collect',
   description: 'Approach the nearest drop, optionally filtered by exact item name, without digging or scaffolding. Success requires your own matching pickup and inventory gain; another stack of the same item counts. Changed items report delta and carriedAfter (total at inventory confirmation)',
   usage: 'collect [item <itemName>]',
-  handler: operation('collect', async (bot, args, agent, { signal } = {}) => {
+  handler: operation('collect', async (bot, args, agent, { signal, visibleTargetsOnly } = {}) => {
     if (!agent.movements) return { ok: false, errorCode: 'PATHFINDER_NOT_READY', error: 'Pathfinder not ready' }
 
     const requested = args[1]?.toLowerCase().replace(/^minecraft:/, '')
-    const drop = Object.values(bot.entities).filter(e => e.name === 'item' && e.position && (!requested || e.getDroppedItem?.()?.name === requested))
+    const drop = Object.values(bot.entities).filter(e => e.name === 'item' && e.position && (!requested || e.getDroppedItem?.()?.name === requested) &&
+      (!visibleTargetsOnly || visibleTarget(bot, e)))
       .sort((a, b) => a.position.distanceTo(bot.entity.position) - b.position.distanceTo(bot.entity.position))[0]
-    if (!drop) return { ok: false, errorCode: 'NO_DROPPED_ITEMS', error: requested ? `No loaded dropped items named ${requested}` : 'No dropped items nearby' }
+    if (!drop) return { ok: false, errorCode: 'NO_DROPPED_ITEMS', error: visibleTargetsOnly ? 'No matching visible drop; turn or move and observe again' : requested ? `No loaded dropped items named ${requested}` : 'No dropped items nearby' }
     await syncInventory(bot,{signal})
     const before = counts(bot), item = drop.getDroppedItem?.()
     const target = { position: position(drop.position), ...(item ? { item: item.name, count: item.count } : {}) }

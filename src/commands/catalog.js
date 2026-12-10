@@ -31,7 +31,7 @@ function groupCommands(commands) {
     commands: names.split(' ').map(name => commands.find(c => c.name === name)).filter(Boolean)
   })).filter(category => category.commands.length)
 }
-function formatCommandCatalog(commands) {
-  return groupCommands(commands).map(c => `[${c.title}]\n${c.note}\n${c.commands.map(command => `${command.usage} -- ${command.description}`).join('\n')}`).join('\n\n')
+function formatCommandCatalog(commands, notes = {}) {
+  return groupCommands(commands).map(c => `[${c.title}]\n${notes[c.id] ?? c.note.replace('look at and goto accept world coordinates/~ offsets resolved at execution.', 'goto accepts world coordinates/~ offsets resolved at execution.') }\n${c.commands.map(command => `${command.usage} -- ${command.description}`).join('\n')}`).join('\n\n')
 }
 module.exports = { categories, categoryFor, groupCommands, formatCommandCatalog, isDefaultLLMCommand }

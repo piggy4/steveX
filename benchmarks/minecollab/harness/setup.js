@@ -178,7 +178,8 @@ async function setupTrial(rcon, task, names, { seed }) {
 
   if (task.type === 'construction') {
     const [x, y, z] = task.blueprint.levels[0].coordinates
-    await log.run(`tp @a ${x} ${y} ${z}`)
+    // Spectators excluded: a vision trial's renderer is a spectator player and must not be moved.
+    await log.run(`tp @a[gamemode=!spectator] ${x} ${y} ${z}`)
     for (const cell of blueprintCells(task.blueprint)) if (cell.expected) await log.run(`setblock ${cell.x} ${cell.y} ${cell.z} air`)
   } else {
     const offset = () => Math.floor(random() * 11) - 5 // mindcraft getRandomOffset(5)

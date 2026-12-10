@@ -2,12 +2,12 @@ const { withContract } = require('../command_contract')
 const { selectEntity, aimPoint, checkReach } = require('../entity_target')
 module.exports = {
   name:'interactentity',
-  description:'Assist right-click on a named entity or exact id within 4.5 blocks and unobstructed. normal default; at sends hit-position interaction; hand default or off-hand. No pathfinding/retries. Main-hand normal container/trading interaction uses native window initialization; off-hand native opening unsupported',
-  usage:'interactentity <entityName|id> [normal|at] [hand|off-hand]',
+  description:'Assist right-click on a named entity, exact id or the entity under the crosshair (@crosshair) within 4.5 blocks and unobstructed. normal default; at sends hit-position interaction; hand default or off-hand. No pathfinding/retries. Main-hand normal container/trading interaction uses native window initialization; off-hand native opening unsupported',
+  usage:'interactentity <entityName|id|@crosshair> [normal|at] [hand|off-hand]',
   handler:withContract('interactentity',async(bot,args,agent,options)=>{
     const mode=args[1]||'normal',hand=args[2]||'hand'
-    const entity=selectEntity(bot,args[0],{fromEyes:true})
-    if(!entity)return {ok:false,errorCode:'ENTITY_NOT_FOUND',error:'No loaded matching entity'}
+    const entity=selectEntity(bot,args[0],{fromEyes:true,visibleOnly:options?.visibleTargetsOnly})
+    if(!entity)return {ok:false,errorCode:'ENTITY_NOT_FOUND',error:options?.visibleTargetsOnly?'No matching visible entity in reach; turn or move and observe again':'No loaded matching entity'}
     let invalid=checkReach(bot,entity,4.5)
     if(invalid)return invalid
     await bot.lookAt(aimPoint(entity),true)

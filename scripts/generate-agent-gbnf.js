@@ -12,7 +12,7 @@ const forms = {
   dig: '(sp ("stop" | block sp block sp block))?',
   right: 'sp ("up" | ("click" | "down") (sp hand)?)',
   move: `sp ("stop" | ${alternatives(contracts.move.fields[0].values.filter(v => v !== 'stop'))} (sp duration)?)`,
-  look: 'sp ("angle" sp relative sp pitch | "at" sp relative sp relative sp relative | "block" sp relative-block sp relative-block sp relative-block)',
+  look: 'sp ("angle" sp relative sp pitch | "block" sp (relative-block sp relative-block sp relative-block | (registry | tag) (sp limit)?))',
   goto: 'sp relative sp relative sp relative (sp ("allow-dig" (sp "allow-place")? | "allow-place" (sp "allow-dig")?))?',
   findblock: 'sp (registry (sp radius (sp limit)?)? | tag (sp radius (sp limit)?)? | "tags" (sp tag-filter)? | "tag" sp tag)',
   equip: `sp ("slot" sp storage | "item" sp registry | registry) (sp ${alternatives(contracts.equip.fields[2].values)})?`,

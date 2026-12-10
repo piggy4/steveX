@@ -21,6 +21,9 @@ function slotPorts(config, k) {
     rcon: over.rcon ?? config.server.rcon.port + k,
     mindserver: over.mindserver ?? config.mindcraft.mindserverPort + k,
     stevexWeb: over.stevexWeb ?? config.stevex.webPort + 10 * k,
+    // Vision trials only: ViaProxy in front of the slot's server, and the renderer's WebSocket.
+    ...(config.vision ? { viaProxy: over.viaProxy ?? config.server.port + (config.vision.proxyPortOffset ?? 100) + k,
+      renderer: over.renderer ?? config.vision.renderPort + k } : {}),
   }
 }
 
@@ -41,6 +44,7 @@ function slotConfig(config, k, { xmxGB } = {}) {
     server: { ...config.server, dir: serverDir, port: ports.server, javaArgs, rcon: { ...config.server.rcon, port: ports.rcon } },
     mindcraft: { ...config.mindcraft, root: mindcraftRoot, mindserverPort: ports.mindserver },
     stevex: { ...config.stevex, webPort: ports.stevexWeb },
+    ...(config.vision ? { vision: { ...config.vision, proxyPort: ports.viaProxy, renderPort: ports.renderer } } : {}),
   }
 }
 
@@ -124,10 +128,14 @@ function busyPorts(config, slots) {
   return busy
 }
 
-/** Rough resident memory of one lane, in GB: each server ≈ its -Xmx (measured), plus the agent processes. */
-function laneMemoryGB(lane) {
+/**
+ * Rough resident memory of one lane, in GB: each server ≈ its -Xmx (measured), plus the agent processes.
+ * Vision experiments run only arm B, so one server at a time, plus its 1.21.11 renderer client and ViaProxy.
+ */
+function laneMemoryGB(lane, perception = 'text') {
   const xmx = Number(lane.xmxGB) || 3
   const mindcraft = 1.5, stevex = 0.5 // up to 5 mindcraft agent processes; one steveX process
+  if (perception !== 'text') return xmx + stevex + 1.5 + 0.3 // renderer client, ViaProxy
   return lane.mode === 'parallel' ? 2 * xmx + mindcraft + stevex : xmx + mindcraft
 }
 

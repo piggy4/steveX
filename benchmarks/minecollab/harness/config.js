@@ -30,6 +30,7 @@ function loadConfig(file = path.join(ROOT, 'config.json')) {
   config.mindcraft.patches = abs(config.mindcraft.patches)
   config.stevex.root = abs(config.stevex.root)
   config.tasks.root = abs(config.tasks.root)
+  if (config.vision?.viaProxyJar) config.vision.viaProxyJar = abs(config.vision.viaProxyJar)
   return config
 }
 

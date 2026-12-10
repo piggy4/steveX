@@ -15,14 +15,15 @@ function findItem(bot,token) {
   return item || failure('ITEM_NOT_FOUND',`No ${name} in backpack or quickbar`)
 }
 function inventoryAction(name,execute) {
-  return withContract(name,async(bot,args,agent,{signal}={})=>{
+  return withContract(name,async(bot,args,agent,options={})=>{
+    const {signal}=options
     const reject=(code,message)=>result(name,{...failure(code,message),changes:[]})
     if(bot.currentWindow)return reject('WINDOW_OPEN','Close the current window before changing inventory')
     if(bot.inventory?.selectedItem)return reject('CURSOR_NOT_EMPTY','Empty the cursor before changing inventory')
     try {await syncInventory(bot,{signal})}catch(e){return result(name,{...exceptionFailure(name,e,signal),changes:[],phase:'preflight',output:`No inventory action started: ${e.message}`})}
     const before=totals(bot)
     let outcome,cause,changes=null,snapshotError
-    try {signal?.throwIfAborted();outcome=await execute(bot,args,signal)}catch(e){cause=e}
+    try {signal?.throwIfAborted();outcome=await execute(bot,args,signal,options)}catch(e){cause=e}
     try {await syncInventory(bot);changes=inventoryChanges(before,totals(bot))}catch(e){snapshotError=e}
     const {verify,...data}=outcome || {}
     const feedback={...data,changes,changesScope:'carried-items-by-name',evidence:snapshotError?[]:['server-inventory-snapshot']}
@@ -34,7 +35,7 @@ function inventoryAction(name,execute) {
   })
 }
 function dropAction(name) {
-  return inventoryAction(name,async(bot,input,signal)=>{
+  return inventoryAction(name,async(bot,input,signal,{visibleTargetsOnly})=>{
     const {items:args,recipient}=require('./drop_input').splitDrop(input)
     const bySlot=args[0].toLowerCase()==='slot',slot=bySlot?require('./slot_scope').storageIndex(args[1]):null
     const item=bySlot?bot.inventory.slots[slot]:findItem(bot,args[0])
@@ -50,6 +51,7 @@ function dropAction(name) {
       if (!supportedVersions.has(bot.version)) return failure('DROP_ASSIST_UNSUPPORTED_VERSION', `Assisted throw requires Minecraft ${[...supportedVersions].join(' or ')}`)
       const player = Object.values(bot.players ?? {}).find(p => p.username?.toLowerCase() === recipient.toLowerCase())
       const target = player?.entity
+      if (visibleTargetsOnly && !require('./entity_target').visibleTarget(bot, target)) return failure('TARGET_NOT_VISIBLE', 'Recipient must be visible before aiming; turn or move and observe again. Nothing was dropped')
       if (!target?.position || target.id === bot.entity?.id) return failure('DROP_RECIPIENT_UNAVAILABLE', 'Recipient must be a different loaded player')
       const sender = bot.entity
       const origin = sender.position.clone(), destination = target.position.clone()

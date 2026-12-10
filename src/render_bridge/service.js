@@ -16,7 +16,9 @@ class SharedRenderService {
     for (const entry of agentConfigs) {
       const key = entry.renderer?.agentId || entry.name
       if (!id(key) || used.has(key.toLowerCase())) throw new Error('Renderer agent IDs must be valid and unique')
-      if (entry.minecraft.version !== '1.21.11' || entry.minecraft.username.toLowerCase() === 'stevexrenderer') throw new Error('Renderer requires 1.21.11 players and its own account')
+      // The Fabric renderer is a 1.21.11 client. Other server versions need it to join through a protocol
+      // translator (ViaProxy); renderer.protocolProxy states that explicitly. The bridge sends no version-specific data.
+      if ((entry.minecraft.version !== '1.21.11' && config.protocolProxy !== true) || entry.minecraft.username.toLowerCase() === 'stevexrenderer') throw new Error('Renderer requires 1.21.11 players (or renderer.protocolProxy=true) and its own account')
       const address = JSON.stringify([entry.minecraft.host, entry.minecraft.port || 25565])
       if (server && server !== address) throw new Error('Shared renderer players must use the same server')
       server = address
