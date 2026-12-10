@@ -236,6 +236,12 @@ class Brain {
       const cmd = decision.command
       if (task && task.revision !== revision) { superseded = true; return { ok: true, superseded: true } }
       if (!cmd) {
+        // A hidden command gets the reason, so the planner does not retry it as if it were malformed.
+        const restricted = require('./perception_profile').restrictedReply(this.perception, decision.output)
+        if (restricted) {
+          this.remember(restricted.command, restricted.result)
+          return { ok: false, errorCode: restricted.result.errorCode, error: restricted.result.error }
+        }
         this.remember('(no valid command)', decision.output)
         return { ok: false, error: 'Model did not return one valid command' }
       }

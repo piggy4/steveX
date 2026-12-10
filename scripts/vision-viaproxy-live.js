@@ -120,6 +120,14 @@ async function main(){
 
   // The renderer spectates the agent: its player entity must not capture the agent's own crosshair.
   const brainCall=input=>agent._performCommand(input,{source:'brain'})
+  // Right after a capture the renderer spectates this agent from its eye position; facing empty sky south,
+  // the crosshair must not report the renderer (vanilla never picks spectators).
+  check('renderer-listed-as-spectator',bot.players?.SteveXRenderer?.gamemode===3,bot.players?.SteveXRenderer?.gamemode)
+  for(const yaw of [0,90,-90]){
+    await agent.observeForPlanner({});agent.takePlannerImage(agent.brainLoop?.task)
+    const sky=await brainCall(`look angle ${yaw} -30`)
+    check(`crosshair-skips-renderer-yaw-${yaw}`,sky.ok&&sky.crosshair?.type!=='entity',sky.crosshair)
+  }
   await brainCall('look at 0.5 -59.3 -2')
   const looked=await brainCall('look angle ~ ~')
   check('crosshair-hits-cow-not-renderer',looked.crosshair?.type==='entity'&&looked.crosshair?.name==='cow',looked.crosshair)

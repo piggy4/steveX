@@ -58,6 +58,19 @@ function checkCall(mode, name, args = []) {
   return null
 }
 
+/**
+ * A model reply that the brain could not use because it names a command restricted in this mode.
+ * Returns { command, result } with a PERCEPTION_RESTRICTED result, or null for any other unusable reply.
+ */
+function restrictedReply(mode, raw) {
+  if (!isVision(mode) || typeof raw !== 'string') return null
+  const lines = raw.trim().replace(/^```\w*\s*\n?/, '').replace(/\n?```$/, '').split('\n').map(l => l.trim()).filter(Boolean)
+  if (lines.length !== 1) return null
+  const [name, ...args] = lines[0].split(/\s+/)
+  const result = checkCall(mode, name.toLowerCase(), args)
+  return result ? { command: lines[0], result } : null
+}
+
 // F3 shows the targeted block's name and grid position, or the targeted entity's type.
 function f3Crosshair(crosshair) {
   if (!crosshair) return crosshair ?? null
@@ -94,4 +107,4 @@ function sanitizeResult(mode, name, args = [], result) {
   return out
 }
 
-module.exports = { CROSSHAIR, resolvePerception, isVision, catalogFor, checkCall, sanitizeResult, f3Crosshair }
+module.exports = { CROSSHAIR, resolvePerception, isVision, catalogFor, checkCall, restrictedReply, sanitizeResult, f3Crosshair }

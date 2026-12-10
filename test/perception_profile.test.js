@@ -115,3 +115,47 @@ test('vision look block at an air or unloaded cell looks at the point without na
     assert.equal(text.errorCode, name ? 'TARGET_IS_AIR' : 'BLOCK_UNAVAILABLE')
   }
 })
+
+test('crosshair entity picking skips spectators such as the renderer spectating this agent', () => {
+  const self = { id: 1, position: new Vec3(0.5, 64, 0.5), eyeHeight: 1.62, height: 1.8, yaw: 0, pitch: 0 }
+  // The renderer spectates from the agent's own eye position, so the ray starts inside its box.
+  const renderer = { id: 5, type: 'player', name: 'player', username: 'SteveXRenderer', position: new Vec3(0.5, 64, 0.5), width: 0.6, height: 1.8 }
+  const cow = { id: 2, type: 'mob', name: 'cow', position: new Vec3(0.5, 64, -2), width: 0.9, height: 1.8 }
+  const bot = { entity: self, entities: { 1: self, 2: cow, 5: renderer }, version: '1.21.1', world: { raycast: () => null },
+    players: { SteveXRenderer: { username: 'SteveXRenderer', gamemode: 3, entity: renderer } } }
+  assert.equal(selectEntity(bot, '@crosshair'), cow)
+  bot.players.SteveXRenderer.gamemode = 0
+  assert.equal(selectEntity(bot, '@crosshair'), renderer)
+})
+
+test('a reply naming a hidden command is recorded with its perception reason, not as malformed', async t => {
+  const agent = new SteveXAgent(visionConfig, 'reason', { pos: async () => ({ ok: true, output: 'position' }) },
+    { queryNames: new Set(['pos']), renderService: {} })
+  agent.bot = { version: '1.21.1' }; agent.connected = true
+  const brain = new Brain(agent, { apiKey: 'fixture-only' }, { emit() {} }, { allowedCommands: ['pos', 'collect', 'nearby'] })
+  agent.brainLoop = brain
+  t.after(() => { brain.stop(); agent.commandRuntime.close(); agent.executor.close() })
+  brain.running = true
+  const replies = ['collect black_wool', 'not a command']
+  brain.llm.chat = async () => replies.shift()
+  await brain.tick()
+  await brain.tick()
+  const [restricted, malformed] = agent.timeline.entries.slice(-2)
+  assert.equal(restricted.command, 'collect black_wool')
+  assert.equal(restricted.result.errorCode, 'PERCEPTION_RESTRICTED')
+  assert.match(restricted.result.error, /collect is unavailable in perception mode vision-assisted/)
+  assert.equal(malformed.command, '(no valid command)')
+})
+
+test('crosshair entity picking ignores entities behind the eye and keeps vanilla inside-box picks', () => {
+  const self = { id: 1, position: new Vec3(0.5, 64, 0.5), eyeHeight: 1.62, height: 1.8, yaw: 0, pitch: 0 }
+  // yaw 0 faces north (-z): a cow 2 blocks south is behind the agent on the same line.
+  const behind = { id: 2, type: 'mob', name: 'cow', position: new Vec3(0.5, 64, 2.5), width: 0.9, height: 1.8 }
+  const bot = { entity: self, entities: { 1: self, 2: behind }, version: '1.21.1', world: { raycast: () => null }, players: {} }
+  assert.equal(selectEntity(bot, '@crosshair'), undefined)
+  self.yaw = Math.PI // face south
+  assert.equal(selectEntity(bot, '@crosshair'), behind)
+  const inside = { id: 3, type: 'mob', name: 'pig', position: new Vec3(0.5, 64.5, 0.5), width: 0.9, height: 1.8 }
+  bot.entities[3] = inside
+  assert.equal(selectEntity(bot, '@crosshair'), inside)
+})
