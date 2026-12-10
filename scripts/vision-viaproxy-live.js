@@ -81,7 +81,8 @@ async function main(){
     renderer:{enabled:true,protocolProxy:true,url:`ws://127.0.0.1:${RENDER_PORT}`,memoryNamespace:'vision-viaproxy-'+Date.now(),
       outputDir:'runs/vision-viaproxy/observations',gameDir:'vendor/stevex-template-1.21.11/run-renderer'},
     agents:[{name:agentName,minecraft:{host:'127.0.0.1',port:SERVER_PORT,version:VERSION,username,auth:'offline'},
-      brain:{enabled:false,vision:true,perception:'vision-assisted'}}]}
+      brain:{enabled:false,vision:true,perception:'vision-assisted',
+        captureMode:process.argv.includes('--planner-smoke')?'per-decision':'on-demand'}}]}
   manager=new AgentManager(()=>config)
   manager.connectAgent(agentName)
   await until(()=>manager.agents.get(agentName)?.isOnline(),'agent online',60000)
@@ -158,6 +159,28 @@ async function main(){
   await brainCall('look angle 0 0')
   const behind=await brainCall('look block chest 6')
   check('look-block-rejects-target-behind-camera',behind.errorCode==='BLOCK_NOT_FOUND',behind)
+  if(process.argv.includes('--planner-smoke')){
+    const {Brain}=require('../src/agent/brain')
+    const key=process.env.DEEPSEEK_API_KEY
+    if(!key)throw Error('Missing DEEPSEEK_API_KEY')
+    const bus=manager.eventBus,captures=new Map(),inputs=new Map()
+    bus.on('agent:planner:capture',e=>captures.set(e.requestId,e))
+    bus.on('agent:llm:input',e=>inputs.set(e.requestId,e))
+    const brain=agent.brainLoop=new Brain(agent,{apiKey:key,model:'deepseek-flash'},bus,
+      {goal:'First use pos to check your position and view angles. Then turn north and slightly down with look angle 180 10.'})
+    const rows=[]
+    for(let i=0;i<2;i++){
+      const handle=await brain.requestDecision({trigger:'vision_smoke'})
+      const decision=await handle.result
+      const capture=captures.get(handle.requestId), input=inputs.get(handle.requestId)
+      const images=input.messages.flatMap(m=>Array.isArray(m.content)?m.content:[]).filter(p=>p.type==='image_url').length
+      const result=decision.command ? await brain.submitDecision(decision).result : null
+      rows.push({requestId:handle.requestId,command:decision.command,images,capture,modelMs:handle.snapshot().modelMs,ok:result?.ok})
+      check('planner-fresh-frame-'+(i+1),images===1&&capture?.ok&&rows[i-1]?.capture.observedAt!==capture.observedAt&&result?.ok,rows[i])
+    }
+    await fs.writeFile(path.join(directory,'per-decision-smoke.json'),JSON.stringify(rows,null,2))
+    check('planner-short-goal',rows[0].command==='pos'&&/^look angle (?:180|-180) 10$/.test(rows[1].command??''),rows.map(r=>r.command))
+  }
   report.passed=Object.values(report.checks).every(c=>c.ok)
   if(!report.passed)process.exitCode=1
 }

@@ -103,7 +103,7 @@ test('Brain context contains goal and history without executing automatic state 
   assert.match(context, /GOAL: inspect a chest/)
   assert.match(context, /"command":"say ready","result":\{"message":"Message sent"\}/)
   assert.doesNotMatch(context, /STATE:|unexpected snapshot/)
-  assert.match(brain.buildSystem(), /No fresh state snapshot is supplied automatically/)
+  assert.match(brain.buildSystem(), /Use the most recent relevant observations to act/)
   const controller = new AbortController()
   controller.abort(new Error('cancelled context'))
   await assert.rejects(brain.gatherState(controller.signal), /cancelled context/)

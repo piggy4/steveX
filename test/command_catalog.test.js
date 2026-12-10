@@ -146,7 +146,8 @@ test('shared descriptions distinguish targeting, window movement and safety stop
   assert.match(byName.setcommandblock.description, /existing command block.*does not place/)
   const brain = new Brain({}, {}, {})
   assert.doesNotMatch(brain.buildSystem(), /Never repeat a command/)
-  assert.match(brain.buildSystem(), /retry only after correcting arguments or checking changed conditions/)
+  assert.match(brain.buildSystem(), /Query again only if a needed fact is missing or a later action or event gives you reason to think it changed/)
+  assert.match(brain.buildSystem(), /ok does not prove world effects/)
   for (const name of ['slotclick', 'moveslot', 'putaway']) {
     assert.ok(brain.table.includes(byName[name].description), name)
   }

@@ -274,9 +274,10 @@ class Runner extends EventEmitter {
       lane.current.arms[arm] = { arm, dir, slot: k, attempt, mindcraftRoot: arm === 'mindcraft' ? slot.mindcraft.root : null, startedAt: new Date().toISOString(), outcome: null }
       this.changed()
       const perception = arm === 'stevex' ? store.perceptionOf(exp) : undefined
+      const captureMode = perception && perception !== 'text' ? exp.manifest.config?.stevex?.captureMode ?? 'on-demand' : undefined
       record = await runTrial(slot, { arm: ARM_MODULES[arm](), task, taskPath, outDir: path.join(exp.dir, 'trials', dir), trial: 0,
-        signal: lane.abort.signal, run: { ...run, no: item.no, slot: k, attempt, ...(perception ? { perception } : {}) },
-        ...(perception ? { launchOptions: { perception } } : {}) })
+        signal: lane.abort.signal, run: { ...run, no: item.no, slot: k, attempt, ...(perception ? { perception } : {}), ...(captureMode ? { captureMode } : {}) },
+        ...(perception ? { launchOptions: { perception, captureMode } } : {}) })
       Object.assign(lane.current.arms[arm], { outcome: record.outcome, success: record.success, elapsedSec: record.elapsedSec })
       this.emit('trial', { lane: lane.id, no: item.no, arm, record })
       this.changed()

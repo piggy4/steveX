@@ -4,6 +4,39 @@ const { Brain } = require('../src/agent/brain')
 const { SteveXAgent } = require('../src/agent/agent')
 const { loadCommands } = require('../src/commands')
 
+test('per-decision capture sends only a fresh image and fails closed', async () => {
+  const { commands, queryNames } = loadCommands()
+  const renderService = { readRgb: async (_, frame) => Buffer.from(frame.bytes) }
+  const config = { brain: { vision: true, perception: 'vision-assisted', captureMode: 'per-decision' } }
+  const agent = new SteveXAgent(config, 'vision', commands, { queryNames, renderService })
+  agent.isOnline = () => true
+  const events = [], requests = []
+  const brain = agent.brainLoop = new Brain(agent, { apiKey: 'fixture' }, { emit: (type, data) => events.push({ type, data }) })
+  const onDemand = new SteveXAgent({ brain: { vision: true, perception: 'vision-assisted' } }, 'vision', commands, { queryNames, renderService })
+  assert.equal(brain.buildSystem(), new Brain(onDemand, {}, { emit() {} }).buildSystem())
+  assert.deepEqual(brain.availableCommands, new Brain(onDemand, {}, { emit() {} }).availableCommands)
+  let captures = 0
+  agent.captureObservation = async ({ passive, timings }) => {
+    assert.equal(passive, true)
+    Object.assign(timings, { queueMs: 2, captureMs: 3 })
+    if (++captures === 3) return { ok: false, error: 'Renderer unavailable' }
+    return { ok: true, observation: { frame: { bytes: 'frame-' + captures }, observedAt: new Date(1760000000000 + captures).toISOString() } }
+  }
+  brain.llm.chat = async messages => { requests.push(messages); return 'pos' }
+  for (let i = 1; i <= 2; i++) {
+    const handle = await brain.requestDecision()
+    await handle.result
+    const parts = requests.at(-1)[1].content.filter(part => part.type === 'image_url')
+    assert.deepEqual(parts.map(part => part.image_url.url), ['data:image/png;base64,' + Buffer.from('frame-' + i).toString('base64')])
+    assert.ok(requests.at(-1)[1].content[0].text.endsWith(`First-person screenshot: timestamp=${1760000000000 + i} (Unix milliseconds).\n\nReply with ONE command:`))
+    assert.equal(agent.takePlannerImage(), null)
+    assert.ok(events.some(e => e.type === 'agent:planner:capture' && e.data.requestId === handle.requestId && e.data.queueMs === 2))
+  }
+  await assert.rejects(brain.requestDecision(), /Renderer unavailable/)
+  assert.equal(requests.length, 2)
+  assert.ok(events.some(e => e.type === 'agent:planner:capture' && !e.data.ok))
+})
+
 test('planner vision is opt-in and never changes the system message', async () => {
   const { commands, queryNames } = loadCommands()
   const off = new SteveXAgent({ brain: { vision: false } }, 'off', commands, { queryNames, renderService: {} })
@@ -37,9 +70,12 @@ test('planner vision is opt-in and never changes the system message', async () =
     const content = messages[1].content
     if (++requests % 2 === 1) {
       assert.match(content[1].image_url.url, /^data:image\/png;base64,/)
-      assert.match(content[0].text, /2026-12-08T00:00:00Z/)
+      assert.ok(content[0].text.endsWith(`First-person screenshot: timestamp=${Date.parse('2026-12-08T00:00:00Z')} (Unix milliseconds).\n\nReply with ONE command:`))
+      assert.doesNotMatch(content[0].text, /pixels alone/)
     } else {
       assert.equal(typeof content, 'string')
+      assert.ok(content.endsWith('Reply with ONE command:'))
+      assert.doesNotMatch(content, /First-person screenshot: timestamp=/)
     }
     return 'pos'
   }

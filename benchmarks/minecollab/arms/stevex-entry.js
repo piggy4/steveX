@@ -79,6 +79,8 @@ server.once('listening', () => send({ type: 'web', listening: true }))
 
 // ── Event observers.
 const bus = manager.eventBus
+bus.on('agent:llm:reasoning', e => append('llm-reasoning.jsonl', e))
+bus.on('agent:planner:capture', e => append('events.jsonl', { type: 'planner_capture', ...e }))
 const afterCommands = text => { const i = String(text || '').indexOf('\n\nWINDOW:'); return i >= 0 ? String(text).slice(i + 2) : text }
 // The command catalog repeats in every prompt; keep it (and the system prompt) only on each task's first call.
 bus.on('agent:llm:input', e => append('events.jsonl', { type: 'llm_input', name: e.name, requestId: e.requestId, taskId: e.taskId, step: e.step, trigger: e.trigger,

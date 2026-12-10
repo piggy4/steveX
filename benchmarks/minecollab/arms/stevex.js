@@ -30,7 +30,7 @@ function taskLimits(task, timeoutSec) {
   return { maxCalls: 1000, maxConsecutiveFailures: 20, maxDurationMs: Math.min(3600000, (timeoutSec + 120) * 1000) }
 }
 
-function agentConfig(config, name, perception = 'text') {
+function agentConfig(config, name, perception = 'text', captureMode = 'on-demand') {
   return {
     name,
     minecraft: { host: config.server.host, port: config.server.port, username: name, auth: 'offline', version: config.server.version },
@@ -40,7 +40,7 @@ function agentConfig(config, name, perception = 'text') {
     // future upstream default flip cannot silently change the arm. Upstream validated it on 1.19.4 only; the
     // version gate was widened to 1.21.1 after scripts/drop-assist-live.js passed on MineCollab's server.jar.
     // Vision mode keeps assisted throws but checks recipient visibility before aiming.
-    brain: { allowAssistedDrop: true, ...(perception === 'text' ? {} : { vision: true, perception }) },
+    brain: { allowAssistedDrop: true, ...(perception === 'text' ? {} : { vision: true, perception, captureMode }) },
   }
 }
 
@@ -68,7 +68,7 @@ async function until(label, fn, timeoutMs = 60000) {
   throw new Error(`${label} failed: ${JSON.stringify(last).slice(0, 300)}`)
 }
 
-async function launch(config, { task, names, outDir, timeoutSec, perception = 'text' }) {
+async function launch(config, { task, names, outDir, timeoutSec, perception = 'text', captureMode = config.stevex.captureMode ?? 'on-demand' }) {
   if (!PERCEPTIONS.has(perception)) throw new Error(`Unsupported steveX perception mode: ${perception}`)
   const root = config.stevex.root
   const blueprintFile = task.type === 'construction' ? path.join(outDir, 'blueprint.json') : null
@@ -79,7 +79,7 @@ async function launch(config, { task, names, outDir, timeoutSec, perception = 't
   let child, log, exited, running = true
   try {
     const steveConfig = {
-      agents: names.map(name => agentConfig(config, name, perception)),
+      agents: names.map(name => agentConfig(config, name, perception, captureMode)),
       renderer: vision ? vision.renderer : { enabled: false }, worldMap: { enabled: false },
       web: { host: '127.0.0.1', port: config.stevex.webPort },
     }

@@ -102,7 +102,8 @@ function readJson(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8'))
 function sanitizedConfig(config) {
   const { server, llm, mindcraft, stevex } = config
   return { server: { port: server.port, version: server.version, javaArgs: server.javaArgs }, llm: { ...llm, apiKeyFrom: undefined },
-    mindcraft: { repo: mindcraft.repo, commit: mindcraft.commit }, stevex: { webPort: stevex.webPort, llmTimeoutMs: stevex.llmTimeoutMs } }
+    mindcraft: { repo: mindcraft.repo, commit: mindcraft.commit }, stevex: { webPort: stevex.webPort, llmTimeoutMs: stevex.llmTimeoutMs,
+      captureMode: stevex.captureMode ?? 'on-demand' } }
 }
 function versions(config) {
   const java = spawnSync('java', ['-version'], { encoding: 'utf8' }).stderr?.split('\n')[0]?.trim() || null

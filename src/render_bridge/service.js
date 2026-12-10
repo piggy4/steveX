@@ -35,7 +35,7 @@ class SharedRenderService {
 
   connect() { this.renderer.connect() }
 
-  capture(agent, signal, perspective = 'first-person') {
+  capture(agent, signal, perspective = 'first-person', timings) {
     if (this.closed) return Promise.reject(new Error('Renderer service is closed'))
     let bridge = this.bridges.get(agent)
     if (!bridge) {
@@ -46,7 +46,17 @@ class SharedRenderService {
         isOnline: () => agent.isOnline() })
       this.bridges.set(agent, bridge)
     }
-    return this.queue.run(() => bridge.captureFrame({ signal, perspective }))
+    const queuedAt = performance.now()
+    return this.queue.run(async () => {
+      const started = performance.now()
+      if (timings) timings.queueMs = started - queuedAt
+      try {
+        signal?.throwIfAborted()
+        return await bridge.captureFrame({ signal, perspective })
+      } finally {
+        if (timings) timings.captureMs = performance.now() - started
+      }
+    })
   }
 
   async status() {

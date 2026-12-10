@@ -251,6 +251,7 @@ class Runner extends EventEmitter {
     const llm = config.minecollab.llm
     const env = {
       ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1',
+      STEVEX_PILLAGER_DELIVERY_STRATEGY: item.arm === 'B' && item.case === 6 ? '1' : '0',
       OPENAI_BASE_URL: this.tripwire.url, OPENAI_API_BASE: this.tripwire.url, DEEPSEEK_API_BASE: this.tripwire.url,
       OPENAI_API_KEY: 'tripwire-not-a-key', DEEPSEEK_API_KEY: 'tripwire-not-a-key', OPENROUTER_API_KEY: 'tripwire-not-a-key',
     }
@@ -297,6 +298,7 @@ class Runner extends EventEmitter {
       startedAt: startedAt.toISOString(), endedAt: endedAt.toISOString(), elapsedSec: Math.round((endedAt - startedAt) / 1000),
       episodes, usage: summarizeUsage(usageFile), usageLog: path.relative(dir, usageFile).replace(/\\/g, '/'),
       tripwire, tripwireTainted: tripwire.length > 0,
+      deliveryStrategy: env.STEVEX_PILLAGER_DELIVERY_STRATEGY === '1',
       run: { machine: this.machine, code: exp.manifest.code },
     }
     if (record.tripwireTainted) this.notice(`${this.current.key}：有 ${tripwire.length} 次请求打到了 OpenAI 绊线（${tripwire[0].path}），该场结果需复核`, 'error')

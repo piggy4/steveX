@@ -107,7 +107,8 @@ const ops = {
   async goals({ goals, timeoutSec = 120 }) {
     const limits = taskLimits(null, timeoutSec)
     const delivered = []
-    await Promise.all(Object.entries(goals).map(async ([name, message]) => {
+    await Promise.all(Object.entries(goals).map(async ([name, goal]) => {
+      const message = process.env.STEVEX_PILLAGER_DELIVERY_STRATEGY === '1' ? require('./delivery-strategy').withDeliveryStrategy(goal) : goal
       const r = await waitFor(`goal ${name}`, async () => {
         const res = await http(`/api/agents/${name}/planner/message`, { message, mode: 'continuous', limits })
         return res.data?.ok ? { done: true, task: res.data.task } : res

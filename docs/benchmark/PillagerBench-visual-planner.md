@@ -1,5 +1,10 @@
 # PillagerBench #6: visual planner and delivery checks
 
+New SteveX arm-B #6 runs default to a task-level delivery strategy: prefer
+named assisted throws, reposition when too close, and consider recovering
+observed undelivered food. This does not change the system prompt or judge.
+Keep historical original-prompt scores separate from this variant.
+
 These are individual Dash and Dine trials on a Minecraft Java 1.21.11 map copy,
 not a benchmark average or a reproduction of the paper's full protocol. Two
 DeepSeek agents start at red spawn with the same frozen pre-game tactics;

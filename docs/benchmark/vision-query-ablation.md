@@ -28,3 +28,11 @@ MineCollab stores new experiments under `runs/benchmark/minecollab`.
 Existing manifests under `runs/benchmark/experiments` are opened in place,
 including their queues and trials. A name present in both directories must be
 resolved explicitly before using that experiment.
+
+Capture cadence is separate from command permissions. Set
+`brain.captureMode` to `per-decision` for one fresh first-person frame per
+planner request, or leave it at the default `on-demand`. For a MineCollab
+vision experiment, set `stevex.captureMode` before creating the experiment;
+the manifest freezes the setting. A failed capture does not send a model
+request or reuse an old frame. `planner_capture` records renderer queue,
+capture and total time; match its request ID to `llm_output` for model time.

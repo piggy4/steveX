@@ -23,7 +23,9 @@ test('Qwen options preserve image messages and return only final content', async
   const baseUrl = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'
   const client = new DeepSeekClient({ apiKey: 'test-only', baseUrl, model: 'qwen4-35b-a3b', enableThinking: true, reasoningEffort: 'low' })
   const messages = [{ role: 'user', content: [{ type: 'image_url', image_url: { url: 'data:image/png;base64,AA==' } }] }]
-  assert.equal(await client.chat(messages), 'pos')
+  const reasoning = []
+  assert.equal(await client.chat(messages, { onReasoning: value => reasoning.push(value) }), 'pos')
+  assert.deepEqual(reasoning, ['not a command'])
   assert.deepEqual(calls[0].body, { model: 'qwen4-35b-a3b', messages, enable_thinking: true, reasoning_effort: 'low' })
   assert.equal(calls[0].url, baseUrl)
   await new DeepSeekClient({ apiKey: 'test-only', enableThinking: false }).chat([])

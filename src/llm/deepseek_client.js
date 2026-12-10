@@ -43,7 +43,7 @@ class DeepSeekClient {
     if (typeof this.sessionHeader !== 'string') throw new Error('llm.sessionHeader must be a header name')
   }
 
-  async chat(messages, { signal, onUsage, sessionId } = {}) {
+  async chat(messages, { signal, onUsage, onReasoning, sessionId } = {}) {
     signal?.throwIfAborted()
     if (!this.apiKey) {
       return 'LLM disabled: missing DEEPSEEK_API_KEY'
@@ -79,6 +79,8 @@ class DeepSeekClient {
       const data = await response.json()
       onUsage?.(require('./usage').modelUsage(data.usage))
       const choice = data.choices && data.choices[0]
+      const reasoning = choice?.message?.reasoning_content
+      if (typeof reasoning === 'string' && reasoning.length) onReasoning?.(reasoning)
       const content = choice && choice.message && choice.message.content
       return content || ''
     } finally {

@@ -28,6 +28,9 @@ class SteveXAgent {
     this.movements = null
     this.perception = resolvePerception(config)
     this.plannerVisionEnabled = config.brain?.vision === true && Boolean(options.renderService)
+    this.plannerCaptureMode = config.brain?.captureMode ?? 'on-demand'
+    if (!['on-demand', 'per-decision'].includes(this.plannerCaptureMode)) throw new Error('brain.captureMode must be on-demand or per-decision')
+    if (this.plannerCaptureMode === 'per-decision' && !this.plannerVisionEnabled) throw new Error('per-decision capture requires planner vision and an enabled renderer')
     // A vision mode without images would silently test text-only play with fewer tools.
     if (isVision(this.perception) && !this.plannerVisionEnabled) throw new Error(`brain.perception=${this.perception} requires an enabled renderer`)
     this.commands = this.plannerVisionEnabled ? commands : Object.fromEntries(Object.entries(commands).filter(([name]) => name !== 'observe'))
@@ -306,10 +309,12 @@ class SteveXAgent {
     try {
       const frame = await this.executor.run('capture', async signal => {
         if (!this.isOnline()) throw new Error('Agent is offline')
-        this.stopPhysicalActions({ preserveItemUse: true, preserveSneak:true })
-        this.currentAction = 'capture'
-        try { return await this.renderService.capture(this, signal, options.perspective) }
-        finally { this.currentAction = this.connected ? 'Idle' : 'Offline' }
+        if (!options.passive) {
+          this.stopPhysicalActions({ preserveItemUse: true, preserveSneak:true })
+          this.currentAction = 'capture'
+        }
+        try { return await this.renderService.capture(this, signal, options.perspective, options.timings) }
+        finally { if (!options.passive) this.currentAction = this.connected ? 'Idle' : 'Offline' }
       }, { ...options, timeoutMs: this.renderService.timeoutMs || 60000 })
       return { ok: true, observation: { agentId: frame.agentId, agentName: this.name, sessionId: this.sessionId, revision: ++this.observationRevision,
         observedAt: new Date(frame.timestamp).toISOString(), sources: frame.previewOnly ? ['rgb', 'depth'] : ['rgb', 'depth', 'client-nbt'], frame } }

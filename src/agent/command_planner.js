@@ -48,7 +48,15 @@ class CommandPlanner {
       emit('input', { input, prompt: input, messages: traceMessages })
       // One provider session per task; untasked decisions share the agent connection's session.
       const sessionId = taskId || this.identity.sessionId || null
-      const output = await this.llm.chat(context, { signal: controller.signal, sessionId, onUsage: value => { usage = modelUsage(value) } })
+      const output = await this.llm.chat(context, {
+        signal: controller.signal, sessionId, onUsage: value => { usage = modelUsage(value) },
+        onReasoning: value => {
+          if (!controller.signal.aborted && typeof value === 'string' && value.length) {
+            const key = this.llm.apiKey
+            emit('reasoning', { reasoning_content: key ? value.replaceAll(key, '[REDACTED]') : value })
+          }
+        },
+      })
       controller.signal.throwIfAborted()
       const command = this.pickCommand(output)
       record.status = command ? 'proposed' : 'invalid'
