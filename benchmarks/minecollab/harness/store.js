@@ -78,16 +78,23 @@ function codeHashes(config) {
 
 // ── Experiments ──
 const experimentsRoot = config => path.resolve(config.root, '../../runs/benchmark/minecollab')
+const legacyExperimentsRoot = config => path.resolve(config.root, '../../runs/benchmark/experiments')
 const VALID_NAME = /^[A-Za-z0-9_.-]{1,40}$/
 function experimentDir(config, name) {
   if (!VALID_NAME.test(name)) throw new Error(`实验名只能用字母、数字、_ . -（1–40 个字符）：${name}`)
-  return path.join(experimentsRoot(config), name)
+  if (name === '.' || name === '..') throw new Error('Invalid experiment name')
+  const current = path.join(experimentsRoot(config), name)
+  const legacy = path.join(legacyExperimentsRoot(config), name)
+  const exists = dir => fs.existsSync(path.join(dir, 'manifest.json'))
+  if (exists(current) && exists(legacy)) throw new Error(`Experiment "${name}" exists in both locations: ${current}; ${legacy}`)
+  return exists(legacy) ? legacy : current
 }
 function listExperiments(config) {
-  const root = experimentsRoot(config)
-  if (!fs.existsSync(root)) return []
-  return fs.readdirSync(root, { withFileTypes: true }).filter(e => e.isDirectory() && fs.existsSync(path.join(root, e.name, 'manifest.json')))
-    .map(e => { const m = readJson(path.join(root, e.name, 'manifest.json')); return { name: e.name, created: m?.created || null, format: m?.format || 1, perception: m?.perception || 'text' } })
+  const roots = [experimentsRoot(config), legacyExperimentsRoot(config)]
+  const names = new Set(roots.flatMap(root => fs.existsSync(root) ? fs.readdirSync(root, { withFileTypes: true })
+    .filter(e => e.isDirectory() && VALID_NAME.test(e.name) && fs.existsSync(path.join(root, e.name, 'manifest.json'))).map(e => e.name) : []))
+  return [...names]
+    .map(name => { const m = readJson(path.join(experimentDir(config, name), 'manifest.json')); return { name, created: m?.created || null, format: m?.format || 1, perception: m?.perception || 'text' } })
     .filter(e => e.format === 2)
 }
 function readJson(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null } }

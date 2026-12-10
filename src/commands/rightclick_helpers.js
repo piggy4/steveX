@@ -57,7 +57,10 @@ function aimedBlock(bot) {
   if(!bot.world?.raycast)return bot.blockAtCursor(4.5)
   const self=bot.entity,eye=self.position.offset(0,self.eyeHeight??self.height,0),{Vec3}=require('vec3')
   const direction=new Vec3(-Math.sin(self.yaw)*Math.cos(self.pitch),Math.sin(self.pitch),-Math.cos(self.yaw)*Math.cos(self.pitch))
-  return bot.world.raycast(eye,direction,4.5,(block,ray)=>{
+  return raycastSelectableBlock(bot,eye,direction,4.5)
+}
+function raycastSelectableBlock(bot,eye,direction,distance) {
+  return bot.world.raycast(eye,direction,distance,(block,ray)=>{
     const hit=ray.intersect(controlBaseShapes(block,bot.version)||[],block.position)
     if(!hit)return false
     block.face=hit.face;block.intersect=hit.pos;return true
@@ -93,4 +96,4 @@ function aimedEntity(bot,block) {
   }
   return selected
 }
-module.exports={placementCounts,opensWindow,interactive,airUse,blockClick,aimedEntity,aimedBlock,controlBaseShapes,cropSelectionShape}
+module.exports={placementCounts,opensWindow,interactive,airUse,blockClick,aimedEntity,aimedBlock,controlBaseShapes,cropSelectionShape,raycastSelectableBlock}

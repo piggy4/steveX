@@ -3,24 +3,27 @@
 // surroundings, so what is around the agent must come from observe images; the crosshair reading
 // stays at the level of the vanilla F3 "Targeted Block/Entity" lines.
 
-const CROSSHAIR = '@crosshair'
+const CROSSHAIR = 'crosshair'
 const MODES = new Set(['text', 'vision-assisted'])
 const RESERVED = new Set(['vision-strict'])
 
 // Commands that report or act on targets the agent has not seen.
 const HIDDEN = {
-  'vision-assisted': new Set(['findblock', 'nearby', 'findplayer', 'collect', 'follow']),
+  'vision-assisted': new Set(['findblock', 'nearby', 'findplayer']),
 }
 
 // Brain-facing usage for commands that are narrowed rather than hidden.
 const NARROWED = {
+  look: { usage: 'look angle <yaw> <pitch> | look block <blockName|#tag> [radius]', description: 'Turn only. ' + require('../commands/look_input').angleGuide + ' Block mode aims at one initially visible matching selection shape; radius 1..16, default 6. Coordinate aiming is unavailable. Check crosshair before interacting.' },
+  findblock: { usage: 'findblock tags [filter]', description: 'List up to 50 server block tag names; optional name filter. Does not search the world.' },
+  dig: { usage: 'dig [stop]', description: 'Dig the block under the crosshair without approaching, or cancel with dig stop.' },
   attack: {
-    usage: `attack ${CROSSHAIR}`,
-    description: 'Attack the entity currently under the crosshair, within 3 blocks and unobstructed; no pathfinding/retries. hit=true only for server damage attributed to self; hit=null means unconfirmed, not a miss',
+    usage: 'attack <entityName|crosshair>',
+    description: 'Attack a visible named entity or the crosshair target within 3 blocks. No numeric entity IDs, pathfinding or retries. hit=null means unconfirmed.',
   },
   interactentity: {
-    usage: `interactentity ${CROSSHAIR} [normal|at] [hand|off-hand]`,
-    description: 'Right-click the entity currently under the crosshair within 4.5 blocks and unobstructed. normal default; at sends hit-position interaction; hand default or off-hand. No pathfinding/retries',
+    usage: 'interactentity <entityName|crosshair> [normal|at] [hand|off-hand]',
+    description: 'Interact with a visible named entity or the crosshair target within 4.5 blocks. No numeric entity IDs. normal and hand are defaults.',
   },
 }
 
@@ -38,7 +41,16 @@ const hidden = (mode, name) => HIDDEN[mode]?.has(name) === true
 /** Brain catalog for a mode: hidden commands removed, narrowed commands relabelled. */
 function catalogFor(mode, commands) {
   if (!isVision(mode)) return commands
-  return commands.filter(c => !hidden(mode, c.name)).map(c => NARROWED[c.name] ? { ...c, ...NARROWED[c.name] } : c)
+  return commands.filter(c => c.name === 'findblock' || !hidden(mode, c.name)).map(c => {
+    if (Object.hasOwn(NARROWED, c.name)) return { ...c, ...NARROWED[c.name] }
+    const note = {
+      collect: ' Only initially visible drops are candidates.',
+      follow: ' Target must be visible when starting; follow may continue out of sight.',
+      drop: ' Assisted throws require a visible recipient when starting.',
+      goto: ' Coordinate navigation is allowed; use known waypoints.',
+    }[c.name]
+    return note ? { ...c, description: c.description + note } : c
+  })
 }
 
 function restricted(error) {
@@ -48,13 +60,12 @@ function restricted(error) {
 /** Execution-layer check for brain calls; returns a failure result or null. */
 function checkCall(mode, name, args = []) {
   if (!isVision(mode)) return null
-  if (hidden(mode, name)) return restricted(`${name} is unavailable in perception mode ${mode}`)
-  if (NARROWED[name] && args[0] !== CROSSHAIR) return restricted(`${name} only accepts ${CROSSHAIR} in perception mode ${mode}`)
-  if (name === 'drop' && args.some(a => a.toLowerCase() === 'to')) {
-    // Assisted throws aim at a named player the agent may not have seen.
-    const recipient = require('../commands/drop_input').splitDrop(args)?.recipient
-    if (recipient) return restricted(`drop to <player> is unavailable in perception mode ${mode}`)
-  }
+  if (hidden(mode, name) && !(name === 'findblock' && args[0]?.toLowerCase() === 'tags')) return restricted(`${name} world search is unavailable in perception mode ${mode}`)
+  if (name === 'look' && (/^at$/i.test(args[0]) || (/^block$/i.test(args[0]) && !require('../commands/look_input').namedBlock(args))))
+    return restricted('Use look angle or look block <blockName|#tag> [radius]; coordinate aiming is unavailable')
+  if (name === 'dig' && args.length && args[0].toLowerCase() !== 'stop') return restricted('Use dig on the crosshair target or dig stop; coordinate digging is unavailable')
+  if (['attack', 'interactentity'].includes(name) && /^(?:[+-]?\d+|@crosshair)$/i.test(args[0]))
+    return restricted(`Use ${name} <entityName|${CROSSHAIR}>; entity IDs and @crosshair are unavailable`)
   return null
 }
 
@@ -74,12 +85,10 @@ function restrictedReply(mode, raw) {
 // F3 shows the targeted block's name and grid position, or the targeted entity's type.
 function f3Crosshair(crosshair) {
   if (!crosshair) return crosshair ?? null
-  if (crosshair.type === 'block') return { type: 'block', name: crosshair.name, position: crosshair.position }
+  if (crosshair.type === 'block') return { type: 'block', name: crosshair.name }
   if (crosshair.type === 'entity') return { type: 'entity', name: crosshair.name }
   return null
 }
-
-const position = p => p && { x: p.x, y: p.y, z: p.z }
 
 /**
  * Remove information about cells and entities the agent did not see from a brain-bound result.
@@ -92,8 +101,8 @@ function sanitizeResult(mode, name, args = [], result) {
   if (name === 'look') {
     delete out.aimPoint; delete out.shapeSource; delete out.shapeIndex; delete out.block
     if (args[0] === 'block' && out.target) {
-      out.target = position(out.target)
-      if (out.ok) out.output = `Turned toward ${out.target.x} ${out.target.y} ${out.target.z}; inspect crosshair before interacting`
+      delete out.target
+      if (out.ok) out.output = 'Turned toward a visible matching block; inspect crosshair before interacting'
     }
   }
   if (name === 'dig' && out.mode === 'coordinates' && out.phase !== 'dig' && out.target) {
@@ -103,6 +112,10 @@ function sanitizeResult(mode, name, args = [], result) {
   if ((name === 'attack' || name === 'interactentity') && out.target) {
     out.target = { name: out.target.name }
     if (typeof out.output === 'string') out.output = out.output.replace(/ \(\d+\)/g, '')
+  }
+  if (['collect', 'dig', 'right'].includes(name) && out.target) {
+    const { position, id, ...target } = out.target
+    out.target = target
   }
   return out
 }

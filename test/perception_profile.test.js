@@ -5,7 +5,7 @@ const { Brain } = require('../src/agent/brain')
 const { SteveXAgent } = require('../src/agent/agent')
 const { loadCommands } = require('../src/commands')
 const perception = require('../src/agent/perception_profile')
-const { selectEntity } = require('../src/commands/entity_target')
+const { selectEntity, visibleTarget } = require('../src/commands/entity_target')
 
 const ASSISTED = 'vision-assisted'
 const visionConfig = { brain: { vision: true, perception: ASSISTED } }
@@ -27,18 +27,25 @@ test('vision-assisted catalog hides search and self-targeting commands and narro
   const agent = new SteveXAgent(visionConfig, 'vision', commands, { queryNames, renderService: {} })
   const brain = new Brain(agent, {}, { emit() {} }, { allowAssistedDrop: true })
   const names = new Set(brain.availableCommands.map(c => c.name))
-  for (const hidden of ['findblock', 'nearby', 'findplayer', 'collect', 'follow']) {
+  for (const hidden of ['nearby', 'findplayer']) {
     assert.ok(text.availableCommands.some(c => c.name === hidden), hidden)
     assert.equal(names.has(hidden), false, hidden)
     assert.equal(brain.pickCommand(`${hidden} oak_log`), null)
   }
   for (const kept of ['observe', 'pos', 'inventory', 'recipes', 'look', 'dig', 'goto', 'right', 'attack', 'interactentity', 'drop']) assert.ok(names.has(kept), kept)
   const state = await brain.gatherState()
-  assert.match(state, /^attack @crosshair -- /m)
-  assert.match(state, /^interactentity @crosshair \[normal\|at\]/m)
-  assert.doesNotMatch(state, /to <player>/)
-  assert.equal(brain.allowAssistedDrop, false)
-  assert.equal(brain.pickCommand('drop bread 1 to Alex'), null)
+  assert.match(state, /^attack <entityName\|crosshair> -- /m)
+  assert.match(state, /^interactentity <entityName\|crosshair> \[normal\|at\]/m)
+  assert.match(state, /to <player>/)
+  assert.match(state, /^collect /m)
+  assert.match(state, /^follow /m)
+  assert.match(state, /^findblock tags \[filter\] -- /m)
+  assert.match(state, /look block <blockName\|#tag> \[radius\]/)
+  assert.doesNotMatch(state, /look at <|look block <x>|dig x y z|findblock <blockName/)
+  assert.equal(perception.checkCall(ASSISTED, 'findblock', ['tags', 'logs']), null)
+  assert.equal(perception.checkCall(ASSISTED, 'findblock', ['oak_log']).errorCode, 'PERCEPTION_RESTRICTED')
+  assert.equal(brain.allowAssistedDrop, true)
+  assert.equal(brain.pickCommand('drop bread 1 to Alex'), 'drop bread 1 to Alex')
   assert.match(brain.buildSystem(), /PERCEPTION MODE vision-assisted/)
   assert.doesNotMatch(text.buildSystem(), /PERCEPTION MODE/)
 })
@@ -51,16 +58,16 @@ test('execution layer rejects restricted brain calls but not manual calls', asyn
   }
   const agent = new SteveXAgent(visionConfig, 'gate', commands, { queryNames: new Set(['findblock', 'attack']), renderService: {} })
   agent.bot = {}; agent.connected = true
-  for (const input of ['findblock oak_log', 'attack zombie', 'drop bread 1 to Alex']) {
+  for (const input of ['findblock oak_log', 'attack 7', 'attack @crosshair', 'look at 1 2 3', 'look block 1 2 3', 'dig 1 2 3']) {
     const result = await agent._performCommand(input, { source: 'brain' })
     assert.equal(result.errorCode, 'PERCEPTION_RESTRICTED', input)
   }
   assert.deepEqual(calls, [])
-  const hit = await agent._performCommand('attack @crosshair', { source: 'brain' })
+  const hit = await agent._performCommand('attack crosshair', { source: 'brain' })
   assert.deepEqual(hit.target, { name: 'zombie' })
   assert.equal(hit.output, 'Hit zombie')
   assert.equal((await agent._performCommand('findblock oak_log', { source: 'manual' })).ok, true)
-  assert.deepEqual(calls, ['attack @crosshair', 'findblock'])
+  assert.deepEqual(calls, ['attack crosshair', 'findblock'])
   const recorded = JSON.stringify(agent.timeline.entries)
   assert.match(recorded, /PERCEPTION_RESTRICTED/)
   assert.doesNotMatch(recorded, /"id":7|oak_log at/)
@@ -71,7 +78,7 @@ test('results keep only F3-level crosshair data and never describe unseen target
   const look = perception.sanitizeResult(ASSISTED, 'look', ['block', '2', '65', '0'], {
     ok: true, target: new Vec3(2, 65, 0), aimPoint: new Vec3(2.5, 65.3, 0.5), shapeSource: 'crop-selection-shape', shapeIndex: 0,
     raycastAvailable: true, crosshair, targetMatched: false, output: 'Turned toward wheat at 2 65 0; inspect crosshair before interacting' })
-  assert.deepEqual(look.crosshair, { type: 'block', name: 'stone', position: { x: 1, y: 65, z: 0 } })
+  assert.deepEqual(look.crosshair, { type: 'block', name: 'stone' })
   assert.equal(look.targetMatched, false)
   for (const field of ['aimPoint', 'shapeSource', 'shapeIndex']) assert.equal(field in look, false)
   assert.doesNotMatch(JSON.stringify(look), /wheat/)
@@ -80,10 +87,41 @@ test('results keep only F3-level crosshair data and never describe unseen target
   assert.deepEqual(entity.crosshair, { type: 'entity', name: 'cow' })
   const dig = perception.sanitizeResult(ASSISTED, 'dig', ['2', '65', '0'], {
     ok: false, errorCode: 'TARGET_OBSTRUCTED', mode: 'coordinates', phase: 'aim', target: { block: 'diamond_ore', position: { x: 2, y: 65, z: 0 } } })
-  assert.deepEqual(dig.target, { position: { x: 2, y: 65, z: 0 } })
+  assert.deepEqual(dig.target, {})
   const dug = { ok: true, mode: 'coordinates', phase: 'dig', target: { block: 'stone', position: { x: 2, y: 65, z: 0 } } }
-  assert.deepEqual(perception.sanitizeResult(ASSISTED, 'dig', ['2', '65', '0'], dug), dug)
+  assert.deepEqual(perception.sanitizeResult(ASSISTED, 'dig', ['2', '65', '0'], dug).target, { block: 'stone' })
   assert.deepEqual(perception.sanitizeResult('text', 'look', ['angle'], { crosshair }), { crosshair })
+})
+
+test('named selection ignores targets behind the player or a wall', () => {
+  const self = { id: 1, position: new Vec3(0, 0, 0), yaw: 0, pitch: 0, eyeHeight: 1.62 }
+  const front = { id: 2, name: 'cow', position: new Vec3(1, 0, -2), height: 2 }
+  const behind = { id: 3, name: 'cow', position: new Vec3(0, 0, 1), height: 2 }
+  const bot = { entity: self, entities: { 1: self, 2: front, 3: behind }, world: { raycast: () => null } }
+  assert.equal(visibleTarget(bot, behind), false)
+  assert.equal(selectEntity(bot, 'cow', { visibleOnly: true }), front)
+  bot.world.raycast = () => ({})
+  assert.equal(selectEntity(bot, 'cow', { visibleOnly: true }), undefined)
+})
+
+test('follow checks visibility when starting but keeps its goal when the player moves out of sight', async () => {
+  const self = { id: 1, position: new Vec3(0, 0, 0), yaw: 0, pitch: 0 }
+  const target = { id: 2, position: new Vec3(0, 0, -2), height: 2 }
+  const goals = []
+  const { EventEmitter } = require('node:events')
+  const bot = Object.assign(new EventEmitter(), {
+    entity: self, players: { Alex: { username: 'Alex', entity: target } },
+    world: { raycast: () => null }, pathfinder: { setGoal: (...args) => goals.push(args) },
+  })
+  const { handler } = require('../src/commands/actions/follow')
+  const options = { visibleTargetsOnly: true }
+  assert.equal((await handler(bot, ['Alex'], {}, options)).ok, true)
+  target.position = new Vec3(0, 0, 2)
+  assert.equal(goals.length, 1)
+  assert.equal(goals[0][1], true)
+  assert.equal((await handler(bot, ['Alex'], {}, options)).errorCode, 'TARGET_NOT_VISIBLE')
+  bot.emit('entityGone', target)
+  assert.deepEqual(goals[1], [null])
 })
 
 test('@crosshair selects only the entity the pick ray hits', () => {
@@ -98,7 +136,7 @@ test('@crosshair selects only the entity the pick ray hits', () => {
   assert.equal(selectEntity(bot, '@crosshair'), undefined)
 })
 
-test('vision look block at an air or unloaded cell looks at the point without naming the cell', async () => {
+test('text coordinate look block still rejects air or an unloaded cell', async () => {
   const look = loadCommands().commands.look
   const make = name => ({ version: '1.21.1', entity: { id: 1, position: new Vec3(0.5, 64, 0.5), eyeHeight: 1.62, height: 1.8, yaw: 0, pitch: 0 },
     entities: {}, world: { raycast: () => null }, looked: null,
@@ -106,13 +144,9 @@ test('vision look block at an air or unloaded cell looks at the point without na
     async lookAt(point) { this.looked = point } })
   for (const name of ['air', null]) {
     const bot = make(name)
-    const vision = await look(bot, ['block', '0', '65', '-3'], { perception: ASSISTED }, {})
-    assert.equal(vision.ok, true)
-    assert.deepEqual([bot.looked.x, bot.looked.y, bot.looked.z], [0.5, 65.5, -2.5])
-    assert.equal(vision.targetMatched, false)
-    assert.doesNotMatch(JSON.stringify(vision), /TARGET_IS_AIR|BLOCK_UNAVAILABLE|"air"/)
-    const text = await look(make(name), ['block', '0', '65', '-3'], { perception: 'text' }, {})
+    const text = await look(bot, ['block', '0', '65', '-3'], { perception: 'text' }, {})
     assert.equal(text.errorCode, name ? 'TARGET_IS_AIR' : 'BLOCK_UNAVAILABLE')
+    assert.equal(bot.looked, null)
   }
 })
 
@@ -136,14 +170,14 @@ test('a reply naming a hidden command is recorded with its perception reason, no
   agent.brainLoop = brain
   t.after(() => { brain.stop(); agent.commandRuntime.close(); agent.executor.close() })
   brain.running = true
-  const replies = ['collect black_wool', 'not a command']
+  const replies = ['findblock black_wool', 'not a command']
   brain.llm.chat = async () => replies.shift()
   await brain.tick()
   await brain.tick()
   const [restricted, malformed] = agent.timeline.entries.slice(-2)
-  assert.equal(restricted.command, 'collect black_wool')
+  assert.equal(restricted.command, 'findblock black_wool')
   assert.equal(restricted.result.errorCode, 'PERCEPTION_RESTRICTED')
-  assert.match(restricted.result.error, /collect is unavailable in perception mode vision-assisted/)
+  assert.match(restricted.result.error, /findblock world search is unavailable in perception mode vision-assisted/)
   assert.equal(malformed.command, '(no valid command)')
 })
 

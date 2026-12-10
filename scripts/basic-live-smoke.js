@@ -64,13 +64,13 @@ async function main() {
       const after = await state(); idle(after)
       assert.deepEqual(after.orientation, before.orientation)
     })
-    await test('turn and look at a position', async () => {
+    await test('turn by relative and absolute angles', async () => {
       await announce('Turning, then looking east. No walking.')
-      assert.equal((await command(`look ${original.orientation.yaw + Math.PI / 2} 0`)).ok, true)
+      assert.equal((await command('look angle ~-90 0')).ok, true)
       let s = await state()
       assert.ok(angleDistance(s.orientation.yaw, original.orientation.yaw + Math.PI / 2) < 0.02)
       await delay(3000)
-      assert.equal((await command(`look at ${s.position.x + 3} ${s.position.y + 1.62} ${s.position.z}`)).ok, true)
+      assert.equal((await command('look angle -90 0')).ok, true)
       s = await state()
       assert.ok(angleDistance(s.orientation.yaw, Math.PI * 1.5) < 0.02)
       return s.orientation

@@ -7,10 +7,13 @@ module.exports = {
   name: 'follow',
   description: 'Follow a player continuously',
   usage: 'follow <playerName>',
-  async handler(bot, args, agent) {
+  async handler(bot, args, agent, { visibleTargetsOnly } = {}) {
     if (args.length < 1) return { ok: false, error: 'Usage: follow <playerName>' }
     const targetName = args.join(' ').toLowerCase()
     const target = Object.values(bot.players).find(p => p.username.toLowerCase() === targetName)
+    if (visibleTargetsOnly && !require('../entity_target').visibleTarget(bot, target?.entity)) {
+      return { ok: false, errorCode: 'TARGET_NOT_VISIBLE', error: 'Follow target must be visible when starting; turn or move and observe again' }
+    }
     if (!target || !target.entity) return { ok: false, errorCode: 'PLAYER_NOT_TRACKED', error: `Player "${targetName}" not found or too far` }
 
     bot._followCleanup?.()

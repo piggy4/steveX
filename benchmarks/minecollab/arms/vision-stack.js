@@ -88,7 +88,9 @@ function prepareGameDir(config, dir) {
 
 function startLogged(command, args, { cwd, env, logFile }) {
   const out = fs.openSync(logFile, 'w')
-  const child = spawn(command, args, { cwd, env, stdio: ['ignore', out, out], windowsHide: true })
+  let child
+  try { child = spawn(command, args, { cwd, env, stdio: ['ignore', out, out], windowsHide: true }) }
+  finally { fs.closeSync(out) }
   const state = { child, exited: null }
   child.on('exit', code => { state.exited = code ?? -1 })
   child.on('error', () => { state.exited = -1 })

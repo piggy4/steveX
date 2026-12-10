@@ -6,8 +6,8 @@ module.exports = {
   usage:'interactentity <entityName|id|@crosshair> [normal|at] [hand|off-hand]',
   handler:withContract('interactentity',async(bot,args,agent,options)=>{
     const mode=args[1]||'normal',hand=args[2]||'hand'
-    const entity=selectEntity(bot,args[0],{fromEyes:true})
-    if(!entity)return {ok:false,errorCode:'ENTITY_NOT_FOUND',error:args[0]==='@crosshair'?'No entity under the crosshair':'No loaded matching entity'}
+    const entity=selectEntity(bot,args[0],{fromEyes:true,visibleOnly:options?.visibleTargetsOnly})
+    if(!entity)return {ok:false,errorCode:'ENTITY_NOT_FOUND',error:options?.visibleTargetsOnly?'No matching visible entity in reach; turn or move and observe again':'No loaded matching entity'}
     let invalid=checkReach(bot,entity,4.5)
     if(invalid)return invalid
     await bot.lookAt(aimPoint(entity),true)

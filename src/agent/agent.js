@@ -173,7 +173,7 @@ class SteveXAgent {
     try {
       // Perception limits bind the planner only; manual and debug calls stay unrestricted.
       const brain=trace.source==='brain',args=trace.arguments.positional
-      result=(brain?checkCall(this.perception,trace.apiName,args):null) ?? await this._executeCommand(input, { ...options, onTiming: timing => { measured = timing },
+      result=(brain?checkCall(this.perception,trace.apiName,args):null) ?? await this._executeCommand(input, { ...options, visibleTargetsOnly: brain && isVision(this.perception), onTiming: timing => { measured = timing },
         onCallStarted:()=>{if(!running){running=true;operationStarted=performance.now();options.onRuntimeStarted?.();emit('running')}} })
       delivered=brain?sanitizeResult(this.perception,trace.apiName,args,result):result
       return delivered

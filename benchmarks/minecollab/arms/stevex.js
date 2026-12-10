@@ -39,7 +39,7 @@ function agentConfig(config, name, perception = 'text') {
     // Assisted `drop ... to <player>` is on, following upstream's default (dc196036); stated explicitly so a
     // future upstream default flip cannot silently change the arm. Upstream validated it on 1.19.4 only; the
     // version gate was widened to 1.21.1 after scripts/drop-assist-live.js passed on MineCollab's server.jar.
-    // Vision modes force assisted drop off inside steveX (it targets players by name).
+    // Vision mode keeps assisted throws but checks recipient visibility before aiming.
     brain: { allowAssistedDrop: true, ...(perception === 'text' ? {} : { vision: true, perception }) },
   }
 }
@@ -75,27 +75,30 @@ async function launch(config, { task, names, outDir, timeoutSec, perception = 't
   if (blueprintFile) fs.writeFileSync(blueprintFile, JSON.stringify(task.blueprint))
   const vision = perception === 'text' ? null
     : await startVisionStack(config, { outDir, namespace: ('minecollab-' + path.basename(outDir)).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 80) })
-  const steveConfig = {
-    agents: names.map(name => agentConfig(config, name, perception)),
-    renderer: vision ? vision.renderer : { enabled: false }, worldMap: { enabled: false },
-    web: { host: '127.0.0.1', port: config.stevex.webPort },
-  }
   const configFile = path.join(outDir, 'stevex-config.json') // no secrets: the key is passed by environment
-  fs.writeFileSync(configFile, JSON.stringify(steveConfig, null, 2))
-
-  const log = fs.openSync(path.join(outDir, 'stevex.log'), 'w')
-  let child
+  let child, log, exited, running = true
   try {
+    const steveConfig = {
+      agents: names.map(name => agentConfig(config, name, perception)),
+      renderer: vision ? vision.renderer : { enabled: false }, worldMap: { enabled: false },
+      web: { host: '127.0.0.1', port: config.stevex.webPort },
+    }
+    fs.writeFileSync(configFile, JSON.stringify(steveConfig, null, 2))
+    log = fs.openSync(path.join(outDir, 'stevex.log'), 'w')
     child = spawn(process.execPath, [path.join(__dirname, 'stevex-entry.js')], {
       cwd: outDir, stdio: ['ignore', log, log, 'ipc'],
       env: { ...process.env, [API_KEY_ENV]: apiKey(config), STEVEX_CONFIG: configFile, STEVEX_ROOT: root,
         STEVEX_BENCH_OUT: outDir, STEVEX_BENCH_LLM_URL: config.llm.chatCompletionsUrl,
         STEVEX_BENCH_SESSION_HEADER: config.llm.sessionHeader, ...(blueprintFile ? { STEVEX_BENCH_BLUEPRINT: blueprintFile } : {}) },
     })
+    exited = new Promise(resolve => child.once('close', resolve))
+    exited.then(() => { running = false })
+    await new Promise((resolve, reject) => {
+      child.once('spawn', resolve)
+      child.on('error', reject)
+    })
   } catch (error) { await vision?.stop(); throw error }
-  const exited = new Promise(resolve => child.on('exit', code => resolve(code)))
-  let running = true
-  exited.then(() => { running = false })
+  finally { if (log !== undefined) fs.closeSync(log) }
   const status = new Map() // agent -> latest task status
   child.on('message', m => { if (m?.type === 'task') status.set(m.name, m) })
 
