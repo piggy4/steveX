@@ -50,13 +50,21 @@ test('shared renderer uses existing main agents, serializes switches and isolate
   const players = new Map()
   const renderer = { isConnected: () => true, close() {}, call: async (method, identity) => {
     if (method === 'render/status') return { ok: true, data: selected }
-    if (method === 'render/bind') { selected = { ...identity }; return { ok: true, data: { ok: true } } }
+    if (method === 'render/bind') {
+      const reused = Object.keys(identity).every(key => selected[key] === identity[key])
+      selected = { ...identity }
+      return { ok: true, data: { ok: true, reused } }
+    }
     if (method === 'render/unbind') return { ok: true }
     current++; peak = Math.max(peak, current)
     await sleep(5)
-    assert.deepEqual(identity, selected)
+    const { rgbOnly, ...binding } = identity
+    assert.deepEqual(binding, selected)
     current--
-    return { ok: true, data: fixture(identity, players.get(identity.agentId).bot) }
+    const data = { ...fixture(identity, players.get(identity.agentId).bot),
+      renderTiming: { cameraReadyMs: 2, fabricCaptureMs: 3 } }
+    if (rgbOnly) delete data.depth
+    return { ok: true, data }
   } }
   const service = new SharedRenderService({ memoryNamespace: 'test-world', outputDir: out }, definitions, renderer)
   t.after(() => service.close())
@@ -77,6 +85,24 @@ test('shared renderer uses existing main agents, serializes switches and isolate
   assert.equal(again.observation.frame.perspective,'first-person')
   assert.equal((await fs.readdir(path.join(out, 'test-world', 'a'))).length, 6)
   assert.equal((await fs.readdir(path.join(out, 'test-world', 'b'))).length, 3)
+  const timing = {}
+  const fresh = await service.capture(players.get('a'), undefined, 'first-person', timing)
+  assert.notEqual(fresh.frameId, again.observation.frame.frameId)
+  assert.equal(timing.bindingReused, true)
+  assert.equal(timing.cameraReadyMs, 2)
+  assert.equal(timing.fabricCaptureMs, 3)
+  for (const key of ['queueMs', 'captureMs', 'bindMs', 'captureRpcMs', 'writeMs']) {
+    assert.ok(Number.isFinite(timing[key]) && timing[key] >= 0, key)
+  }
+  const rgbTiming = {}
+  const rgb = await service.capture(players.get('a'), undefined, 'first-person', rgbTiming, { rgbOnly: true })
+  assert.equal(rgbTiming.writeMs, 0)
+  assert.equal(rgb.depth, undefined)
+  assert.equal(rgb.rgb.file, undefined)
+  assert.equal(JSON.stringify(rgb).includes('bytes'), false)
+  assert.equal((await service.readRgb(players.get('a'), rgb)).readUInt32BE(16), 1)
+  await assert.rejects(service.readRgb(players.get('b'), rgb), /Invalid RGB frame/)
+  assert.equal((await fs.readdir(path.join(out, 'test-world', 'a'))).length, 9)
 })
 
 test('renderer is optional; disabled observation does not create a second player', async () => {

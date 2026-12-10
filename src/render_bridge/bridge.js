@@ -1,7 +1,6 @@
 const fs = require('node:fs/promises')
 const path = require('node:path')
 
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
 const wrapDegrees = degrees => ((degrees + 180) % 360 + 360) % 360 - 180
 
 function poseOf(bot) {
@@ -16,7 +15,8 @@ function poseOf(bot) {
   }
 }
 
-function checkFrame(frame, before, after, agentId, memoryNamespace = 'default', perspective = 'first-person') {
+function checkFrame(frame, before, after, agentId, memoryNamespace = 'default', perspective = 'first-person', rgbOnly = false) {
+  if ((frame.rgbOnly === true) !== rgbOnly) throw new Error('Renderer returned the wrong capture mode; update the Fabric mod')
   if ((frame.perspective || 'first-person') !== perspective) throw new Error('Renderer perspective differs from request; update the Fabric mod')
   if (frame.targetUuid !== before.uuid || frame.cameraUuid !== before.uuid || frame.agentId !== agentId || frame.memoryNamespace !== memoryNamespace) {
     throw new Error('Renderer returned a different player or memory identity')
@@ -42,21 +42,25 @@ function checkFrame(frame, before, after, agentId, memoryNamespace = 'default', 
   const png = Buffer.from(frame.rgb?.base64 || '', 'base64')
   if (!png.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
       || png.length < 24 || png.readUInt32BE(16) !== frame.width || png.readUInt32BE(20) !== frame.height) throw new Error('Invalid RGB PNG or frame dimensions')
+  const alignment = { horizontalError, yawError, pitchError, movedDuringCapture }
+  if (rgbOnly) {
+    if (frame.depth != null) throw new Error('RGB-only capture unexpectedly contains depth')
+    return { png, alignment }
+  }
   if (frame.depth?.encoding !== 'float32-le-base64' || frame.depth?.origin !== 'top-left') throw new Error('Unsupported depth format')
   const depth = Buffer.from(frame.depth.base64, 'base64')
   if (depth.length !== frame.width * frame.height * 4) throw new Error('Depth dimensions differ from RGB')
-  return { png, depth, alignment: { horizontalError, yawError, pitchError, movedDuringCapture } }
+  return { png, depth, alignment }
 }
 
 class RenderBridge {
-  constructor({ bot, renderer, agentId, outputDir, memoryNamespace, isOnline = () => !!bot.entity, wait = delay }) {
+  constructor({ bot, renderer, agentId, outputDir, memoryNamespace, isOnline = () => !!bot.entity }) {
     this.bot = bot
     this.renderer = renderer
     this.agentId = agentId
     this.memoryNamespace = memoryNamespace
     this.outputDir = path.resolve(outputDir)
     this.isOnline = isOnline
-    this.wait = wait
   }
 
   async call(method, params = {}) {
@@ -65,7 +69,7 @@ class RenderBridge {
     return result.data
   }
 
-  async captureFrame({ signal, perspective = 'first-person' } = {}) {
+  async captureFrame({ signal, perspective = 'first-person', timings, rgbOnly = false } = {}) {
     if (!['first-person', 'third-person-back', 'third-person-front'].includes(perspective)) throw new Error('Invalid perspective')
     signal?.throwIfAborted()
     if (!this.isOnline()) throw new Error('Agent is offline')
@@ -73,20 +77,35 @@ class RenderBridge {
     const before = poseOf(this.bot)
     if (!before.uuid) throw new Error('Mineflayer UUID is not available')
     const identity = { targetUuid: before.uuid, agentId: this.agentId, memoryNamespace: this.memoryNamespace, perspective }
-    await this.call('render/bind', identity)
-    // Warmup belongs to the renderer; waiting for idle frames here would deadlock.
-    await this.wait(350)
+    const bindStart = performance.now()
+    const binding = await this.call('render/bind', identity)
+    if (timings) {
+      timings.bindMs = performance.now() - bindStart
+      timings.bindingReused = binding.reused === true
+    }
     signal?.throwIfAborted()
     const synchronizedPose = poseOf(this.bot)
     const requestedAt = new Date().toISOString()
-    const frame = await this.call('render/capture', identity)
+    const captureStart = performance.now()
+    const frame = await this.call('render/capture', rgbOnly ? { ...identity, rgbOnly: true } : identity)
+    if (timings) {
+      timings.captureRpcMs = performance.now() - captureStart
+      timings.cameraReadyMs = frame.renderTiming?.cameraReadyMs ?? null
+      timings.fabricCaptureMs = frame.renderTiming?.fabricCaptureMs ?? null
+    }
     signal?.throwIfAborted()
     const after = poseOf(this.bot)
-    const { png, depth, alignment } = checkFrame(frame, synchronizedPose, after, this.agentId, this.memoryNamespace, perspective)
+    const { png, depth, alignment } = checkFrame(frame, synchronizedPose, after, this.agentId, this.memoryNamespace, perspective, rgbOnly)
     if (typeof frame.frameId !== 'string' || !/^[a-f0-9-]{36}$/i.test(frame.frameId)) throw new Error('Invalid frame identity')
+    const { rgb, depth: depthInfo, ...metadata } = frame
+    if (rgbOnly) {
+      const image = Object.defineProperty({ mimeType: 'image/png' }, 'bytes', { value: png })
+      if (timings) timings.writeMs = 0
+      return { ...metadata, requestedAt, receivedAt: new Date().toISOString(), alignment, rgb: image }
+    }
+    const writeStart = performance.now()
     await fs.mkdir(this.outputDir, { recursive: true })
     const stem = frame.frameId
-    const { rgb, depth: depthInfo, ...metadata } = frame
     const result = {
       ...metadata, requestedAt, receivedAt: new Date().toISOString(),
       targetPoseBefore: synchronizedPose, targetPoseAfter: after, alignment,
@@ -97,6 +116,7 @@ class RenderBridge {
     await fs.writeFile(path.join(this.outputDir, result.rgb.file), png)
     await fs.writeFile(path.join(this.outputDir, result.depth.file), depth)
     await fs.writeFile(path.join(this.outputDir, result.metadataFile), JSON.stringify(result, null, 2) + '\n')
+    if (timings) timings.writeMs = performance.now() - writeStart
     return result
   }
 

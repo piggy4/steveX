@@ -17,6 +17,7 @@
 		"DemandRenderMixin",
 		"DemandFramerateMixin",
 		"LevelRendererMixin",
+		"NativeImagePngInvoker",
 		"ChunkSectionsToRenderMixin"
 	],
 	"injectors": {

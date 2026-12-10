@@ -36,3 +36,10 @@ vision experiment, set `stevex.captureMode` before creating the experiment;
 the manifest freezes the setting. A failed capture does not send a model
 request or reuse an old frame. `planner_capture` records renderer queue,
 capture and total time; match its request ID to `llm_output` for model time.
+
+With a compatible Fabric renderer, planner images default to RGB-only in
+both capture modes. The PNG is passed in memory without depth readback or
+capture-driven memory reconstruction. Web and explicit full observations
+still collect and save depth and RGB. Set `brain.rgbOnly: false` on the
+agent to use full observations for planner images in experiments that
+require the old acquisition protocol.

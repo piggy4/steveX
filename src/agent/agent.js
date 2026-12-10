@@ -313,11 +313,11 @@ class SteveXAgent {
           this.stopPhysicalActions({ preserveItemUse: true, preserveSneak:true })
           this.currentAction = 'capture'
         }
-        try { return await this.renderService.capture(this, signal, options.perspective, options.timings) }
+        try { return await this.renderService.capture(this, signal, options.perspective, options.timings, { rgbOnly: options.rgbOnly === true }) }
         finally { if (!options.passive) this.currentAction = this.connected ? 'Idle' : 'Offline' }
       }, { ...options, timeoutMs: this.renderService.timeoutMs || 60000 })
       return { ok: true, observation: { agentId: frame.agentId, agentName: this.name, sessionId: this.sessionId, revision: ++this.observationRevision,
-        observedAt: new Date(frame.timestamp).toISOString(), sources: frame.previewOnly ? ['rgb', 'depth'] : ['rgb', 'depth', 'client-nbt'], frame } }
+        observedAt: new Date(frame.timestamp).toISOString(), sources: frame.rgbOnly ? ['rgb'] : frame.previewOnly ? ['rgb', 'depth'] : ['rgb', 'depth', 'client-nbt'], frame } }
     } catch (error) { return { ok: false, cancelled: error.name === 'AbortError', error: error.message } }
   }
 
@@ -329,7 +329,7 @@ class SteveXAgent {
     const request = {}
     this.plannerCapture = request
     this.plannerFrame = null
-    const result = await this.captureObservation({ ...options, perspective: 'first-person' })
+    const result = await this.captureObservation({ ...options, perspective: 'first-person', rgbOnly: this.config.brain?.rgbOnly !== false })
     if (!result.ok) return result
     const { frame, observedAt } = result.observation
     const png = await this.renderService.readRgb(this, frame)

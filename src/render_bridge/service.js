@@ -35,7 +35,7 @@ class SharedRenderService {
 
   connect() { this.renderer.connect() }
 
-  capture(agent, signal, perspective = 'first-person', timings) {
+  capture(agent, signal, perspective = 'first-person', timings, { rgbOnly = false } = {}) {
     if (this.closed) return Promise.reject(new Error('Renderer service is closed'))
     let bridge = this.bridges.get(agent)
     if (!bridge) {
@@ -52,7 +52,7 @@ class SharedRenderService {
       if (timings) timings.queueMs = started - queuedAt
       try {
         signal?.throwIfAborted()
-        return await bridge.captureFrame({ signal, perspective })
+        return await bridge.captureFrame({ signal, perspective, timings, rgbOnly })
       } finally {
         if (timings) timings.captureMs = performance.now() - started
       }
@@ -69,6 +69,10 @@ class SharedRenderService {
     const bridge = this.bridges.get(agent)
     if (!bridge || frame.agentId !== bridge.agentId || !/^[a-f0-9-]{36}$/i.test(frame.frameId)) {
       throw new Error('Invalid RGB frame for agent')
+    }
+    if (frame.rgbOnly) {
+      if (!Buffer.isBuffer(frame.rgb.bytes)) throw new Error('Missing in-memory RGB frame')
+      return frame.rgb.bytes
     }
     return require('node:fs/promises').readFile(path.join(bridge.outputDir, frame.frameId + '.png'))
   }

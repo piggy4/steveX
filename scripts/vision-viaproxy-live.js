@@ -1,18 +1,22 @@
 // Live check: the 1.21.11 Fabric renderer observes a vanilla 1.21.1 (MineCollab) server through ViaProxy.
-// node scripts/vision-viaproxy-live.js --live [--ask-model]
+// node scripts/vision-viaproxy-live.js --live [--ask-model | --capture-timing | --rgb-only-smoke | --alternate-rgb]
 // --ask-model sends the captured frame once to the configured planner model (configs/environments/app.json).
 // Env: VISION_TEST_SERVER_JAR (default benchmarks/minecollab/server/server.jar), VISION_TEST_JAVA (JDK 21+ for the server),
 // RENDERER_JAVA_HOME (JDK 21 for the Fabric client), VIAPROXY_JAR (default tools/viaproxy/ViaProxy-3.4.14.jar).
 const fs=require('node:fs/promises'),path=require('node:path'),{spawn,execFile}=require('node:child_process')
 const {AgentManager}=require('../src/agent/agent_manager')
-const root=path.resolve(__dirname,'..'),directory=path.join(root,'runs/vision-viaproxy')
-const SERVER_PORT=25591,PROXY_PORT=25592,RENDER_PORT=25550,VERSION='1.21.1'
+const rgbSmoke=process.argv.includes('--rgb-only-smoke')
+const alternateRgb=process.argv.includes('--alternate-rgb')
+const root=path.resolve(__dirname,'..'),timingSmoke=alternateRgb||rgbSmoke||process.argv.includes('--capture-timing')
+const directory=path.join(root,timingSmoke?'runs/vision-capture-timing-'+Date.now():'runs/vision-viaproxy')
+const native=process.argv.includes('--native-1.21.11')
+const SERVER_PORT=25591,PROXY_PORT=25592,RENDER_PORT=25550,VERSION=native?'1.21.11':'1.21.1'
 const serverJar=process.env.VISION_TEST_SERVER_JAR||path.join(root,'benchmarks/minecollab/server/server.jar')
 const java=process.env.VISION_TEST_JAVA||'java'
 const rendererJavaHome=process.env.RENDERER_JAVA_HOME||'C:/Program Files/Eclipse Adoptium/jdk-21.0.8.9-hotspot'
 const viaProxyJar=process.env.VIAPROXY_JAR||path.join(root,'tools/viaproxy/ViaProxy-3.4.14.jar')
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
-const children=[],report={minecraft:VERSION,renderer:'1.21.11 via ViaProxy',checks:{}}
+const children=[],report={minecraft:VERSION,renderer:native?'1.21.11 direct':'1.21.11 via ViaProxy',checks:{}}
 let manager,server,closing=false
 
 function launch(name,exe,args,cwd,env=process.env){
@@ -46,6 +50,20 @@ async function askModel(png){
   return {status:response.status,answer:body?.choices?.[0]?.message?.content??null,usage:body?.usage?{prompt:body.usage.prompt_tokens,completion:body.usage.completion_tokens}:null}
 }
 
+async function probeRgb(png){
+  const cfg=require(path.join(root,'configs/environments/app.json')).agents[0].llm
+  const apiKey=cfg.apiKey||process.env[cfg.apiKeyEnv||'']
+  if(!apiKey)return {skipped:'No planner API key configured'}
+  const base=process.env.STEVEX_SMOKE_LLM_URL||cfg.baseUrl
+  const response=await fetch(base,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+apiKey,...cfg.headers,
+    ...(cfg.sessionHeader?{[cfg.sessionHeader]:require('node:crypto').randomUUID()}:{})},
+    body:JSON.stringify({model:process.env.STEVEX_SMOKE_LLM_MODEL||cfg.model,max_tokens:2000,messages:[{role:'user',content:[
+      {type:'text',text:'This is a first-person Minecraft screenshot. Which colored blocks are directly ahead? Reply only with each color separated by spaces.'},
+      {type:'image_url',image_url:{url:'data:image/png;base64,'+png.toString('base64')}}]}]})})
+  const body=await response.json().catch(()=>null),answer=(body?.choices?.[0]?.message?.content||'').toLowerCase()
+  return {status:response.status,answer:answer.trim(),gold:/gold|yellow/.test(answer),emerald:/emerald|green/.test(answer)}
+}
+
 async function shutdown(){
   if(closing)return;closing=true
   await manager?.close().catch(()=>{})
@@ -62,7 +80,7 @@ async function shutdown(){
 
 async function main(){
   if(!process.argv.includes('--live'))throw Error('Pass --live to start an isolated server, ViaProxy and the Fabric renderer')
-  await fs.rm(path.join(directory,'server'),{recursive:true,force:true})
+  if(!timingSmoke)await fs.rm(path.join(directory,'server'),{recursive:true,force:true})
   await fs.mkdir(path.join(directory,'server'),{recursive:true})
   await fs.mkdir(path.join(directory,'viaproxy'),{recursive:true})
   await fs.writeFile(path.join(directory,'server/eula.txt'),'eula=true\n')
@@ -70,28 +88,39 @@ async function main(){
     'level-type=minecraft:flat','spawn-protection=0','view-distance=4','simulation-distance=4','difficulty=peaceful','gamemode=survival',
     'enable-rcon=false','pause-when-empty-seconds=-1','generate-structures=false'].join('\n')+'\n')
   process.on('SIGINT',shutdown)
-  server=launch('minecraft',java,['-Xmx1536M','-jar',serverJar,'nogui'],path.join(directory,'server'))
+  const serverCp=process.env.STEVEX_SERVER_CP
+  server=launch('minecraft',java,serverCp?['-Xmx1536M','-cp',serverCp,'net.minecraft.server.Main','nogui']:['-Xmx1536M','-jar',serverJar,'nogui'],path.join(directory,'server'))
   await logUntil(server,/Done \(/,0,180000)
-  const proxy=launch('viaproxy',java,['-jar',viaProxyJar,'cli','--bind-address',`127.0.0.1:${PROXY_PORT}`,
+  if(!native){
+    const proxy=launch('viaproxy',java,['-jar',viaProxyJar,'cli','--bind-address',`127.0.0.1:${PROXY_PORT}`,
     '--target-address',`127.0.0.1:${SERVER_PORT}`,'--target-version',VERSION,'--auth-method','NONE'],path.join(directory,'viaproxy'))
-  await logUntil(proxy,/Binding proxy server/,0,60000)
+    await logUntil(proxy,/Binding proxy server/,0,60000)
+  }
 
   const agentName='Vision-A',username='VisionA'
   const config={web:{host:'127.0.0.1',port:8093},worldMap:{enabled:false},
-    renderer:{enabled:true,protocolProxy:true,url:`ws://127.0.0.1:${RENDER_PORT}`,memoryNamespace:'vision-viaproxy-'+Date.now(),
-      outputDir:'runs/vision-viaproxy/observations',gameDir:'vendor/stevex-template-1.21.11/run-renderer'},
+    renderer:{enabled:true,protocolProxy:!native,url:`ws://127.0.0.1:${RENDER_PORT}`,memoryNamespace:'vision-viaproxy-'+Date.now(),
+      outputDir:path.join(directory,'observations'),gameDir:'vendor/stevex-template-1.21.11/run-renderer'},
     agents:[{name:agentName,minecraft:{host:'127.0.0.1',port:SERVER_PORT,version:VERSION,username,auth:'offline'},
       brain:{enabled:false,vision:true,perception:'vision-assisted',
         captureMode:process.argv.includes('--planner-smoke')?'per-decision':'on-demand'}}]}
+  if(alternateRgb){
+    const source=config.agents[0]
+    config.agents.push({...source,name:'Vision-B',minecraft:{...source.minecraft,username:'VisionB'}})
+  }
   manager=new AgentManager(()=>config)
   manager.connectAgent(agentName)
   await until(()=>manager.agents.get(agentName)?.isOnline(),'agent online',60000)
   const agent=manager.agents.get(agentName),bot=agent.bot
+  if(alternateRgb){
+    manager.connectAgent('Vision-B')
+    await until(()=>manager.agents.get('Vision-B')?.isOnline(),'second agent online',60000)
+  }
 
   launch('renderer','powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(root,'scripts/run-renderer.ps1'),
-    '-Server',`127.0.0.1:${PROXY_PORT}`,'-Port',String(RENDER_PORT)],root,{...process.env,JAVA_HOME:rendererJavaHome})
+    '-Server',`127.0.0.1:${native?SERVER_PORT:PROXY_PORT}`,'-Port',String(RENDER_PORT)],root,{...process.env,JAVA_HOME:rendererJavaHome})
   await logUntil(server,/SteveXRenderer joined the game/,0,600000)
-  check('renderer-joined-through-viaproxy',true)
+  check(native?'renderer-joined-directly':'renderer-joined-through-viaproxy',true)
   await command('op SteveXRenderer',/Made SteveXRenderer|already/)
   await command('gamemode spectator SteveXRenderer')
   await until(()=>manager.renderService.renderer.isConnected(),'Fabric bridge',120000)
@@ -104,6 +133,97 @@ async function main(){
   await command('summon cow 0.5 -60 -2 {NoAI:1b,Rotation:[90f,0f]}')
   await until(()=>bot.blockAt(new (require('vec3').Vec3)(1,-60,-3))?.name==='lapis_block'&&Object.values(bot.entities).some(e=>e.name==='cow'),'scene loaded',30000)
   await sleep(1500)
+
+  if(alternateRgb){
+    const second=manager.agents.get('Vision-B')
+    await command('tp VisionB 8.5 -60 0.5 90 0')
+    await command('setblock 6 -60 0 emerald_block')
+    await command('setblock 4 -60 -2 gold_block')
+    await until(()=>Math.abs(second.bot.entity.position.x-8.5)<0.1&&
+      second.bot.blockAt(new (require('vec3').Vec3)(6,-60,0))?.name==='emerald_block','second scene loaded')
+    const service=manager.renderService
+    const capture=service.capture.bind(service)
+    let latest
+    service.capture=async (...args)=>{ latest=await capture(...args); return latest }
+    const rows=[]
+    for(const [i, current] of [agent,agent,agent,second,agent,second,agent,second,agent,second,second,second].entries()){
+      const timings={}
+      latest=null
+      const result=await current.observeForPlanner({passive:true,timings})
+      const image=current.takePlannerImage(current.brainLoop?.task)
+      if(!result.ok||!image||!latest)throw Error(result.error||'Missing planner image')
+      const png=Buffer.from(image.url.split(',')[1],'base64')
+      const filename=String(i).padStart(2,'0')+'-'+current.name+'.png'
+      await fs.writeFile(path.join(directory,filename),png)
+      const reused=i>0&&rows[i-1].agent===current.name
+      const row={agent:current.name,expectedReuse:reused,frameId:latest.frameId,
+        targetUuid:latest.targetUuid,cameraUuid:latest.cameraUuid,camera:latest.camera,
+        observedAt:result.observedAt,width:latest.width,height:latest.height,filename,...timings}
+      const probe=await probeRgb(png)
+      row.probe=probe
+      if(!probe.skipped){
+        row.visualMatches=current===agent?probe.gold:probe.emerald
+        row.viewMatches=current===agent?!probe.emerald:!probe.gold
+      }
+      rows.push(row)
+      report.captureTimings=rows
+      check('alternate-rgb-'+i,latest.rgbOnly&&row.bindingReused===reused&&row.writeMs===0&&
+        row.cameraUuid===row.targetUuid&&row.targetUuid===(current.bot.entity.uuid||current.bot.player?.uuid)&&
+        Math.abs(row.camera.position[0]-(current===agent?0.5:8.5))<0.5&&
+        (probe.skipped||row.visualMatches&&row.viewMatches))
+      console.log('FRAME',JSON.stringify(row))
+      await sleep(500)
+    }
+    check('all-frames-fresh',new Set(rows.map(row=>row.frameId)).size===rows.length)
+    report.passed=Object.values(report.checks).every(c=>c.ok)
+    if(!report.passed)process.exitCode=1
+    return
+  }
+
+
+  if(rgbSmoke){
+    const rows=[]
+    const task=agent.brainLoop?.task
+    for(let i=0;i<3;i++){
+      const fullTiming={},rgbTiming={}
+      const full=await agent.captureObservation({passive:true,timings:fullTiming})
+      const rgb=await agent.observeForPlanner({passive:true,timings:rgbTiming})
+      const image=agent.takePlannerImage(task)
+      const png=image&&Buffer.from(image.url.split(',')[1],'base64')
+      if(!full.ok||!rgb.ok||!png)throw Error(full.error||rgb.error||'Missing planner image')
+      rows.push({full:fullTiming,rgb:rgbTiming,observedAt:rgb.observedAt,pngBytes:png.length,
+        dimensions:[png.readUInt32BE(16),png.readUInt32BE(20)]})
+      report.captureTimings=rows
+      check('rgb-only-pair-'+i,rgbTiming.writeMs===0&&full.observation.sources.includes('depth')&&
+        rows[i].dimensions.join(',')===[full.observation.frame.width,full.observation.frame.height].join(',')&&
+        (i===0||rows[i].observedAt!==rows[i-1].observedAt),rows[i])
+      await sleep(750)
+    }
+    const files=await fs.readdir(path.join(directory,'observations',config.renderer.memoryNamespace,agentName))
+    check('only-full-captures-written-by-bridge',files.length===3*rows.length,files.length)
+    report.passed=Object.values(report.checks).every(c=>c.ok)
+    if(!report.passed)process.exitCode=1
+    return
+  }
+
+  if(timingSmoke){
+    const rows=[]
+    for(const perspective of ['first-person','first-person','first-person','first-person','first-person','third-person-back','first-person','first-person']){
+      const timings={}
+      const frame=await manager.renderService.capture(agent,undefined,perspective,timings)
+      const row={perspective,frameId:frame.frameId,width:frame.width,height:frame.height,...timings}
+      rows.push(row)
+      report.captureTimings=rows
+      console.log('CAPTURE',JSON.stringify(row))
+      await sleep(750)
+    }
+    check('fresh-aligned-frames',new Set(rows.map(row=>row.frameId)).size===rows.length)
+    check('binding-reuse',rows.map(row=>row.bindingReused).join(',')==='false,true,true,true,true,false,false,true')
+    check('fabric-stage-timing',rows.every(row=>Number.isFinite(row.cameraReadyMs)&&Number.isFinite(row.fabricCaptureMs)))
+    report.passed=Object.values(report.checks).every(c=>c.ok)
+    if(!report.passed)process.exitCode=1
+    return
+  }
 
   const capture=await agent.observeForPlanner({})
   check('observe-captures-first-person-frame',capture.ok,capture.ok?capture.output:capture.error)

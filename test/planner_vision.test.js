@@ -16,8 +16,9 @@ test('per-decision capture sends only a fresh image and fails closed', async () 
   assert.equal(brain.buildSystem(), new Brain(onDemand, {}, { emit() {} }).buildSystem())
   assert.deepEqual(brain.availableCommands, new Brain(onDemand, {}, { emit() {} }).availableCommands)
   let captures = 0
-  agent.captureObservation = async ({ passive, timings }) => {
+  agent.captureObservation = async ({ passive, timings, rgbOnly }) => {
     assert.equal(passive, true)
+    assert.equal(rgbOnly, true)
     Object.assign(timings, { queueMs: 2, captureMs: 3 })
     if (++captures === 3) return { ok: false, error: 'Renderer unavailable' }
     return { ok: true, observation: { frame: { bytes: 'frame-' + captures }, observedAt: new Date(1760000000000 + captures).toISOString() } }
@@ -53,6 +54,7 @@ test('planner vision is opt-in and never changes the system message', async () =
   on.isOnline = () => true
   on.captureObservation = async options => {
     assert.equal(options.perspective, 'first-person')
+    assert.equal(options.rgbOnly, on.config.brain.rgbOnly !== false)
     return { ok: true, observation: { frame: {}, observedAt: '2026-12-08T00:00:00Z' } }
   }
   on.renderService.readRgb = async () => Buffer.from('test-image-bytes')
@@ -91,4 +93,13 @@ test('planner vision is opt-in and never changes the system message', async () =
   on.captureObservation = async () => ({ ok: false, error: 'Capture timed out' })
   assert.equal((await on.observeForPlanner()).ok, false)
   assert.equal(on.takePlannerImage(null), null)
+})
+
+test('planner can explicitly retain full observations', async () => {
+  const agent = new SteveXAgent({ brain: { vision: true, rgbOnly: false } }, 'full', {}, { renderService: {} })
+  agent.captureObservation = async options => {
+    assert.equal(options.rgbOnly, false)
+    return { ok: false, error: 'fixture' }
+  }
+  assert.equal((await agent.observeForPlanner()).error, 'fixture')
 })
