@@ -5,8 +5,8 @@ const { DeepSeekClient, clientOptionsFromEnv } = require('../src/llm/deepseek_cl
 function captureFetch(t) {
   const calls = []
   t.mock.method(globalThis, 'fetch', async (url, init) => {
-    calls.push({ url, headers: init.headers })
-    return { ok: true, json: async () => ({ choices: [{ message: { content: 'pos' } }] }) }
+    calls.push({ url, headers: init.headers, body: JSON.parse(init.body) })
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'pos', reasoning_content: 'not a command' } }] }) }
   })
   return calls
 }
@@ -15,6 +15,20 @@ test('default client sends only auth and content type', async t => {
   const calls = captureFetch(t)
   await new DeepSeekClient({ apiKey: 'test-only' }).chat([], { sessionId: 'task-1' })
   assert.deepEqual(Object.keys(calls[0].headers).sort(), ['Authorization', 'Content-Type'])
+  assert.deepEqual(Object.keys(calls[0].body).sort(), ['messages', 'model'])
+})
+
+test('Qwen options preserve image messages and return only final content', async t => {
+  const calls = captureFetch(t)
+  const baseUrl = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'
+  const client = new DeepSeekClient({ apiKey: 'test-only', baseUrl, model: 'qwen4-35b-a3b', enableThinking: true, reasoningEffort: 'low' })
+  const messages = [{ role: 'user', content: [{ type: 'image_url', image_url: { url: 'data:image/png;base64,AA==' } }] }]
+  assert.equal(await client.chat(messages), 'pos')
+  assert.deepEqual(calls[0].body, { model: 'qwen4-35b-a3b', messages, enable_thinking: true, reasoning_effort: 'low' })
+  assert.equal(calls[0].url, baseUrl)
+  await new DeepSeekClient({ apiKey: 'test-only', enableThinking: false }).chat([])
+  assert.equal(calls[1].body.enable_thinking, false)
+  assert.equal('reasoning_effort' in calls[1].body, false)
 })
 
 test('configured headers and session header reach the provider', async t => {

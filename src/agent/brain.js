@@ -22,6 +22,8 @@ class Brain {
       timeoutMs: llmCfg.timeoutMs || 60000,
       headers: llmCfg.headers,
       sessionHeader: llmCfg.sessionHeader,
+      enableThinking: llmCfg.enableThinking,
+      reasoningEffort: llmCfg.reasoningEffort,
     })
     this.goal = opts.goal || 'reach the Endgame (Endportal)'
     this.intervalMs = opts.intervalMs || 5000

@@ -30,6 +30,15 @@ class DeepSeekClient {
     this.baseUrl = options.baseUrl || DEFAULT_BASE_URL
     this.timeoutMs = options.timeoutMs || 20000
     this.headers = extraHeaders(options.headers)
+    this.thinkingOptions = {}
+    if (options.enableThinking !== undefined) {
+      if (typeof options.enableThinking !== 'boolean') throw new Error('llm.enableThinking must be a boolean')
+      this.thinkingOptions.enable_thinking = options.enableThinking
+    }
+    if (options.reasoningEffort !== undefined) {
+      if (!['low', 'high', 'max'].includes(options.reasoningEffort)) throw new Error('llm.reasoningEffort must be low, high, or max')
+      this.thinkingOptions.reasoning_effort = options.reasoningEffort
+    }
     this.sessionHeader = options.sessionHeader || ''
     if (typeof this.sessionHeader !== 'string') throw new Error('llm.sessionHeader must be a header name')
   }
@@ -56,7 +65,8 @@ class DeepSeekClient {
         },
         body: JSON.stringify({
           model: this.model,
-          messages
+          messages,
+          ...this.thinkingOptions
         }),
         signal: controller.signal
       })
