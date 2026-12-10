@@ -34,7 +34,9 @@ try {
     $OnDemand = if ($Continuous) { 'false' } else { 'true' }
     $Hidden = if ($ShowWindow) { 'false' } else { 'true' }
     Write-Host "On-demand world rendering: $OnDemand"
-    & .\gradlew.bat runRenderer "-Dstevex.render.server=$Server" "-Dstevex.render.port=$Port" "-Dstevex.render.onDemand=$OnDemand" "-Dstevex.render.hidden=$Hidden" --console=plain
+    # gradlew.bat breaks on paths containing "(", so start the wrapper main class directly.
+    $Java = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin/java.exe' } else { 'java' }
+    & $Java -classpath (Join-Path $ModRoot 'gradle/wrapper/gradle-wrapper.jar') org.gradle.wrapper.GradleWrapperMain runRenderer "-Dstevex.render.server=$Server" "-Dstevex.render.port=$Port" "-Dstevex.render.onDemand=$OnDemand" "-Dstevex.render.hidden=$Hidden" --console=plain
     if ($LASTEXITCODE -ne 0) { throw "Renderer exited with code $LASTEXITCODE" }
 } finally {
     Pop-Location

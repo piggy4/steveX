@@ -44,14 +44,17 @@ class Brain {
     this.failureBackoffMs = opts.failureBackoffMs ?? 1000
     if (!Number.isFinite(this.failureBackoffMs) || this.failureBackoffMs < 0 || this.failureBackoffMs > 10000) throw new Error('Invalid failureBackoffMs')
     const allowed = opts.allowedCommands ? new Set(opts.allowedCommands) : null
-    this.allowAssistedDrop = opts.allowAssistedDrop !== false
+    const perception = require('./perception_profile')
+    this.perception = agent.perception ?? 'text'
+    // Assisted throws aim at a named player, which vision modes must not reveal.
+    this.allowAssistedDrop = opts.allowAssistedDrop !== false && !perception.isVision(this.perception)
     const dropInput = require('../commands/drop_input')
     const list = loadCommands().list.filter(c => (c.name !== 'observe' || agent.plannerVisionEnabled === true)
       && (!agent.commands || agent.commands[c.name])
       && (allowed ? allowed.has(c.name) : c.llmDefaultVisible || c.name === 'observe'))
       .map(c => c.name === 'drop' && !this.allowAssistedDrop ? {...c, usage:dropInput.usage, description:dropInput.description} : c)
-    this.availableCommands = list
-    this.defaultCommands = windowCommands(list, null)
+    this.availableCommands = perception.catalogFor(this.perception, list)
+    this.defaultCommands = windowCommands(this.availableCommands, null)
     this.defaultCommandTable = formatCommandCatalog(this.defaultCommands)
     this.refreshCatalog()
     this.planner = new CommandPlanner(this.llm, bus, { name: agent.name, sessionId: agent.sessionId }, raw => this.pickCommand(raw))
@@ -81,6 +84,7 @@ class Brain {
       'Reply with EXACTLY ONE command line from the list below, nothing else — no prose, no quotes, no markdown.',
       'Do not blindly repeat a failed command. Inspect the feedback and query relevant state; retry only after correcting arguments or checking changed conditions. If stuck, report via say <text>; do not assume unexplored coordinates are safe.',
       'Use only the currently available command catalog supplied in the user message. Task goals, window state and execution history are supplied there, not in this system message.',
+      ...(require('./perception_profile').isVision(this.perception) ? [`PERCEPTION MODE ${this.perception}: commands that search or list surrounding blocks, entities or players are unavailable, and entity commands act only on the crosshair target. Information about surroundings comes from observe images; the crosshair reading reports only the targeted block or entity, like the F3 screen.`] : []),
     ].join('\n')
     return this.systemPrompt
   }

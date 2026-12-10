@@ -18,6 +18,9 @@ nav a.active, nav a:hover { background: #333a4f; color: #fff; }
 .side-foot label { display: block; color: #8f98ad; }
 .side-foot select { width: 100%; margin-top: 4px; }
 .side-foot .link { color: #9fb3ff; padding: 4px 0; }
+.side-foot label.check { display: flex; align-items: center; gap: 6px; margin: 2px 0 8px; cursor: pointer; }
+.side-foot label.check input { margin: 0; }
+.badge-vision { background: #6d4bd8; color: #fff; border-radius: 4px; padding: 1px 6px; font-size: 12px; }
 #sideLanes { margin: 10px 0 6px; }
 #sideLanes div { display: flex; justify-content: space-between; }
 

@@ -1,4 +1,10 @@
 function selectEntity(bot, token, { fromEyes = false } = {}) {
+  // @crosshair: the entity the vanilla pick ray hits first, as a player would target it.
+  if (token === '@crosshair') {
+    const { aimedBlock, aimedEntity } = require('./rightclick_helpers')
+    if (!bot.entity?.position || !bot.world?.raycast) return undefined
+    return aimedEntity(bot, aimedBlock(bot))?.entity
+  }
   const origin=fromEyes?bot.entity.position.offset(0,bot.entity.eyeHeight||1.62,0):bot.entity.position
   const name = e => (e.username || e.name || '').toLowerCase()
   const matches = Object.values(bot.entities || {}).filter(e => e.id !== bot.entity.id && e.position &&

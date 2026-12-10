@@ -69,3 +69,6 @@ benchmarks/pillagerbench/work/
 # Python
 __pycache__/
 *.py[cod]
+
+# ViaProxy binary and its working files (downloaded, not redistributed)
+tools/viaproxy/

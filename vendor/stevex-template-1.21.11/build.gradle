@@ -97,6 +97,30 @@ tasks.register('testRendererMethodPolicy', JavaExec) {
 }
 check.dependsOn testRendererMethodPolicy
 
+// Builds what runRenderer needs and writes its exact launch command, so several renderers can be started
+// directly with java, each with its own game directory and ports (benchmarks/minecollab/arms/vision-stack.js).
+// Per-instance values (-Dstevex.ws.port, -Dstevex.render.*, --quickPlayMultiplayer) are replaced by the launcher.
+tasks.register('rendererLaunchSpec') {
+    def run = tasks.named('runRenderer')
+    dependsOn { run.get().taskDependencies.getDependencies(run.get()) }
+    def out = layout.buildDirectory.file('renderer-launch.json')
+    outputs.upToDateWhen { false }
+    doLast {
+        def task = run.get()
+        def spec = [
+            java: task.javaLauncher.get().executablePath.asFile.absolutePath,
+            jvmArgs: task.allJvmArgs,
+            classpath: task.classpath.files.collect { it.absolutePath },
+            mainClass: task.mainClass.get(),
+            args: task.args + loom.runConfigs.getByName('renderer').programArgs,
+        ]
+        def file = out.get().asFile
+        file.parentFile.mkdirs()
+        file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(spec))
+        println "Renderer launch spec: ${file}"
+    }
+}
+
 publishing {
 	publications {
 		create("mavenJava", MavenPublication) {

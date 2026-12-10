@@ -1,0 +1,133 @@
+// Live check: the 1.21.11 Fabric renderer observes a vanilla 1.21.1 (MineCollab) server through ViaProxy.
+// node scripts/vision-viaproxy-live.js --live [--ask-model]
+// --ask-model sends the captured frame once to the configured planner model (configs/environments/app.json).
+// Env: VISION_TEST_SERVER_JAR (default benchmarks/minecollab/server/server.jar), VISION_TEST_JAVA (JDK 21+ for the server),
+// RENDERER_JAVA_HOME (JDK 21 for the Fabric client), VIAPROXY_JAR (default tools/viaproxy/ViaProxy-3.4.14.jar).
+const fs=require('node:fs/promises'),path=require('node:path'),{spawn,execFile}=require('node:child_process')
+const {AgentManager}=require('../src/agent/agent_manager')
+const root=path.resolve(__dirname,'..'),directory=path.join(root,'runs/vision-viaproxy')
+const SERVER_PORT=25591,PROXY_PORT=25592,RENDER_PORT=25550,VERSION='1.21.1'
+const serverJar=process.env.VISION_TEST_SERVER_JAR||path.join(root,'benchmarks/minecollab/server/server.jar')
+const java=process.env.VISION_TEST_JAVA||'java'
+const rendererJavaHome=process.env.RENDERER_JAVA_HOME||'C:/Program Files/Eclipse Adoptium/jdk-21.0.8.9-hotspot'
+const viaProxyJar=process.env.VIAPROXY_JAR||path.join(root,'tools/viaproxy/ViaProxy-3.4.14.jar')
+const sleep=ms=>new Promise(r=>setTimeout(r,ms))
+const children=[],report={minecraft:VERSION,renderer:'1.21.11 via ViaProxy',checks:{}}
+let manager,server,closing=false
+
+function launch(name,exe,args,cwd,env=process.env){
+  const child=spawn(exe,args,{cwd,env,windowsHide:true,stdio:['pipe','pipe','pipe']})
+  const state={name,child,log:'',exited:false}
+  for(const stream of [child.stdout,child.stderr])stream.on('data',b=>{state.log+=b})
+  child.on('error',error=>{state.error=error})
+  child.on('exit',code=>{state.exited=true;state.exitCode=code})
+  children.push(state);return state
+}
+async function until(check,label,ms=120000){const end=Date.now()+ms;while(Date.now()<end){if(await check())return;await sleep(200)}throw Error('Timed out: '+label)}
+async function logUntil(state,pattern,from=0,ms=120000){await until(()=>{if(state.error)throw state.error;if(pattern.test(state.log.slice(from)))return true;if(state.exited)throw Error(state.name+' exited '+state.exitCode+'\n'+state.log.slice(-1500));return false},state.name+' '+pattern,ms)}
+async function command(text,pattern){
+  const from=server.log.length,ack='STEVEX_ACK_'+require('node:crypto').randomUUID()
+  server.child.stdin.write(text+'\nsay '+ack+'\n')
+  await logUntil(server,new RegExp(ack),from)
+  if(pattern&&!pattern.test(server.log.slice(from)))throw Error(`Unexpected response for ${text}: ${server.log.slice(from,from+400)}`)
+}
+function check(name,ok,detail){report.checks[name]={ok:!!ok,...(detail===undefined?{}:{detail})};console.log(ok?'PASS':'FAIL',name,detail===undefined?'':JSON.stringify(detail))}
+
+async function askModel(png){
+  const cfg=require(path.join(root,'configs/environments/app.json')).agents[0].llm
+  const apiKey=cfg.apiKey||process.env[cfg.apiKeyEnv||'']
+  if(!apiKey)throw Error('No planner API key configured')
+  const response=await fetch(cfg.baseUrl,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+apiKey,...cfg.headers,
+    ...(cfg.sessionHeader?{[cfg.sessionHeader]:require('node:crypto').randomUUID()}:{})},
+    body:JSON.stringify({model:cfg.model,max_tokens:3000,messages:[{role:'user',content:[
+      {type:'text',text:'This is a first-person Minecraft screenshot. In one short sentence, name the blocks and creatures directly ahead.'},
+      {type:'image_url',image_url:{url:'data:image/png;base64,'+png.toString('base64')}}]}]})})
+  const body=await response.json().catch(()=>null)
+  return {status:response.status,answer:body?.choices?.[0]?.message?.content??null,usage:body?.usage?{prompt:body.usage.prompt_tokens,completion:body.usage.completion_tokens}:null}
+}
+
+async function shutdown(){
+  if(closing)return;closing=true
+  await manager?.close().catch(()=>{})
+  if(server&&!server.exited){server.child.stdin.write('stop\n');await until(()=>server.exited,'server stop',30000).catch(()=>server.child.kill())}
+  for(const s of children){
+    if(!s.exited){
+      if(process.platform==='win32')await new Promise(r=>execFile('taskkill.exe',['/PID',String(s.child.pid),'/T','/F'],{windowsHide:true},()=>r()))
+      else s.child.kill()
+    }
+    await fs.writeFile(path.join(directory,s.name+'.log'),s.log).catch(()=>{})
+  }
+  await fs.writeFile(path.join(directory,'results.json'),JSON.stringify(report,null,2))
+}
+
+async function main(){
+  if(!process.argv.includes('--live'))throw Error('Pass --live to start an isolated server, ViaProxy and the Fabric renderer')
+  await fs.rm(path.join(directory,'server'),{recursive:true,force:true})
+  await fs.mkdir(path.join(directory,'server'),{recursive:true})
+  await fs.mkdir(path.join(directory,'viaproxy'),{recursive:true})
+  await fs.writeFile(path.join(directory,'server/eula.txt'),'eula=true\n')
+  await fs.writeFile(path.join(directory,'server/server.properties'),[`server-ip=127.0.0.1`,`server-port=${SERVER_PORT}`,'online-mode=false',
+    'level-type=minecraft:flat','spawn-protection=0','view-distance=4','simulation-distance=4','difficulty=peaceful','gamemode=survival',
+    'enable-rcon=false','pause-when-empty-seconds=-1','generate-structures=false'].join('\n')+'\n')
+  process.on('SIGINT',shutdown)
+  server=launch('minecraft',java,['-Xmx1536M','-jar',serverJar,'nogui'],path.join(directory,'server'))
+  await logUntil(server,/Done \(/,0,180000)
+  const proxy=launch('viaproxy',java,['-jar',viaProxyJar,'cli','--bind-address',`127.0.0.1:${PROXY_PORT}`,
+    '--target-address',`127.0.0.1:${SERVER_PORT}`,'--target-version',VERSION,'--auth-method','NONE'],path.join(directory,'viaproxy'))
+  await logUntil(proxy,/Binding proxy server/,0,60000)
+
+  const agentName='Vision-A',username='VisionA'
+  const config={web:{host:'127.0.0.1',port:8093},worldMap:{enabled:false},
+    renderer:{enabled:true,protocolProxy:true,url:`ws://127.0.0.1:${RENDER_PORT}`,memoryNamespace:'vision-viaproxy-'+Date.now(),
+      outputDir:'runs/vision-viaproxy/observations',gameDir:'vendor/stevex-template-1.21.11/run-renderer'},
+    agents:[{name:agentName,minecraft:{host:'127.0.0.1',port:SERVER_PORT,version:VERSION,username,auth:'offline'},
+      brain:{enabled:false,vision:true,perception:'vision-assisted'}}]}
+  manager=new AgentManager(()=>config)
+  manager.connectAgent(agentName)
+  await until(()=>manager.agents.get(agentName)?.isOnline(),'agent online',60000)
+  const agent=manager.agents.get(agentName),bot=agent.bot
+
+  launch('renderer','powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(root,'scripts/run-renderer.ps1'),
+    '-Server',`127.0.0.1:${PROXY_PORT}`,'-Port',String(RENDER_PORT)],root,{...process.env,JAVA_HOME:rendererJavaHome})
+  await logUntil(server,/SteveXRenderer joined the game/,0,600000)
+  check('renderer-joined-through-viaproxy',true)
+  await command('op SteveXRenderer',/Made SteveXRenderer|already/)
+  await command('gamemode spectator SteveXRenderer')
+  await until(()=>manager.renderService.renderer.isConnected(),'Fabric bridge',120000)
+  await until(async()=>Boolean((await manager.renderService.status()).state?.spectator),'spectator confirmed by client',60000)
+
+  // Fixed scene north of the agent: a gold block, a lapis block and a cow without AI.
+  await command('time set noon');await command('weather clear')
+  await command(`tp ${username} 0.5 -60 0.5 180 0`)
+  await command('setblock -1 -60 -3 gold_block');await command('setblock 1 -60 -3 lapis_block')
+  await command('summon cow 0.5 -60 -2 {NoAI:1b,Rotation:[90f,0f]}')
+  await until(()=>bot.blockAt(new (require('vec3').Vec3)(1,-60,-3))?.name==='lapis_block'&&Object.values(bot.entities).some(e=>e.name==='cow'),'scene loaded',30000)
+  await sleep(1500)
+
+  const capture=await agent.observeForPlanner({})
+  check('observe-captures-first-person-frame',capture.ok,capture.ok?capture.output:capture.error)
+  const frame=agent.takePlannerImage(agent.brainLoop?.task)
+  if(frame){
+    const png=Buffer.from(frame.url.split(',')[1],'base64')
+    await fs.writeFile(path.join(directory,'first-person.png'),png)
+    check('frame-is-png',png.subarray(1,4).toString()==='PNG',{bytes:png.length})
+    if(process.argv.includes('--ask-model')){
+      const answer=await askModel(png)
+      report.model=answer
+      check('model-describes-frame',answer.status===200&&/gold|yellow/i.test(answer.answer||'')&&/cow/i.test(answer.answer||''),answer)
+    }
+  }
+
+  // The renderer spectates the agent: its player entity must not capture the agent's own crosshair.
+  const brainCall=input=>agent._performCommand(input,{source:'brain'})
+  await brainCall('look at 0.5 -59.3 -2')
+  const looked=await brainCall('look angle ~ ~')
+  check('crosshair-hits-cow-not-renderer',looked.crosshair?.type==='entity'&&looked.crosshair?.name==='cow',looked.crosshair)
+  const hit=await brainCall('attack @crosshair')
+  check('attack-crosshair-targets-cow',hit.target?.name==='cow'&&!('id' in (hit.target||{})),{ok:hit.ok,target:hit.target,errorCode:hit.errorCode})
+  check('findblock-restricted',(await brainCall('findblock gold_block')).errorCode==='PERCEPTION_RESTRICTED')
+  const hidden=await brainCall('look block 0 -63 -6')
+  check('look-block-hides-unseen-cell',hidden.ok&&!/grass|dirt/.test(JSON.stringify({...hidden,crosshair:null})),hidden)
+  report.passed=Object.values(report.checks).every(c=>c.ok)
+}
+main().catch(error=>{console.error(error);report.error=error.message;report.passed=false;process.exitCode=1}).finally(async()=>{await shutdown();console.log('Evidence:',directory,'passed:',report.passed)})

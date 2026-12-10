@@ -2,11 +2,11 @@ const {withContract} = require('../command_contract')
 const {selectEntity,aimPoint,checkReach} = require('../entity_target')
 const {waitFor} = require('../operation_result')
 module.exports = {
-  name:'attack', usage:'attack <entityName|id>',
-  description:'Aim and attack one named entity or exact id, within 3 blocks and unobstructed; no pathfinding/retries or friend filtering. hit=true only for server damage attributed to self; hit=null means unconfirmed, not a miss. Does not expose hidden target health',
+  name:'attack', usage:'attack <entityName|id|@crosshair>',
+  description:'Aim and attack one named entity, exact id or the entity under the crosshair (@crosshair), within 3 blocks and unobstructed; no pathfinding/retries or friend filtering. hit=true only for server damage attributed to self; hit=null means unconfirmed, not a miss. Does not expose hidden target health',
   handler:withContract('attack',async(bot,args,agent,{signal}={})=>{
     const entity=selectEntity(bot,args[0])
-    if(!entity)return {ok:false,errorCode:'ENTITY_NOT_FOUND',error:'No loaded matching entity',hit:false,confirmed:false}
+    if(!entity)return {ok:false,errorCode:'ENTITY_NOT_FOUND',error:args[0]==='@crosshair'?'No entity under the crosshair':'No loaded matching entity',hit:false,confirmed:false}
     let invalid=checkReach(bot,entity,3)
     if(invalid)return {...invalid,hit:false,confirmed:false}
     await bot.lookAt(aimPoint(entity),true)

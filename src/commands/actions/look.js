@@ -5,7 +5,7 @@ module.exports = {
   name: 'look',
   description: 'Turn once; no movement, click or tracking. angle: Minecraft degrees (0 south, 90 west, -90 east, positive pitch down). at: exact world-space point, not a block-grid position. block: recommended before block interaction; integer grid coordinates, aims at the first supported shape box center. Aim at existing support for placement. Uses exported vanilla outlines where available and falls back to supported shapes otherwise. Missing shapes fail. ~ offsets current angles/feet; block floors feet first. All modes return first crosshair block/entity within 4.5 blocks; block also returns targetMatched. Check these before clicking; ok means turned, not interaction success. No visible-face search, ^ or radians',
   usage: 'look angle <yaw> <pitch> | look at <x> <y> <z> | look block <x> <y> <z>',
-  async handler(bot, args) {
+  async handler(bot, args, agent) {
     if (args[0] === 'angle') {
       const yaw = wrap(resolve(args[1], 180 - bot.entity?.yaw * 180 / Math.PI))
       const pitch = Math.max(-90, Math.min(90, resolve(args[2], -bot.entity?.pitch * 180 / Math.PI)))
@@ -18,6 +18,15 @@ module.exports = {
     const target = new Vec3(...values)
     if(args[0]==='block') {
       const block=bot.blockAt(target)
+      // Vision modes: the reply must not describe a cell the agent has not seen, so a cell
+      // without an aimable shape is looked at like any point; the crosshair shows what is visible.
+      if(require('../../agent/perception_profile').isVision(agent?.perception??'text')&&!(block&&!['air','cave_air','void_air'].includes(block.name)&&blockAim(block,bot.version))) {
+        await bot.lookAt(target.offset(0.5,0.5,0.5))
+        const feedback=crosshairFeedback(bot),hit=feedback.crosshair
+        return {ok:true,target,...feedback,
+          targetMatched:feedback.raycastAvailable?!!(hit?.type==='block' && ['x','y','z'].every(k=>hit.position[k]===target[k])):null,
+          output:`Turned toward ${values.join(' ')}; inspect crosshair before interacting`}
+      }
       if(!block)return {ok:false,errorCode:'BLOCK_UNAVAILABLE',error:'Target block is not loaded',target}
       if(['air','cave_air','void_air'].includes(block.name))return {ok:false,errorCode:'TARGET_IS_AIR',error:'Air has no selectable shape. For placement, aim at an existing support block, not the empty destination',target,block:block.name}
       const aim=blockAim(block,bot.version)

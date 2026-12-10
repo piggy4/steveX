@@ -35,10 +35,10 @@ function normalizeLanes(list) {
 }
 
 class Runner extends EventEmitter {
-  constructor(config, expName, { create = false } = {}) {
+  constructor(config, expName, { create = false, perception } = {}) {
     super()
     this.config = config
-    this.exp = store.openExperiment(config, expName, { create })
+    this.exp = store.openExperiment(config, expName, { create, perception })
     this.queueFile = path.join(this.exp.dir, 'queue.json')
     const saved = store.readJson(this.queueFile)
     this.queue = { nextId: saved?.nextId || 1, items: (saved?.items || []).map(i => ({ ...i, runningOn: null })) }
@@ -75,7 +75,9 @@ class Runner extends EventEmitter {
     for (const no of nos) {
       if (!Number.isInteger(no) || no < 1 || no > catalogSize) throw new Error(`任务编号超出范围：${no}`)
       if (queued.has(no)) { result.alreadyQueued++; continue }
-      const arms = rerun ? [...store.ARMS] : store.ARMS.filter(arm => !store.armState(trials.get(no)?.[arm]).executed)
+      // Vision experiments test steveX's perception mode only; mindcraft has no counterpart, so it is not re-run there.
+      const eligible = store.perceptionOf(this.exp) === 'text' ? store.ARMS : ['stevex']
+      const arms = rerun ? [...eligible] : eligible.filter(arm => !store.armState(trials.get(no)?.[arm]).executed)
       if (!arms.length) { result.alreadyExecuted++; continue }
       this.queue.items.push({ id: this.queue.nextId++, no, arms, lane, rerun })
       queued.add(no)
@@ -271,8 +273,10 @@ class Runner extends EventEmitter {
       const slot = slotConfig(config, k, { xmxGB: lane.settings.xmxGB })
       lane.current.arms[arm] = { arm, dir, slot: k, attempt, mindcraftRoot: arm === 'mindcraft' ? slot.mindcraft.root : null, startedAt: new Date().toISOString(), outcome: null }
       this.changed()
+      const perception = arm === 'stevex' ? store.perceptionOf(exp) : undefined
       record = await runTrial(slot, { arm: ARM_MODULES[arm](), task, taskPath, outDir: path.join(exp.dir, 'trials', dir), trial: 0,
-        signal: lane.abort.signal, run: { ...run, no: item.no, slot: k, attempt } })
+        signal: lane.abort.signal, run: { ...run, no: item.no, slot: k, attempt, ...(perception ? { perception } : {}) },
+        ...(perception ? { launchOptions: { perception } } : {}) })
       Object.assign(lane.current.arms[arm], { outcome: record.outcome, success: record.success, elapsedSec: record.elapsedSec })
       this.emit('trial', { lane: lane.id, no: item.no, arm, record })
       this.changed()

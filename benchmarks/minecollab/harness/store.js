@@ -87,7 +87,7 @@ function listExperiments(config) {
   const root = experimentsRoot(config)
   if (!fs.existsSync(root)) return []
   return fs.readdirSync(root, { withFileTypes: true }).filter(e => e.isDirectory() && fs.existsSync(path.join(root, e.name, 'manifest.json')))
-    .map(e => { const m = readJson(path.join(root, e.name, 'manifest.json')); return { name: e.name, created: m?.created || null, format: m?.format || 1 } })
+    .map(e => { const m = readJson(path.join(root, e.name, 'manifest.json')); return { name: e.name, created: m?.created || null, format: m?.format || 1, perception: m?.perception || 'text' } })
     .filter(e => e.format === 2)
 }
 function readJson(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null } }
@@ -104,20 +104,30 @@ function versions(config) {
 }
 
 /** Open (or create) an experiment. Format 2 = numbered tasks + queue; older plan-based folders are refused. */
-function openExperiment(config, name, { create = false } = {}) {
+const PERCEPTIONS = ['text', 'vision-assisted']
+function openExperiment(config, name, { create = false, perception } = {}) {
   const dir = experimentDir(config, name)
   const manifestFile = path.join(dir, 'manifest.json')
   let manifest = readJson(manifestFile)
   if (!manifest) {
     if (!create) throw new Error(`实验 "${name}" 不存在`)
+    perception = perception || config.stevex.perception || 'text'
+    if (!PERCEPTIONS.includes(perception)) throw new Error(`不支持的感知档位：${perception}`)
     fs.mkdirSync(path.join(dir, 'trials'), { recursive: true })
+    // perception: steveX's perception mode for every arm-B trial of this experiment, frozen at creation.
     manifest = { format: 2, name, created: new Date().toISOString(), seed: SEED, code: codeHashes(config),
-      config: sanitizedConfig(config), versions: versions(config), codeChanges: [] }
+      config: sanitizedConfig(config), versions: versions(config), codeChanges: [], perception }
     fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2))
+  }
+  if (create && perception && (manifest.perception || 'text') !== perception) {
+    throw new Error(`实验 "${name}" 已存在，且感知档位是 ${manifest.perception || 'text'}，不能按 ${perception} 新建。请换一个实验名。`)
   }
   if (manifest.format !== 2) throw new Error(`实验 "${name}" 是旧格式（按计划顺序编号），控制台不支持。请换一个实验名。`)
   return { name, dir, manifest }
 }
+
+/** steveX perception mode of an experiment; experiments created before the field existed are text-only. */
+function perceptionOf(exp) { return exp.manifest.perception || 'text' }
 
 /** Keys of codeHashes() that differ from the manifest (the code freeze). */
 function codeChanges(config, exp) {
@@ -266,5 +276,5 @@ function summaryMarkdown(s) {
   return lines.join('\n') + '\n'
 }
 
-module.exports = { ARMS, SEED, KIND_LABEL, ARM_LABEL, catalog, taskByNo, hashPaths, codeHashes, experimentsRoot, experimentDir, listExperiments,
+module.exports = { ARMS, SEED, KIND_LABEL, ARM_LABEL, catalog, taskByNo, hashPaths, codeHashes, perceptionOf, experimentsRoot, experimentDir, listExperiments,
   openExperiment, codeChanges, acceptCodeChange, trialDirName, trialsOf, armState, taskRows, isExecuted, nextAttempt, summarize, readJson }
