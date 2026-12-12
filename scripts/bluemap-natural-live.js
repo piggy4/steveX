@@ -70,7 +70,7 @@ async function main(){
   const config={web:{host:'127.0.0.1',port:8090},worldMap:{enabled:true,url:'http://127.0.0.1:8100/',
     playersFile:path.join(directory,'web/maps/natural/live/players.json'),dimension:'minecraft:overworld'},
     renderer:{enabled:true,url:'ws://127.0.0.1:25550',memoryNamespace:'bluemap-natural-20261024',
-      outputDir:'runs/bluemap-natural/observations',gameDir:'vendor/stevex-template-1.21.11/run-renderer'},
+      outputDir:'runs/bluemap-natural/observations',gameDir:'fabric/renderer/run-renderer'},
     agents:roles.map((name,i)=>({name,minecraft:{host:'127.0.0.1',port:25568,version:'1.21.11',username:usernames[i],auth:'offline'},brain:{enabled:false}}))}
   await fs.writeFile(path.join(directory,'agent.json'),JSON.stringify(config,null,2))
   manager=new AgentManager(()=>config);web=startWebServer(manager)

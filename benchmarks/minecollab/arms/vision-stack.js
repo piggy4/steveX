@@ -13,7 +13,7 @@ const { connectRcon } = require('../harness/rcon')
 const { killTree, sleep } = require('../harness/server')
 
 const RENDERER = 'SteveXRenderer'
-const modRoot = config => path.join(config.stevex.root, 'vendor/stevex-template-1.21.11')
+const modRoot = config => path.join(config.stevex.root, 'fabric/renderer')
 const slotDir = (config, slot) => path.join(config.stevex.root, 'runs/benchmark/renderer-slots', String(slot))
 
 function alive(pid) { try { process.kill(pid, 0); return true } catch { return false } }

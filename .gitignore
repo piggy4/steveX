@@ -20,10 +20,10 @@ runs/
 configs/environments/
 
 # Fabric development output
-vendor/**/.gradle/
-vendor/**/build/
-vendor/**/run/
-vendor/**/run-renderer/
+fabric/**/.gradle/
+fabric/**/build/
+fabric/**/run/
+fabric/**/run-renderer/
 
 # IDE specific files
 steveX.code-workspace
@@ -41,12 +41,6 @@ runs/
 
 # User-specific environment config (API keys, credentials)
 configs/environments/
-
-# Fabric development output
-vendor/**/.gradle/
-vendor/**/build/
-vendor/**/run/
-vendor/**/run-renderer/
 
 # IDE specific files
 steveX.code-workspace
@@ -69,6 +63,3 @@ benchmarks/pillagerbench/work/
 # Python
 __pycache__/
 *.py[cod]
-
-# ViaProxy binary and its working files (downloaded, not redistributed)
-tools/viaproxy/

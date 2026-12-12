@@ -28,15 +28,15 @@
 
 | 通道 | 落盘方式 | 代码锚点 | 删除能力 |
 |---|---|---|---|
-| terrain（方块本体） | 每帧整体覆写 = 本次可见集 | [VisionTerrainStore.java:117-143](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/VisionTerrainStore.java#L117-L143) | deletions → 世界置空；文件天然缺位 → 持久 |
-| block_entities（BE 负载） | 增量累积、只增/改、永不删旧 | [VisionBlockEntityStore.java:130-172](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/VisionBlockEntityStore.java#L130-L172) | **无**（2026-09-12 更正，§13.2）：`clearStale` 只重置已应用闸门、在文件仍有记录时反而**促成一次重放**，不是删除能力；记录只能由本版采集侧修剪移除 |
-| containers（L2 容器） | 交互提交；世界为空气**自足回放** | [ContainerMemoryApplier.java:215-229](../vendor/stevex-test-template-1.21.11/src/main/java/com/example/memworld/ContainerMemoryApplier.java#L215-L229) | 无删除概念 → 与删除对打 |
+| terrain（方块本体） | 每帧整体覆写 = 本次可见集 | [VisionTerrainStore.java:117-143](../fabric/renderer/src/main/java/name/modid/vision/VisionTerrainStore.java#L117-L143) | deletions → 世界置空；文件天然缺位 → 持久 |
+| block_entities（BE 负载） | 增量累积、只增/改、永不删旧 | [VisionBlockEntityStore.java:130-172](../fabric/renderer/src/main/java/name/modid/vision/VisionBlockEntityStore.java#L130-L172) | **无**（2026-09-12 更正，§13.2）：`clearStale` 只重置已应用闸门、在文件仍有记录时反而**促成一次重放**，不是删除能力；记录只能由本版采集侧修剪移除 |
+| containers（L2 容器） | 交互提交；世界为空气**自足回放** | [ContainerMemoryApplier.java:215-229](../fabric/memory-debug/src/main/java/com/example/memworld/ContainerMemoryApplier.java#L215-L229) | 无删除概念 → 与删除对打 |
 
 复活的完整机理（例：墙上"入口"告示牌被敲）：
 1. 采集侧证方块消失 → deletions → 记忆世界把牌置空（`deleteBlock` 只清世界内方块）；
 2. block_entities.nbt 里"入口"记录**还在**（累积存储，从不删旧）；
 3. 任何触发——同维别处一个 BE 被改 → 文件 mtime 变，或**服务器重启**（applied 表清空全量重放）——记忆侧
-   重读，该格世界为空气 → 复原对空气位**放行**（"BE 记录是其自身方块权威来源"，[MemoryRestorer.java:244-247](../vendor/stevex-test-template-1.21.11/src/main/java/com/example/memworld/MemoryRestorer.java#L244-L247)）→ 牌连文字放回；
+   重读，该格世界为空气 → 复原对空气位**放行**（"BE 记录是其自身方块权威来源"，[MemoryRestorer.java:244-247](../fabric/memory-debug/src/main/java/com/example/memworld/MemoryRestorer.java#L244-L247)）→ 牌连文字放回；
 4. 下一帧快照又证它消失又删 → 重启后幽灵牌出现、直到 agent 移动触发新快照才再删的**闪烁**。
 
 > 此洞对**一切带 BE 的方块**成立（含现行可删的满格实心熔炉/木桶——只是其 BE 被采集侧 STRIP 成空壳、
@@ -81,7 +81,7 @@
 ### 3.1 唯一删除原语 = deletions 清单
 
 - deletions 已存在且可信：DeletionJudge 从记忆侧 cells 出发、按"现实深度场证方块消失 + ≥removalPixelThreshold
-  越票 + 跳过本次可见集"产出（[ObjectResolver.java:145-177](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/ObjectResolver.java#L145-L177)）。
+  越票 + 跳过本次可见集"产出（[ObjectResolver.java:145-177](../fabric/renderer/src/main/java/name/modid/vision/ObjectResolver.java#L145-L177)）。
 - v2.38 把它从"只喂 terrain"提升为**唯一删除原语**：同 snapshot、同 tick，一次清单同时命中
   terrain / block_entities / containers 三个采集侧存储（删除→dropPos→落盘）。
 - 记忆侧拿到同一份清单，只做世界内执行（置空 + clearStale），**不再新增任何删除判据**。
@@ -121,7 +121,7 @@
 2. `ContainerMemoryStore.applyDeletions(dimensionId, posSet, 本代际)`——移除容器记录（**延迟修剪**，见 §7.1
    决策 G：pending 计数 + "观测到活体即撤销"）；
 3. 两者各自置 dirty 并 **`save()`**——**不得依赖同帧 sync 代劳**：BE store 的落盘是 dirty 门控
-   （[VisionBlockEntityStore.java:166-169](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/VisionBlockEntityStore.java#L166-L169)），
+   （[VisionBlockEntityStore.java:166-169](../fabric/renderer/src/main/java/name/modid/vision/VisionBlockEntityStore.java#L166-L169)），
    容器 store 本帧通常无交互提交，不主动置 dirty 就会出现"内存里删了、文件没变"（复活根因仍在，§13.2 第 3 条）。
 
 **`posSet` = `deletions ∪ signalLossDeletions`**（§7.1 决策 H）——两张清单在同一次 resolve 内都已就位，
@@ -135,7 +135,7 @@
 
 - 新增 `applyDeletions(String dimension, Collection<BlockPos> pos)`：对 `byDim` 该维桶移除 key
   （`posToKey`），非空即置 dirty；
-- `sync`（[L130-172](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/VisionBlockEntityStore.java#L130-L172)）
+- `sync`（[L130-172](../fabric/renderer/src/main/java/name/modid/vision/VisionBlockEntityStore.java#L130-L172)）
   现有"增/改、跳过相等"不动；dirty → save 逻辑复用——修剪后由本帧 sync 或本帧末尾落盘统一生效；
 - 兼容：旧文件 / 旧逻辑读入路径不变；applyDeletions 对不存在的 key 是廉价 no-op。
 
@@ -206,11 +206,11 @@ snapshot: DepthSnapshot + entities
 
 ### 5.3 ContainerMemoryApplier（F3：容器通道协同）
 
-- 问题：容器 reconcile 每轮把记录覆写到世界，世界为空气时**自足回放**（[L215-229](../vendor/stevex-test-template-1.21.11/src/main/java/com/example/memworld/ContainerMemoryApplier.java#L215-L229)）→ 与本代际删除对打；
+- 问题：容器 reconcile 每轮把记录覆写到世界，世界为空气时**自足回放**（[L215-229](../fabric/memory-debug/src/main/java/com/example/memworld/ContainerMemoryApplier.java#L215-L229)）→ 与本代际删除对打；
 - 改动：`tick(level)` 增加一参 `Set<BlockPos> deletionGuard`；`applyPos` 在世界为空气时，若
   `deletionGuard.contains(pos)` → **跳过放置**（记录保留在缓存，等采集侧修剪后的文件在下个 poll 生效、
   记录自然消失）；
-- 挂接（[MemoryWorldManager.java:375-384](../vendor/stevex-test-template-1.21.11/src/main/java/com/example/memworld/MemoryWorldManager.java#L375-L384)）：
+- 挂接（[MemoryWorldManager.java:375-384](../fabric/memory-debug/src/main/java/com/example/memworld/MemoryWorldManager.java#L375-L384)）：
   `terrain.deletions()` 在 CONTAINER.tick 之前已可得 → `CONTAINER.tick(level, new HashSet<>(terrain.deletions()))`，
   **无需改 tick 次序**；
 
@@ -248,7 +248,7 @@ CELLS.tick(level)                              ← 上报下一轮（BE 格已�
 | 决策 | 候选 | 定案 | 理由 |
 |---|---|---|---|
 | A：删除原语 | 合并文件（A 方案）vs **deletions 唯一原语（B）** vs 存在性绑定 terrain（C） | **B**（立项于 v2.37 §13.3） | 原子性靠同帧同 tick，持久性靠采集侧落盘；改动最小、贴合现有 deletions；合并也管不住 containers |
-| B：修剪位置 | 记忆侧持久写 vs **采集侧 resolve 内、store 落盘前** | 采集侧 resolve 内 | block_entities/containers 文件是采集侧写的、记忆侧只读；deletions 就在同函数（[ObjectResolver.java:158-210](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/ObjectResolver.java#L158-L210)），零新信号 |
+| B：修剪位置 | 记忆侧持久写 vs **采集侧 resolve 内、store 落盘前** | 采集侧 resolve 内 | block_entities/containers 文件是采集侧写的、记忆侧只读；deletions 就在同函数（[ObjectResolver.java:158-210](../fabric/renderer/src/main/java/name/modid/vision/ObjectResolver.java#L158-L210)），零新信号 |
 | C：容器自足回放 | 保留 vs 加 deletionGuard 跳过 | **guard 跳过（仅空气+本代际被判删）** | 不破坏"视觉未放好前容器先补壳"的冷启动语义；只堵"刚被删又回放"的对抗 |
 | D：BE 判据纳入 | 全量纳入 vs 注册表扫描分类后纳入 | **扫描分类后纳入**（v2.37 §10 第 3 条同一扫描） | 只把"本体写深度场 + 拾取盒⊆足迹"者放进 cells；横幅等退回欠删 |
 | E：BE 内容生命周期 | 内容独立判删/更新 vs **从属方块删除** | 从属 | 内容不可被几何证明；变更走正向通道（非本版）——**该通道的发布端缺陷见 §18（2026-09-12 实机发现）** |
@@ -269,14 +269,14 @@ CELLS.tick(level)                              ← 上报下一轮（BE 格已�
 
 #### G —— 假阳性代价：两个事实先立住
 
-1. **BE 记录来源 = 每帧观测 ⇒ 载荷可重建**：[ObjectResolver.java:438-449](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/ObjectResolver.java#L438-L449)
+1. **BE 记录来源 = 每帧观测 ⇒ 载荷可重建**：[ObjectResolver.java:438-449](../fabric/renderer/src/main/java/name/modid/vision/ObjectResolver.java#L438-L449)
    的 `recordBlock` 只在该方块**本帧可见**（射线落格命中）时"搭方块的便车"采集，payload = 客户端同步面
    （`BlockEntityFieldPolicy` 的 PASS 表）。⇒ 被误修剪后，只要该方块**再次被观测**，方块本体（terrain 可见集
    → TerrainRestorer）与记录（`recordBlock` → `store.sync` 重新入表）**同帧一起回填** ⇒ 假阳性代价 =
    **一轮闪烁，可自愈**。故 **BE 记录即时修剪、不加护栏**（加了只会把欠删引到"记录本就不该留"的场合）。
-2. **容器记录来源 = 交互 ⇒ 载荷不可重建**：[ContainerMemoryTracker.java:98/135/179](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/ContainerMemoryTracker.java#L98-L179)
+2. **容器记录来源 = 交互 ⇒ 载荷不可重建**：[ContainerMemoryTracker.java:98/135/179](../fabric/renderer/src/main/java/name/modid/vision/ContainerMemoryTracker.java#L98-L179)
    只读客户端容器菜单 `menu.slots`（`onClientTick`），`commitFromClose` 才落盘；而
-   [BlockEntityFieldPolicy.java:76-95](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/BlockEntityFieldPolicy.java#L76-L95)
+   [BlockEntityFieldPolicy.java:76-95](../fabric/renderer/src/main/java/name/modid/vision/BlockEntityFieldPolicy.java#L76-L95)
    **刻意 STRIP** 容器族的 `Items`（"Items 仅服务端持久化；无交互内部一律不采"）。⇒ 物品记忆**只在玩家开箱
    时存在过**，观测层面永远拿不回来 ⇒ 一旦修剪，**永久丢失**。这是全系统**唯一**"删除不可逆"的载荷。
 
@@ -298,7 +298,7 @@ CELLS.tick(level)                              ← 上报下一轮（BE 格已�
 #### G2 —— 主护栏：渲染距离钳制（比 K 帧更必要）
 
 判据对"**未被渲染但存在**"的方块会**持续**误判消失：渲染距离外的地形不写深度 ⇒ `depthAt` 读到远平面/天空 ⇒
-`zOpaque = ∞` ⇒ 该格投影内**每个像素**都记"越过"（[DeletionJudge.java:286](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/DeletionJudge.java#L286)，几何段同 `:528`）。
+`zOpaque = ∞` ⇒ 该格投影内**每个像素**都记"越过"（[DeletionJudge.java:286](../fabric/renderer/src/main/java/name/modid/vision/DeletionJudge.java#L286)，几何段同 `:528`）。
 而 cells 目前只按 `removalMaxRayDist = 96`（记忆侧）过滤，**与客户端渲染距离无耦合**：渲染距离 4 区块（64 格）
 时，65~96 格处的记忆格必然误判，且**永不进入 `currentTerrain`** ⇒ G 的"观测到活体即撤销"救不了。
 
@@ -334,7 +334,7 @@ CELLS.tick(level)                              ← 上报下一轮（BE 格已�
 pos 的同 id 方块必然放行。**保守方向**：块级分类可能**漏**（如"含水非满块"的可删性还依赖 state）⇒ 漏 ⇒
 不修剪 ⇒ 欠删（安全）；**不得**为追求覆盖改回"清单即修剪"。
 
-兜底诊断：记忆侧已有 `deleted N (M deletions from judge)`（[DeletionApplier.java:164](../vendor/stevex-test-template-1.21.11/src/main/java/com/example/memworld/DeletionApplier.java#L164)）
+兜底诊断：记忆侧已有 `deleted N (M deletions from judge)`（[DeletionApplier.java:164](../fabric/memory-debug/src/main/java/com/example/memworld/DeletionApplier.java#L164)）
 ——补一条告警：`M > deleted` 即"收了清单但没删成"；配合采集侧的"已修剪数"即可在验收中直接判定半态。
 
 #### J —— F3 的 guard 必须是会话级墓碑集
@@ -383,7 +383,7 @@ pos 的同 id 方块必然放行。**保守方向**：块级分类可能**漏**�
 
 ### 9.1 BE 载体分类与本版结局（2026-09-12 补齐 —— 回答"能解决到什么程度"）
 
-> 分类依据 = 本项目自己的注册表派生物 [BlockEntityFieldPolicy.java:49-111](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/BlockEntityFieldPolicy.java#L49-L111)
+> 分类依据 = 本项目自己的注册表派生物 [BlockEntityFieldPolicy.java:49-111](../fabric/renderer/src/main/java/name/modid/vision/BlockEntityFieldPolicy.java#L49-L111)
 > （PASS / ALLOW / STRIP 三表）。"载荷可重建"列决定假阳性的代价，见 §7.1 决策 G。
 
 | 类 | 代表方块 | 载荷 | 可重建？ | 本版结局 |
@@ -608,7 +608,7 @@ deletions 变量尚未产生处 ⇒ **编译不过**。实际窗口 = `:343`（t
 ### 13.8 一条未登记的 typeId（顺带发现）
 
 `minecraft:flower_pot` **不在** `BlockEntityFieldPolicy` 的三张表（PASS/ALLOW/STRIP）里 ⇒ 走
-[BlockEntityFieldPolicy.java:138-146](../vendor/stevex-template-1.21.11/src/main/java/name/modid/vision/BlockEntityFieldPolicy.java#L138-L146)
+[BlockEntityFieldPolicy.java:138-146](../fabric/renderer/src/main/java/name/modid/vision/BlockEntityFieldPolicy.java#L138-L146)
 的 **fail-closed** 分支：只留 `id/x/y/z` + 每类型一次 WARN。
 
 - **无实害**：花盆的"内容"是 blockstate `potted`（植物种类），不在 BE NBT 里 ⇒ 记录本就无载荷，修剪不丢东西。
@@ -719,7 +719,7 @@ conduit / copper_golem_statue / bell / campfire / enchanting_table / lectern / s
 
 ### 14.6 执行侧核实（2026-09-12，加表路线的落点确认）
 
-加表路线要求"上报即执行、执行不另设门槛"。核对结果（`stevex-test-template-1.21.11`）：
+加表路线要求"上报即执行、执行不另设门槛"。核对结果（`fabric/memory-debug`）：
 
 | 落点 | 事实 | 结论 |
 |---|---|---|

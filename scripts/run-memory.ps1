@@ -21,7 +21,7 @@ try {
     Write-Host "Memory debug directory: $($Debug.gameDir)"
     if ($Launch -or $Verify) {
         $Hidden = if ($ShowWindow) { 'false' } else { 'true' }
-        Push-Location (Join-Path $Root 'vendor/stevex-test-template-1.21.11')
+        Push-Location (Join-Path $Root 'fabric/memory-debug')
         try {
             $VerifyFlag = if ($Verify) { 'true' } else { 'false' }
             & .\gradlew.bat runMemoryDebug "-Dstevex.memory.gameDir=$($Debug.gameDir)" "-Dstevex.memory.hidden=$Hidden" "-Dstevex.memory.verify=$VerifyFlag" --console=plain

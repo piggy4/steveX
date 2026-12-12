@@ -2,7 +2,7 @@
 
 > 状态：**待审阅**（写代码前请先审本节）。
 > 关联：`批量时序API设计方案.md`、`视觉api设计方案.md` §5.2（agent 容器编辑，`container/get/slot/button/close`）、
-> 现有实现 `vendor/stevex-template-1.21.11/.../name/modid/api/ContainerApi.java` 与 `src/mod/methods.js`。
+> 现有实现 `fabric/renderer/.../name/modid/api/ContainerApi.java` 与 `src/mod/methods.js`。
 
 ---
 
@@ -123,7 +123,7 @@ remaining  = 鼠标原始数量
 
 ### 5.1 改动位置
 
-- `vendor/stevex-template-1.21.11/.../name/modid/api/ContainerApi.java`：handlers 注册 `container/drag`；
+- `fabric/renderer/.../name/modid/api/ContainerApi.java`：handlers 注册 `container/drag`；
 - `src/mod/methods.js`：补 schema 声明（描述/zh/paramDefs），供面板与文档一致。
 
 ### 5.2 相位发送核心（与现有 `slotClick` 同路径）
@@ -202,7 +202,7 @@ MC 容器拖拽分发在**协议/容器菜单层**，GUI 的像素拖动只是�
 
 ## 9. 代码改动清单（审阅确认范围）
 
-- [x] `stevex-template/.../name/modid/api/ContainerApi.java`：注册 `container/drag`（`QUICK_CRAFT` 常量在 `CLICK_TYPES` 已存在，无需新增）。
+- [x] `fabric/renderer/.../name/modid/api/ContainerApi.java`：注册 `container/drag`（`QUICK_CRAFT` 常量在 `CLICK_TYPES` 已存在，无需新增）。
 - [x] `steveX/src/mod/methods.js`：schema 声明 `container/drag`（描述/zh/paramDefs）。
 - [x] 上述两项已于 2026-09-07 实施，`compileJava` 通过（方法数 48→49，已同步 test_mod_api.js / README / 已实现内容.md）。
 

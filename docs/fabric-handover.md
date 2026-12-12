@@ -56,14 +56,14 @@
 
 | 位置 | 职责 / 建议阅读入口 |
 |---|---|
-| `vendor/stevex-template-1.21.11/` | Fabric 采集 Mod |
+| `fabric/renderer/` | Fabric 采集 Mod |
 | 上述目录的 `src/main/java/name/modid/vision/RenderBridge.java` | 相机绑定、视角切换与采集协调 |
 | 同目录 `vision/RenderDemand.java` | 按需绘制状态 |
 | 同目录 `vision/DepthCapture.java` | 深度及帧采集 |
 | 同目录 `vision/MemoryPaths.java` | 命名空间、agent 目录与所有者校验 |
 | 同目录 `vision/VisionCollector.java`、`*Store.java` | 对象采集与 NBT/累计记录落盘 |
 | 同目录的上级 `mixin/` | 按需绘制、后台窗口、禁鼠标捕获等注入 |
-| `vendor/stevex-test-template-1.21.11/src/main/java/com/example/memworld/` | 记忆复原引擎；入口 MemoryWorldManager，自动验收 DebugVerification |
+| `fabric/memory-debug/src/main/java/com/example/memworld/` | 记忆复原引擎；入口 MemoryWorldManager，自动验收 DebugVerification |
 | `src/render_bridge/service.js`、`bridge.js`、`pool.js` | 共享服务、帧验证/保存、全局排队 |
 | `src/mod/client.js` | Node 到 Fabric 的 WebSocket 客户端 |
 | `src/nbt/` | JavaScript NBT 读取与查询；agent_memory.js 绑定 agent 目录 |
@@ -161,7 +161,7 @@ RGB/深度/帧元数据默认输出：
 
 NBT、累计 union 和缓存默认输出：
 
-`vendor/stevex-template-1.21.11/run-renderer/stevex/render/agents/<memoryNamespace>/<agentId>/`
+`fabric/renderer/run-renderer/stevex/render/agents/<memoryNamespace>/<agentId>/`
 
 示例命名空间是 local-test-v1。重建世界或开始独立实验时换新命名空间，不要删除 owner.properties 来绕过身份校验。深度为非线性 float32 深度缓冲，不是以米为单位的距离。输出、构建目录和存档被 Git 忽略，不会随 pull 下载；新机器必须自行采集。
 

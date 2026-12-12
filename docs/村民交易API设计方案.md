@@ -4,7 +4,7 @@
 > 待办：§11 的五项源码行为在游戏内确认一次）。
 > 关联：`容器拖拽API设计方案.md`、`视觉api设计方案.md` §5.2（agent 容器编辑）、`GUI控件API设计方案.md`
 >（已搁置；本方案刻意**不**走控件点击那条路，理由见 §12）。
-> 现有实现 `vendor/stevex-template-1.21.11/.../name/modid/api/ContainerApi.java` 与 `src/mod/methods.js`。
+> 现有实现 `fabric/renderer/.../name/modid/api/ContainerApi.java` 与 `src/mod/methods.js`。
 
 ---
 
@@ -179,7 +179,7 @@ if (activeOffer != null)
 
 ### 5.1 改动位置
 
-- `vendor/stevex-template-1.21.11/.../name/modid/api/ContainerApi.java`：注册 `container/select-trade` 并实现；
+- `fabric/renderer/.../name/modid/api/ContainerApi.java`：注册 `container/select-trade` 并实现；
 - `src/mod/methods.js`：补 schema 声明（描述 / zh / paramDefs）。
 
 ### 5.2 核心代码（**已实施**，2026-09-18）

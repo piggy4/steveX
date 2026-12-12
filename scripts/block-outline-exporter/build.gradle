@@ -2,10 +2,10 @@
 // Inputs (nothing is downloaded from Mojang):
 //   - the official bundler server.jar of the version (holds the server classes and every library);
 //   - Mojang's server mappings, saved as mappings/<version>_server_mappings.txt (not redistributable: git-ignored).
-// Run from vendor/stevex-test-template-1.21.11 (its wrapper; gradlew.bat cannot handle "(" in the path, use sh):
-//   sh ./gradlew -p ../../tools/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.21.1
-//   sh ./gradlew -p ../../tools/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.19.4 -Pserver_jar=<path to 1.19.4 server.jar>
-// The exporter source is shared with the 1.21.11 workspace (vendor/stevex-test-template-1.21.11/src/outlineExport).
+// Run from fabric/memory-debug (its wrapper; gradlew.bat cannot handle "(" in the path, use sh):
+//   sh ./gradlew -p ../../scripts/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.21.1
+//   sh ./gradlew -p ../../scripts/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.19.4 -Pserver_jar=<path to 1.19.4 server.jar>
+// The exporter source is shared with the 1.21.11 workspace (fabric/memory-debug/src/outlineExport).
 plugins { id 'java' }
 
 def mc = project.minecraft_version
@@ -26,7 +26,7 @@ repositories {
 
 sourceSets {
 	remap {}
-	main { java.srcDirs = ['../../vendor/stevex-test-template-1.21.11/src/outlineExport/java'] }
+	main { java.srcDirs = ['../../fabric/memory-debug/src/outlineExport/java'] }
 }
 
 dependencies {

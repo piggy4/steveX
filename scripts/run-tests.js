@@ -9,7 +9,7 @@ function testFiles(directory) {
   })
 }
 if(require.main===module){
-  const files=testFiles(path.join(root,'test'))
+  const files=['test','scripts/supply-behavior'].flatMap(dir => testFiles(path.join(root,dir)))
   if(!files.length)throw Error('No tests found in test/')
   const result=spawnSync(process.execPath,['--test',...process.argv.slice(2),...files],{cwd:root,stdio:'inherit'})
   if(result.error)throw result.error

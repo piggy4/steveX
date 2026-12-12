@@ -22,7 +22,7 @@ while ($true) {
     Start-Sleep -Milliseconds 250
 }
 $BridgeRoot = Split-Path -Parent $PSScriptRoot
-$ModRoot = Join-Path $BridgeRoot 'vendor/stevex-template-1.21.11'
+$ModRoot = Join-Path $BridgeRoot 'fabric/renderer'
 $GameRoot = Join-Path $ModRoot 'run-renderer'
 New-Item -ItemType Directory -Force -Path $GameRoot | Out-Null
 $OptionsFile = Join-Path $GameRoot 'options.txt'

@@ -631,5 +631,5 @@ D7 的流程是"到达时才展开"。问题：每个 `PendingExpansion` 到达�
 - 讨论的起点笔记：`D:\Code(py)\MC_agent\Study\行为树.md`（**含若干错误结论**，见 2.4 与 D4；不要直接当设计依据）
 - 现有对照实现：MindCraft（`Study/mindcraft-develop.zip`，解压后为 `agent.js` / `modes.js` / `action_manager.js` 等）。其 `modes.js` 是一个扁平的优先级列表 + 硬编码 `canInterrupt` 规则，本质是退化的 Selector。
 - 行为树形态实验：`Study/bt_output.json`
-- 相关接口：`vendor/stevex-template-1.21.11/src/main/java/name/modid/api/ContainerApi.java`
+- 相关接口：`fabric/renderer/src/main/java/name/modid/api/ContainerApi.java`
 > 历史研究资料：本文件保留原生 Fabric 路线设计，不代表共享 Mineflayer 架构已全部实现。请先阅读 [当前迁移状态](research-migration-parity.md)。

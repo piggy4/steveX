@@ -210,7 +210,7 @@ public class MemoryConfig {
     /**
      * 三个 store 目录共用的探测逻辑；找不到时返回 null（运行后会定期重试）。
      *
-     * <p>探测顺序：配置覆盖 → 本客户端 stevex 的存储 → 兄弟项目（stevex-template）的运行目录
+     * <p>探测顺序：配置覆盖 → 本客户端 stevex 的存储 → 兄弟项目（renderer）的运行目录
      * （同级需 {@code ../..}）→ 上级嵌套的兄弟（{@code ..}）→ 配置目录。
      *
      * <p><b>v2.48 起配置覆盖项指向「目录」而非「文件」</b>（分片把每个 store 从一个 {@code .nbt}
@@ -233,8 +233,8 @@ public class MemoryConfig {
         final Path gameDir = Minecraft.getInstance().gameDirectory.toPath();
         final List<Path> candidates = List.of(
                 gameDir.resolve("stevex/vision").resolve(dirName),
-                gameDir.resolve("..").resolve("..").resolve("stevex-template-1.21.11").resolve("run/stevex/vision").resolve(dirName),
-                gameDir.resolve("..").resolve("stevex-template-1.21.11").resolve("run/stevex/vision").resolve(dirName),
+                gameDir.resolve("..").resolve("..").resolve("renderer").resolve("run/stevex/vision").resolve(dirName),
+                gameDir.resolve("..").resolve("renderer").resolve("run/stevex/vision").resolve(dirName),
                 gameDir.resolve("config").resolve("stevex-test").resolve(dirName)
         );
         for (Path c : candidates) {
@@ -264,8 +264,8 @@ public class MemoryConfig {
         Path gameDir = Minecraft.getInstance().gameDirectory.toPath();
         List<Path> candidates = List.of(
                 gameDir.resolve("stevex/vision/terrain.nbt"),
-                gameDir.resolve("..").resolve("..").resolve("stevex-template-1.21.11").resolve("run/stevex/vision/terrain.nbt"),
-                gameDir.resolve("..").resolve("stevex-template-1.21.11").resolve("run/stevex/vision/terrain.nbt"),
+                gameDir.resolve("..").resolve("..").resolve("renderer").resolve("run/stevex/vision/terrain.nbt"),
+                gameDir.resolve("..").resolve("renderer").resolve("run/stevex/vision/terrain.nbt"),
                 gameDir.resolve("config").resolve("stevex-test").resolve("terrain.nbt")
         );
         for (Path c : candidates) {
@@ -290,8 +290,8 @@ public class MemoryConfig {
         Path gameDir = Minecraft.getInstance().gameDirectory.toPath();
         List<Path> candidates = List.of(
                 gameDir.resolve("stevex/vision/entities.nbt"),
-                gameDir.resolve("..").resolve("..").resolve("stevex-template-1.21.11").resolve("run/stevex/vision/entities.nbt"),
-                gameDir.resolve("..").resolve("stevex-template-1.21.11").resolve("run/stevex/vision/entities.nbt"),
+                gameDir.resolve("..").resolve("..").resolve("renderer").resolve("run/stevex/vision/entities.nbt"),
+                gameDir.resolve("..").resolve("renderer").resolve("run/stevex/vision/entities.nbt"),
                 gameDir.resolve("config").resolve("stevex-test").resolve("entities.nbt")
         );
         for (Path c : candidates) {

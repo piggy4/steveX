@@ -2,7 +2,7 @@
 // node scripts/vision-viaproxy-live.js --live [--ask-model | --capture-timing | --rgb-only-smoke | --alternate-rgb]
 // --ask-model sends the captured frame once to the configured planner model (configs/environments/app.json).
 // Env: VISION_TEST_SERVER_JAR (default benchmarks/minecollab/server/server.jar), VISION_TEST_JAVA (JDK 21+ for the server),
-// RENDERER_JAVA_HOME (JDK 21 for the Fabric client), VIAPROXY_JAR (default tools/viaproxy/ViaProxy-3.4.14.jar).
+// RENDERER_JAVA_HOME (JDK 21 for the Fabric client), VIAPROXY_JAR (default runs/vision-smoke-deps/ViaProxy-3.4.14.jar).
 const fs=require('node:fs/promises'),path=require('node:path'),{spawn,execFile}=require('node:child_process')
 const {AgentManager}=require('../src/agent/agent_manager')
 const rgbSmoke=process.argv.includes('--rgb-only-smoke')
@@ -14,7 +14,7 @@ const SERVER_PORT=25591,PROXY_PORT=25592,RENDER_PORT=25550,VERSION=native?'1.21.
 const serverJar=process.env.VISION_TEST_SERVER_JAR||path.join(root,'benchmarks/minecollab/server/server.jar')
 const java=process.env.VISION_TEST_JAVA||'java'
 const rendererJavaHome=process.env.RENDERER_JAVA_HOME||'C:/Program Files/Eclipse Adoptium/jdk-21.0.8.9-hotspot'
-const viaProxyJar=process.env.VIAPROXY_JAR||path.join(root,'tools/viaproxy/ViaProxy-3.4.14.jar')
+const viaProxyJar=process.env.VIAPROXY_JAR||path.join(root,'runs/vision-smoke-deps/ViaProxy-3.4.14.jar')
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
 const children=[],report={minecraft:VERSION,renderer:native?'1.21.11 direct':'1.21.11 via ViaProxy',checks:{}}
 let manager,server,closing=false
@@ -100,7 +100,7 @@ async function main(){
   const agentName='Vision-A',username='VisionA'
   const config={web:{host:'127.0.0.1',port:8093},worldMap:{enabled:false},
     renderer:{enabled:true,protocolProxy:!native,url:`ws://127.0.0.1:${RENDER_PORT}`,memoryNamespace:'vision-viaproxy-'+Date.now(),
-      outputDir:path.join(directory,'observations'),gameDir:'vendor/stevex-template-1.21.11/run-renderer'},
+      outputDir:path.join(directory,'observations'),gameDir:'fabric/renderer/run-renderer'},
     agents:[{name:agentName,minecraft:{host:'127.0.0.1',port:SERVER_PORT,version:VERSION,username,auth:'offline'},
       brain:{enabled:false,vision:true,perception:'vision-assisted',
         captureMode:process.argv.includes('--planner-smoke')?'per-decision':'on-demand'}}]}

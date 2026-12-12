@@ -96,7 +96,7 @@ Observation 返回 canonical agentId、agentName、sessionId、会话内 revisio
 
 Fabric 复用实验分支 ba4c62d1 的按需绘制、远距离相机重绑、身份校验和独立存储实现。各 agent 的 NBT、累计 union、容器和 sprite 缓存位于：
 
-`vendor/stevex-template-1.21.11/run-renderer/stevex/render/agents/<memoryNamespace>/<agentId>`
+`fabric/renderer/run-renderer/stevex/render/agents/<memoryNamespace>/<agentId>`
 
 owner.properties 校验 UUID、服务器地址与命名空间。后台 union 写盘持有固定路径，不会随当前相机切换写进另一个目录。不会自动把旧 run/stevex/vision 数据合并进来。
 

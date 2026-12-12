@@ -3,7 +3,7 @@ const path = require('node:path')
 const { createNbtQueryApi, QueryError } = require('./index')
 
 const PROJECT_ROOT = path.resolve(__dirname, '../..')
-const DEFAULT_GAME_DIR = path.join(PROJECT_ROOT, 'vendor/stevex-template-1.21.11/run-renderer')
+const DEFAULT_GAME_DIR = path.join(PROJECT_ROOT, 'fabric/renderer/run-renderer')
 
 function identifier(value) {
   if (typeof value !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(value)) {

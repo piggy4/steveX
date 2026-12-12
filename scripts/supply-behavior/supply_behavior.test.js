@@ -1,6 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const {supply} = require('../src/agent/supply_behavior')
+const {supply} = require('./supply_behavior')
 
 function fixture({relocated=false, replaceAtWithdraw=false, wrongSource=false, marked=false, chooseDecoy=false}={}) {
   const source = {x:2,y:65,z:0}, replacement = {...source,z:2}

@@ -1,4 +1,7 @@
 # steveX
+
+Fabric 源码：[共享渲染端](fabric/renderer/) · [记忆复原调试端](fabric/memory-debug/)。第三方源码单独放在 `vendor/`。
+
 一个基于 Mineflayer 的 Minecraft LLM Agent 框架，支持多 Agent 管理、79 个命令、Web 面板实时监控。
 
 > 运行时采用 Mineflayer，已加入 Brain 生命周期与动作仲裁修复，以及可选的后台共享 Fabric 观测端。[运行说明与验收记录](docs/integration-runtime-render.md)。

@@ -2,7 +2,7 @@
 
 > 状态：**已搁置**（2026-09-18 决定，不实施。「搁置说明」见 §0）。
 > 关联：`批量时序API设计方案.md`、`容器拖拽API设计方案.md`、`视觉api设计方案.md` §5.2（agent 容器编辑）、
-> 现有实现 `vendor/stevex-template-1.21.11/.../name/modid/api/ContainerApi.java`、`SignApi.java`、`src/mod/methods.js`。
+> 现有实现 `fabric/renderer/.../name/modid/api/ContainerApi.java`、`SignApi.java`、`src/mod/methods.js`。
 > 起源：工作台"配方书"测试序列（打开配方页 → 剑斧分类 → 仅显示可合成 → 搜索 → 点击配方 → 取产物）
 > 用现有 API 无法实现（缺口逐条见 §9.1）。
 
@@ -330,7 +330,7 @@ RecipeBookComponent.mouseClicked(event, doubleClick):
 
 ### 7.1 改动位置
 
-- **新增** `vendor/stevex-template-1.21.11/.../name/modid/api/GuiApi.java`：注册 `gui/widgets` / `gui/click` / `gui/text`。
+- **新增** `fabric/renderer/.../name/modid/api/GuiApi.java`：注册 `gui/widgets` / `gui/click` / `gui/text`。
 - **新增** `.../name/modid/mixin/` 下 §6.2 的三个 accessor。
 - **新增** `.../name/modid/api/gui/WidgetRoles.java`：角色注册表（纯数据 + 匹配函数），与分发逻辑解耦。
 - **修改** `src/mod/methods.js`：补三个方法的 schema（描述 / zh / paramDefs），与面板一致。

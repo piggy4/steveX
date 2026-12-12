@@ -15,7 +15,7 @@
 
 默认采集根目录：
 
-`vendor/stevex-template-1.21.11/run-renderer/stevex/render/agents/<memoryNamespace>/<agentId>`
+`fabric/renderer/run-renderer/stevex/render/agents/<memoryNamespace>/<agentId>`
 
 命名空间来自 `renderer.memoryNamespace`，agentId 来自 `agent.renderer.agentId` 或配置名。读取前检查 `owner.properties`，不接受请求提供文件路径，不回退到旧的 `run/stevex/vision` 目录。自定义采集游戏目录时，在配置中设置 `renderer.gameDir`；这是 Node 文件读取目录，不会替你改变 Java 启动目录，两者必须一致。
 
@@ -43,7 +43,7 @@ sourceVersion 是对应数据源的文件版本检查结果，不是整个世界
 
 ## 可选记忆复原
 
-保留 research 的 `vendor/stevex-test-template-1.21.11/`，仍使用原 Java 复原引擎，不作为运行 Agent 的底座。默认不会启动它，也不增加常驻客户端。
+保留 research 的 `fabric/memory-debug/`，仍使用原 Java 复原引擎，不作为运行 Agent 的底座。默认不会启动它，也不增加常驻客户端。
 
 ```powershell
 cd 'C:\Users\roothw\Desktop\code\MC agent\steveX-integration'

@@ -5,7 +5,7 @@
 > 关联：[观察边界与物品可见性设计方案.md](观察边界与物品可见性设计方案.md)（物品薄读取面）、
 > [实体属性观测面设计方案.md](实体属性观测面设计方案.md)（v2.41/v2.42，**生物**的观测面——本方案处理的是**本地玩家自身**，问题不同，见 §7.3）、
 > [视觉api设计方案.md](视觉api设计方案.md)。
-> 涉及实现：`vendor/stevex-template-1.21.11/.../name/modid/api/PlayerApi.java`、`src/mod/methods.js`、
+> 涉及实现：`fabric/renderer/.../name/modid/api/PlayerApi.java`、`src/mod/methods.js`、
 > `docs/已实现内容.md`（v2.50 块）。
 
 ---

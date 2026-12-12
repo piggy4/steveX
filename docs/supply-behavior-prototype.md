@@ -19,9 +19,9 @@ The Web debug page is not wired to this prototype yet.
 
 ## Files and offline test
 
-- [Supply iterator](../src/agent/supply_behavior.js): executes the behavior and emits step events.
-- [Offline tests](../test/supply_behavior.test.js): run `node --test test/supply_behavior.test.js` from the repository root; no game server or API key is required.
-- [Live runner](../scripts/supply-behavior-live.js): optional verification against Minecraft and DeepSeek.
+- [Supply iterator](../scripts/supply-behavior/supply_behavior.js): executes the behavior and emits step events.
+- [Offline tests](../scripts/supply-behavior/supply_behavior.test.js): run `node --test scripts/supply-behavior/supply_behavior.test.js` from the repository root; no game server or API key is required.
+- [Live runner](../scripts/supply-behavior/supply-behavior-live.js): optional verification against Minecraft and DeepSeek.
 
 ## Live validation
 
@@ -29,7 +29,7 @@ With the Java 1.21.11 test-server artifacts used by BlueMap and a locally
 loaded `DEEPSEEK_API_KEY`, run:
 
 ```powershell
-node scripts/supply-behavior-live.js --live
+node scripts/supply-behavior/supply-behavior-live.js --live
 # Interactive: append --step to pause at each event.
 ```
 

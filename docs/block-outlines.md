@@ -32,7 +32,7 @@ to build, test, or run SteveX with the frozen data.
 
 Normal build tasks do not depend on an exporter. Every version uses the same
 exporter source,
-`vendor/stevex-test-template-1.21.11/src/outlineExport/java/com/example/tools/ExportBlockOutlines.java`.
+`fabric/memory-debug/src/outlineExport/java/com/example/tools/ExportBlockOutlines.java`.
 Check the digest and run `npm test` from the repository root before updating
 an artifact. The tests validate all state ranges of every shipped table
 against `minecraft-data`, plus representative shapes and the empty/unknown
@@ -43,17 +43,17 @@ bootstraps the version-pinned Minecraft dependency with official mappings,
 without a client, server world, or copied Java sources:
 
 ```powershell
-cd vendor/stevex-test-template-1.21.11
+cd fabric/memory-debug
 .\gradlew.bat exportBlockOutlines
 ```
 
 **Other obfuscated versions (1.21.1, 1.19.4)**: the offline workspace in
-`tools/block-outline-exporter` downloads nothing from Mojang. It needs:
+`scripts/block-outline-exporter` downloads nothing from Mojang. It needs:
 
 - the official bundler `server.jar` of that version, which holds the server
   classes and all of its libraries;
 - Mojang's server mappings for that version, saved as
-  `tools/block-outline-exporter/mappings/<version>_server_mappings.txt`.
+  `scripts/block-outline-exporter/mappings/<version>_server_mappings.txt`.
   The mappings may not be redistributed, so the folder is git-ignored.
 
 It remaps the server jar to Mojang names with tiny-remapper (from the Fabric
@@ -61,9 +61,9 @@ Maven), compiles the shared exporter against it and runs it. `gradlew.bat`
 fails when the path contains `(`; use the `sh` wrapper from Git Bash:
 
 ```sh
-cd vendor/stevex-test-template-1.21.11
-sh ./gradlew -p ../../tools/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.21.1
-sh ./gradlew -p ../../tools/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.19.4 -Pserver_jar=<1.19.4 server.jar>
+cd fabric/memory-debug
+sh ./gradlew -p ../../scripts/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.21.1
+sh ./gradlew -p ../../scripts/block-outline-exporter exportBlockOutlines -Pminecraft_version=1.19.4 -Pserver_jar=<1.19.4 server.jar>
 ```
 
 `-Pserver_jar` defaults to `benchmarks/minecollab/server/server.jar` for
